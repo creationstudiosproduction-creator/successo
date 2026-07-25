@@ -1,0 +1,138 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { SectionHeading } from "@/components/SectionHeading";
+import labImg from "@/assets/lab-science.jpg";
+import leafImg from "@/assets/leaf-macro.jpg";
+import { Award, Globe2, HeartHandshake, Leaf, Microscope, Rocket, ShieldCheck, Sparkles } from "lucide-react";
+
+export const Route = createFileRoute("/nosotros")({
+  head: () => ({
+    meta: [
+      { title: "Nosotros · Agroindustrias Successo" },
+      { name: "description", content: "Somos Successo, marca del Grupo Novigo Natura. Devolvemos el equilibrio a la naturaleza con tecnología biológica desarrollada junto a los mejores centros de investigación." },
+      { property: "og:title", content: "Nosotros · Agroindustrias Successo" },
+      { property: "og:description", content: "Misión, visión, valores, equipo y presencia internacional del Grupo Novigo Natura." },
+    ],
+  }),
+  component: NosotrosPage,
+});
+
+const values = [
+  { t: "Tenacidad", d: "No nos detenemos hasta encontrar la solución biológica correcta.", icon: Rocket },
+  { t: "Innovación", d: "Aliados con centros de investigación líderes en el mundo.", icon: Microscope },
+  { t: "Eficiencia", d: "Resultados medibles en campo, ciclo tras ciclo.", icon: Sparkles },
+  { t: "Respeto", d: "Por el productor, por el consumidor y por el ecosistema.", icon: HeartHandshake },
+  { t: "Responsabilidad", d: "Compromiso con la regulación y la trazabilidad.", icon: ShieldCheck },
+  { t: "Amor", d: "Amor por la tierra que nos sostiene y por lo que hacemos.", icon: Leaf },
+];
+
+function NosotrosPage() {
+  return (
+    <div>
+      <section className="relative overflow-hidden bg-bark text-white">
+        <div className="absolute inset-0 opacity-40">
+          <img src={leafImg} alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-bark via-bark/80 to-transparent" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest">
+            <Leaf className="h-3.5 w-3.5" /> Quiénes somos
+          </span>
+          <h1 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-tight sm:text-6xl">
+            Devolvemos el equilibrio a la naturaleza <span className="text-[color:var(--leaf-soft)]">de forma nativa.</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-white/85">
+            Entendemos la interacción de la vida por debajo y por encima del suelo, por lo que nos
+            unimos con los mejores centros de investigación para desarrollar tecnologías que nos
+            permiten producir más y mejores alimentos.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-background py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+          <div>
+            <SectionHeading
+              eyebrow="Nuestra esencia"
+              title="Ciencia biológica al servicio del productor."
+              description="Tomamos lo mejor de la naturaleza para incrementar a nivel mundial la productividad de los cultivos y controlar de manera sustentable los problemas de hongos, bacterias, insectos y nematodos. Hoy también incursionamos en los sectores pecuario y acuícola."
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="rounded-3xl border border-border bg-cream p-6">
+              <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">Misión</div>
+              <p className="mt-3 font-display text-xl font-bold text-bark">Devolver el equilibrio a la naturaleza de forma nativa.</p>
+            </div>
+            <div className="rounded-3xl border border-border bg-cream p-6">
+              <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">Visión</div>
+              <p className="mt-3 font-display text-xl font-bold text-bark">Desintoxicar el planeta.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-cream py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <SectionHeading eyebrow="Nuestros valores" title="Seis principios que sostienen todo lo que hacemos." />
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {values.map((v) => (
+              <div key={v.t} className="rounded-3xl border border-border bg-white p-7">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-leaf-soft text-leaf-deep">
+                  <v.icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 font-display text-xl font-bold text-bark">{v.t}</h3>
+                <p className="mt-2 text-sm text-earth">{v.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-background py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+          <img src={labImg} alt="Investigación" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-2xl" loading="lazy" />
+          <div>
+            <SectionHeading eyebrow="Grupo Novigo Natura" title="Un consorcio con presencia internacional." />
+            <div className="mt-8 space-y-3">
+              {[
+                ["Guatemala", "Sede corporativa · Km 16.5 Carretera al Salvador"],
+                ["México", "Operación y distribución"],
+                ["Chile", "I+D microbiológica"],
+              ].map(([c, d]) => (
+                <div key={c} className="flex items-center justify-between rounded-2xl border border-border bg-cream p-5">
+                  <div>
+                    <div className="font-display text-lg font-bold text-bark">{c}</div>
+                    <div className="text-sm text-earth">{d}</div>
+                  </div>
+                  <Globe2 className="h-5 w-5 text-leaf-deep" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-cream py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <SectionHeading eyebrow="Certificaciones y registros" title="Cumplimiento y respaldo técnico." />
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {[
+              "Registros MAGA Guatemala",
+              "Registros SENASA / SENASICA",
+              "Insumos para agricultura orgánica",
+              "ISO 9001 (proceso)",
+              "OMRI compatible (selectos)",
+              "Trazabilidad de lote",
+              "Buenas Prácticas de Manufactura",
+              "Alianzas de investigación",
+            ].map((c) => (
+              <div key={c} className="rounded-2xl border border-border bg-white p-5">
+                <Award className="h-5 w-5 text-leaf-deep" />
+                <p className="mt-3 text-sm font-semibold text-bark">{c}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

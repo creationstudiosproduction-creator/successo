@@ -1,0 +1,74 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Quote } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
+
+export const Route = createFileRoute("/testimoniales")({
+  head: () => ({
+    meta: [
+      { title: "Testimonios · Successo" },
+      { name: "description", content: "Productores que confían en Successo comparten resultados en café, banano, aguacate, melón y más cultivos." },
+      { property: "og:title", content: "Testimonios · Successo" },
+      { property: "og:description", content: "Historias reales de resultados con bioinsumos Successo." },
+    ],
+  }),
+  component: TestimonialsPage,
+});
+
+const items = [
+  {
+    crop: "Banano · Guatemala",
+    quote:
+      "Con Metaveria y BioBTBP redujimos la población de tortuguilla y mantuvimos limpio el racimo sin recurrir a químicos duros.",
+    author: "Jefe técnico, finca bananera",
+  },
+  {
+    crop: "Café · Alta Verapaz",
+    quote:
+      "Royano nos ayudó a controlar la roya en un año de alta presión, y Chrisanto se notó en la floración de la siguiente cosecha.",
+    author: "Productor de café de altura",
+  },
+  {
+    crop: "Melón · Zacapa",
+    quote:
+      "Incorporar el programa Successo nos permitió cumplir con residualidad cero para exportación.",
+    author: "Coordinador agrícola",
+  },
+  {
+    crop: "Aguacate · Escuintla",
+    quote:
+      "El manejo de barrenador con Metaveria y trampas Novitrap cambió por completo nuestro % de fruta sana.",
+    author: "Gerente de producción",
+  },
+];
+
+function TestimonialsPage() {
+  return (
+    <div>
+      <section className="bg-background py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <SectionHeading
+            eyebrow="Testimonios"
+            title="La voz de los productores que ya trabajan con nosotros."
+            description="Casos reales seleccionados de nuestros boletines técnicos por cultivo."
+          />
+        </div>
+      </section>
+      <section className="bg-cream pb-24">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-10">
+          {items.map((t) => (
+            <figure key={t.crop} className="rounded-3xl border border-border bg-white p-8">
+              <Quote className="h-8 w-8 text-leaf" />
+              <blockquote className="mt-4 font-display text-xl leading-relaxed text-bark">
+                “{t.quote}”
+              </blockquote>
+              <figcaption className="mt-6 border-t border-border pt-4">
+                <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">{t.crop}</div>
+                <div className="mt-1 text-sm text-earth">{t.author}</div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

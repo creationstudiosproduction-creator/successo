@@ -1,0 +1,91 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { SectionHeading } from "@/components/SectionHeading";
+import { ContactForm } from "@/components/ContactForm";
+import { CONTACT_ADDRESS, CONTACT_EMAIL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
+
+export const Route = createFileRoute("/contacto")({
+  head: () => ({
+    meta: [
+      { title: "Contacto · Successo" },
+      { name: "description", content: "Habla con un asesor técnico Successo. Escríbenos por WhatsApp al +502 2299 5800 o completa el formulario y te contactamos." },
+      { property: "og:title", content: "Contacto · Successo" },
+      { property: "og:description", content: "Solicita asesoría, distribuidores y cotizaciones de bioinsumos Successo." },
+    ],
+  }),
+  component: ContactoPage,
+});
+
+const distribuidores = [
+  { country: "Guatemala", detail: "Cobertura nacional · Sede corporativa", phone: WHATSAPP_DISPLAY },
+  { country: "México", detail: "Distribuidores autorizados en zonas productivas", phone: WHATSAPP_DISPLAY },
+  { country: "Chile", detail: "Centro de investigación y desarrollo", phone: WHATSAPP_DISPLAY },
+];
+
+function ContactoPage() {
+  return (
+    <div>
+      <section className="bg-cream py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <SectionHeading
+            eyebrow="Contáctanos"
+            title="Un asesor técnico te responderá por WhatsApp."
+            description="Completa el formulario, escríbenos directo o visítanos. Estamos para ayudarte a diseñar un manejo biológico exitoso."
+          />
+        </div>
+      </section>
+
+      <section className="bg-background py-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
+          <div className="space-y-4 lg:col-span-2">
+            <a
+              href={waLink("Hola Successo, me interesa recibir asesoría técnica.")}
+              target="_blank"
+              rel="noopener"
+              className="block rounded-3xl bg-leaf p-6 text-white shadow-lg shadow-leaf/20 transition-transform hover:-translate-y-1"
+            >
+              <MessageCircle className="h-6 w-6" />
+              <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-white/80">WhatsApp directo</div>
+              <div className="mt-1 font-display text-2xl font-bold">{WHATSAPP_DISPLAY}</div>
+              <div className="mt-1 text-sm text-white/85">Respuesta rápida en horario hábil.</div>
+            </a>
+            <div className="rounded-3xl border border-border bg-white p-6">
+              <Mail className="h-6 w-6 text-leaf-deep" />
+              <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-leaf-deep">Correo</div>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 block font-display text-lg font-bold text-bark hover:text-leaf-deep">
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+            <div className="rounded-3xl border border-border bg-white p-6">
+              <MapPin className="h-6 w-6 text-leaf-deep" />
+              <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-leaf-deep">Sede corporativa</div>
+              <p className="mt-1 text-sm text-bark">{CONTACT_ADDRESS}</p>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-border bg-cream p-8 lg:col-span-3">
+            <h2 className="font-display text-2xl font-bold text-bark">Cuéntanos qué necesitas</h2>
+            <p className="mt-1 text-sm text-earth">Al enviar abrimos WhatsApp con tu mensaje listo.</p>
+            <div className="mt-6">
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-cream py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <SectionHeading eyebrow="Distribuidores" title="Red regional Novigo Natura." />
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {distribuidores.map((d) => (
+              <div key={d.country} className="rounded-3xl border border-border bg-white p-6">
+                <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">{d.country}</div>
+                <div className="mt-2 font-display text-xl font-bold text-bark">{d.detail}</div>
+                <div className="mt-3 text-sm text-earth">Contacto: {d.phone}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
