@@ -1,0 +1,73 @@
+import { Link } from "@tanstack/react-router";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import logoAsset from "@/assets/successo-logo.webp.asset.json";
+import { CONTACT_ADDRESS, CONTACT_EMAIL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
+
+export function Footer() {
+  return (
+    <footer className="mt-20 border-t border-border bg-cream">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 md:grid-cols-4 lg:px-10">
+        <div className="md:col-span-2">
+          <img src={logoAsset.url} alt="Successo" className="h-14 w-auto" width={220} height={100} />
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-earth">
+            Agroindustrias Successo forma parte del Grupo Novigo Natura, un consorcio
+            internacional que desarrolla tecnologías biológicas para desintoxicar el
+            planeta y devolver el equilibrio a la agricultura.
+          </p>
+          <div className="mt-6 flex gap-3">
+            <a href="#" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border hover:text-leaf-deep">
+              <Facebook className="h-4 w-4" />
+            </a>
+            <a href="#" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border hover:text-leaf-deep">
+              <Instagram className="h-4 w-4" />
+            </a>
+            <a href="#" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border hover:text-leaf-deep">
+              <Linkedin className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold uppercase tracking-wider text-bark">Explora</h4>
+          <ul className="mt-4 space-y-2 text-sm text-earth">
+            <li><Link to="/nosotros" className="hover:text-leaf-deep">Nosotros</Link></li>
+            <li><Link to="/soluciones" className="hover:text-leaf-deep">Soluciones</Link></li>
+            <li><Link to="/planes-de-manejo" className="hover:text-leaf-deep">Planes de manejo</Link></li>
+            <li><Link to="/instructivos" className="hover:text-leaf-deep">Instructivos</Link></li>
+            <li><Link to="/testimoniales" className="hover:text-leaf-deep">Testimonios</Link></li>
+            <li><Link to="/blog" className="hover:text-leaf-deep">Blog</Link></li>
+            <li><Link to="/contacto" className="hover:text-leaf-deep">Contacto</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold uppercase tracking-wider text-bark">Contacto</h4>
+          <ul className="mt-4 space-y-3 text-sm text-earth">
+            <li className="flex items-start gap-2">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" />
+              <span>{CONTACT_ADDRESS}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" />
+              <a href={waLink()} target="_blank" rel="noopener" className="hover:text-leaf-deep">
+                {WHATSAPP_DISPLAY}
+              </a>
+            </li>
+            <li className="flex items-start gap-2">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" />
+              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-leaf-deep">
+                {CONTACT_EMAIL}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-border py-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-10">
+          <p>© {new Date().getFullYear()} Agroindustrias Successo · Grupo Novigo Natura. Todos los derechos reservados.</p>
+          <p>Desintoxicando el planeta.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
