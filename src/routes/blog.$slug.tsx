@@ -49,7 +49,7 @@ function BlogPost() {
           <ArrowLeft className="h-4 w-4" /> Volver al blog
         </Link>
         <div className="mt-8 space-y-6 text-base leading-relaxed text-bark">
-          {post.body.map((p, i) => (
+          {post.body.map((p: string, i: number) => (
             <p key={i}>{p}</p>
           ))}
         </div>

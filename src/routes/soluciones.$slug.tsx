@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProductCard } from "@/components/ProductCard";
-import { findGroup, productsByGroup, type CategoryGroup } from "@/data/products";
+import { findGroup, productsByGroup, type CategoryGroup, type Product } from "@/data/products";
 
 export const Route = createFileRoute("/soluciones/$slug")({
   loader: ({ params }) => {
@@ -52,7 +52,7 @@ function GroupPage() {
           <SectionHeading eyebrow={`${items.length} productos`} title="Portafolio de la línea" />
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <ProductCard key={(p as Product).slug} product={p as Product} />
             ))}
           </div>
         </div>

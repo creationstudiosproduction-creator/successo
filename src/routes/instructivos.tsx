@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Droplets, HardHat, FlaskConical, Spray } from "lucide-react";
+import { Droplets, HardHat, FlaskConical, SprayCan } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 
 export const Route = createFileRoute("/instructivos")({
@@ -43,7 +43,7 @@ const guides = [
     ],
   },
   {
-    icon: Spray,
+    icon: SprayCan,
     title: "Cómo aplicar los productos correctamente",
     body: [
       "Aplica en horas frescas (antes de las 10 am o después de las 4 pm).",

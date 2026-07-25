@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Beaker, Download, Sparkles, Star, Target } from "lucide-react";
-import { findGroup, findProduct, productsByGroup } from "@/data/products";
+import { findGroup, findProduct, productsByGroup, type Product } from "@/data/products";
 import { waLink } from "@/lib/contact";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -153,7 +153,7 @@ function ProductPage() {
               )}
             </div>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((p) => (
+              {related.map((p: Product) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
             </div>
