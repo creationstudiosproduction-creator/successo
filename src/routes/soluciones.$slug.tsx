@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProductCard } from "@/components/ProductCard";
 import { findGroup, productsByGroup, type CategoryGroup, type Product } from "@/data/products";
+import { pageHead, jsonLd, breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/soluciones/$slug")({
   loader: ({ params }) => {
@@ -14,13 +15,35 @@ export const Route = createFileRoute("/soluciones/$slug")({
     if (!loaderData) {
       return { meta: [{ title: "Línea no encontrada · Successo" }, { name: "robots", content: "noindex" }] };
     }
-    const { group } = loaderData;
+    const { group, items } = loaderData;
     return {
-      meta: [
-        { title: `${group.title} · Successo` },
-        { name: "description", content: group.description },
-        { property: "og:title", content: `${group.title} · Successo` },
-        { property: "og:description", content: group.description },
+      ...pageHead({
+        title: `${group.title} | Bioinsumos Successo`,
+        description: `${group.description}`.slice(0, 158),
+        path: `/soluciones/${group.slug}`,
+      }),
+      scripts: [
+        breadcrumbJsonLd([
+          { name: "Inicio", path: "/" },
+          { name: "Soluciones", path: "/soluciones" },
+          { name: group.title, path: `/soluciones/${group.slug}` },
+        ]),
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: group.title,
+          description: group.description,
+          url: `${SITE_URL}/soluciones/${group.slug}`,
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: items.map((p, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: p.nameNational,
+              url: `${SITE_URL}/productos/${p.slug}`,
+            })),
+          },
+        }),
       ],
     };
   },

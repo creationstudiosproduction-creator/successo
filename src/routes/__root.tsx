@@ -14,6 +14,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
+import { SITE_URL } from "@/lib/seo";
+import { CONTACT_EMAIL, SOCIAL_LINKS, WHATSAPP_NUMBER } from "@/lib/contact";
 
 function NotFoundComponent() {
   return (
@@ -83,6 +85,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Agroindustrias Successo · Desintoxicando el planeta" },
       { name: "description", content: "Bioinsumos microbiológicos, bioestimulantes y nutrición vegetal para producir más y mejores resultados de forma sustentable." },
       { name: "author", content: "Agroindustrias Successo" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { property: "og:site_name", content: "Agroindustrias Successo" },
+      { property: "og:locale", content: "es_GT" },
+      { name: "geo.region", content: "GT" },
+      { name: "geo.placename", content: "Ciudad San Cristóbal, Mixco, Guatemala" },
       { property: "og:title", content: "Agroindustrias Successo · Desintoxicando el planeta" },
       { property: "og:description", content: "Bioinsumos microbiológicos, bioestimulantes y nutrición vegetal para producir más y mejores resultados de forma sustentable." },
       { property: "og:type", content: "website" },
@@ -101,6 +108,54 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: "Agroindustrias Successo",
+              alternateName: ["Successo", "Successo by Novigo Natura", "Grupo Novigo Natura"],
+              url: SITE_URL,
+              slogan: "¡Desintoxicando el planeta!",
+              description:
+                "Bioinsumos microbiológicos, bioestimulantes y nutrición vegetal para una agricultura productiva y sustentable.",
+              email: CONTACT_EMAIL,
+              telephone: `+${WHATSAPP_NUMBER}`,
+              areaServed: ["GT", "MX", "CL"],
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Ciudad San Cristóbal, zona 8 de Mixco",
+                addressLocality: "Mixco",
+                addressRegion: "Guatemala",
+                addressCountry: "GT",
+              },
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  telephone: `+${WHATSAPP_NUMBER}`,
+                  contactType: "customer support",
+                  areaServed: ["GT", "MX", "CL"],
+                  availableLanguage: ["es"],
+                },
+              ],
+              sameAs: [SOCIAL_LINKS.facebook, SOCIAL_LINKS.instagram, SOCIAL_LINKS.linkedin],
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: SITE_URL,
+              name: "Agroindustrias Successo",
+              inLanguage: "es-GT",
+              publisher: { "@id": `${SITE_URL}/#organization` },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -110,7 +165,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <HeadContent />
       </head>

@@ -3,6 +3,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import { OrganicTag } from "@/components/OrganicTag";
 import { Reveal } from "@/components/Reveal";
 import { blogPosts } from "@/data/blog";
+import { pageHead, jsonLd, breadcrumbJsonLd, SITE_URL, abs } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -16,12 +17,32 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     const { post } = loaderData;
     return {
-      meta: [
-        { title: `${post.title} · Blog Successo` },
-        { name: "description", content: post.excerpt },
-        { property: "og:title", content: post.title },
-        { property: "og:description", content: post.excerpt },
-        { property: "og:type", content: "article" },
+      ...pageHead({
+        title: `${post.title} | Successo`.slice(0, 70),
+        description: post.excerpt.slice(0, 158),
+        path: `/blog/${post.slug}`,
+        type: "article",
+        image: post.image,
+      }),
+      scripts: [
+        breadcrumbJsonLd([
+          { name: "Inicio", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]),
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: post.title,
+          description: post.excerpt,
+          about: post.crop,
+          articleSection: post.category,
+          image: abs(post.image),
+          url: `${SITE_URL}/blog/${post.slug}`,
+          inLanguage: "es-GT",
+          author: { "@type": "Organization", name: post.authors ?? "Agroindustrias Successo" },
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        }),
       ],
     };
   },

@@ -4,14 +4,38 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { OrganicTag } from "@/components/OrganicTag";
 import { Reveal } from "@/components/Reveal";
 import { categoryGroups, productsByGroup } from "@/data/products";
+import { pageHead, jsonLd, breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/soluciones/")({
   head: () => ({
-    meta: [
-      { title: "Soluciones biológicas · Successo" },
-      { name: "description", content: "Explora el portafolio Successo: sanidad vegetal, nutrición, bioestimulantes, coadyuvantes, biorremediadores, control etológico, rodenticidas y pecuario." },
-      { property: "og:title", content: "Soluciones biológicas · Successo" },
-      { property: "og:description", content: "Bioinsumos microbiológicos y tecnologías sustentables para cada etapa del cultivo." },
+    ...pageHead({
+      title: "Portafolio de bioinsumos y soluciones biológicas | Successo",
+      description:
+        "Sanidad vegetal, nutrición y bioestimulantes, coadyuvantes, biorremediadores, control etológico, rodenticidas y línea pecuaria: 7 líneas de bioinsumos Successo.",
+      path: "/soluciones",
+      keywords:
+        "insecticidas microbiológicos, fungicidas biológicos, nematicidas biológicos, bioestimulantes, coadyuvantes agrícolas, biorremediadores",
+    }),
+    scripts: [
+      breadcrumbJsonLd([
+        { name: "Inicio", path: "/" },
+        { name: "Soluciones", path: "/soluciones" },
+      ]),
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Portafolio Successo",
+        url: `${SITE_URL}/soluciones`,
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: categoryGroups.map((g, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: g.title,
+            url: `${SITE_URL}/soluciones/${g.slug}`,
+          })),
+        },
+      }),
     ],
   }),
   component: SolucionesIndex,

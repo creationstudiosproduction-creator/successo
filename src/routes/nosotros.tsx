@@ -5,14 +5,21 @@ import { OrganicTag } from "@/components/OrganicTag";
 import labImg from "@/assets/lab-science.webp";
 import leafImg from "@/assets/leaf-macro.webp";
 import { Award, Globe2, HeartHandshake, Leaf, Microscope, Rocket, ShieldCheck, Sparkles } from "lucide-react";
+import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/nosotros")({
   head: () => ({
-    meta: [
-      { title: "Nosotros · Agroindustrias Successo" },
-      { name: "description", content: "Somos Successo, marca del Grupo Novigo Natura. Devolvemos el equilibrio a la naturaleza con tecnología biológica desarrollada junto a los mejores centros de investigación." },
-      { property: "og:title", content: "Nosotros · Agroindustrias Successo" },
-      { property: "og:description", content: "Misión, visión, valores, equipo y presencia internacional del Grupo Novigo Natura." },
+    ...pageHead({
+      title: "Nosotros | Agroindustrias Successo · Grupo Novigo Natura",
+      description:
+        "Successo, marca del Grupo Novigo Natura: misión, visión, valores, investigación y presencia en Guatemala, México y Chile con tecnología biológica.",
+      path: "/nosotros",
+    }),
+    scripts: [
+      breadcrumbJsonLd([
+        { name: "Inicio", path: "/" },
+        { name: "Nosotros", path: "/nosotros" },
+      ]),
     ],
   }),
   component: NosotrosPage,
@@ -94,7 +101,7 @@ function NosotrosPage() {
             <SectionHeading eyebrow="Grupo Novigo Natura" title="Un consorcio con presencia internacional." />
             <Reveal className="reveal-group mt-8 space-y-3">
               {[
-                ["Guatemala", "Sede corporativa · Km 16.5 Carretera al Salvador"],
+                ["Guatemala", "Sede corporativa · Ciudad San Cristóbal, zona 8 de Mixco"],
                 ["México", "Operación y distribución"],
                 ["Chile", "I+D microbiológica"],
               ].map(([c, d]) => (

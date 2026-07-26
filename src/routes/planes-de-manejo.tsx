@@ -4,14 +4,21 @@ import { Reveal } from "@/components/Reveal";
 import coffeeImg from "@/assets/crop-coffee.webp";
 import bananaImg from "@/assets/crop-banana.webp";
 import avocadoImg from "@/assets/crop-avocado.webp";
+import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/planes-de-manejo")({
   head: () => ({
-    meta: [
-      { title: "Planes de manejo por cultivo · Successo" },
-      { name: "description", content: "Programas biológicos Successo diseñados por cultivo: café, banano, aguacate, hortalizas, ornamentales y más." },
-      { property: "og:title", content: "Planes de manejo por cultivo · Successo" },
-      { property: "og:description", content: "Protocolos integrales de sanidad y nutrición para cada etapa fenológica." },
+    ...pageHead({
+      title: "Planes de manejo biológico por cultivo | Successo",
+      description:
+        "Programas biológicos Successo por cultivo y etapa fenológica: café, banano, aguacate, hortalizas, melón, ornamentales y más. Asesoría técnica gratuita.",
+      path: "/planes-de-manejo",
+    }),
+    scripts: [
+      breadcrumbJsonLd([
+        { name: "Inicio", path: "/" },
+        { name: "Planes de manejo", path: "/planes-de-manejo" },
+      ]),
     ],
   }),
   component: PlanesPage,

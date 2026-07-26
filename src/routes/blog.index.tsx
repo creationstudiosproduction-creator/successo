@@ -4,14 +4,33 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { OrganicBlobs } from "@/components/OrganicBlobs";
 import { blogPosts } from "@/data/blog";
+import { pageHead, breadcrumbJsonLd, jsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
-    meta: [
-      { title: "Blog · Successo" },
-      { name: "description", content: "Boletines, casos de campo y noticias del Grupo Novigo Natura y Agroindustrias Successo." },
-      { property: "og:title", content: "Blog · Successo" },
-      { property: "og:description", content: "Contenido técnico y casos de campo con bioinsumos Successo." },
+    ...pageHead({
+      title: "Blog técnico: boletines y casos de campo | Successo",
+      description:
+        "Boletines técnicos y resultados de campo con bioinsumos Successo en café, banano, melón, brócoli, sandía, ejote francés y ornamentales.",
+      path: "/blog",
+    }),
+    scripts: [
+      breadcrumbJsonLd([
+        { name: "Inicio", path: "/" },
+        { name: "Blog", path: "/blog" },
+      ]),
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        name: "Blog técnico Successo",
+        url: `${SITE_URL}/blog`,
+        blogPost: blogPosts.map((p) => ({
+          "@type": "BlogPosting",
+          headline: p.title,
+          description: p.excerpt,
+          url: `${SITE_URL}/blog/${p.slug}`,
+        })),
+      }),
     ],
   }),
   component: BlogIndex,

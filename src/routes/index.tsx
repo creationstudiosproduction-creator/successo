@@ -13,14 +13,60 @@ import { OrganicTag } from "@/components/OrganicTag";
 import { OrganicBlobs } from "@/components/OrganicBlobs";
 import { Reveal } from "@/components/Reveal";
 import { categoryGroups, products } from "@/data/products";
+import { pageHead, jsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "Agroindustrias Successo · Desintoxicando el planeta" },
-      { name: "description", content: "Bioinsumos microbiológicos, bioestimulantes y nutrición vegetal para producir más y mejores resultados de forma sustentable." },
-      { property: "og:title", content: "Agroindustrias Successo · Desintoxicando el planeta" },
-      { property: "og:description", content: "Bioinsumos microbiológicos, bioestimulantes y nutrición vegetal para producir más y mejores resultados de forma sustentable." },
+    ...pageHead({
+      title: "Bioinsumos agrícolas en Guatemala | Agroindustrias Successo",
+      description:
+        "Insecticidas y fungicidas microbiológicos, nematicidas biológicos, bioestimulantes y nutrición vegetal. Asesoría técnica Successo por WhatsApp: +502 2299 5800.",
+      path: "/",
+      keywords:
+        "bioinsumos Guatemala, insecticida microbiológico, fungicida biológico, nematicida biológico, bioestimulantes, Metaveria, TrihB, agricultura sustentable",
+    }),
+    scripts: [
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "¿Qué es Agroindustrias Successo?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Successo es la marca comercial del Grupo Novigo Natura que desarrolla y distribuye bioinsumos agrícolas: insecticidas y fungicidas microbiológicos, nematicidas biológicos, bioestimulantes, nutrición vegetal, coadyuvantes, biorremediadores, control etológico, rodenticidas y línea pecuaria.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "¿Dónde puedo comprar bioinsumos Successo en Guatemala?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "La sede corporativa está en Ciudad San Cristóbal, zona 8 de Mixco, Guatemala, con cobertura nacional y distribuidores autorizados. Puedes solicitar cotización por WhatsApp al +502 2299 5800.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "¿Los productos Successo son compatibles con producción de exportación?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Sí. Son bioinsumos de origen biológico con registros vigentes, aptos para programas de manejo integrado y producción de exportación con residualidad controlada.",
+            },
+          },
+        ],
+      }),
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Líneas de solución Successo",
+        itemListElement: categoryGroups.map((g, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: g.title,
+          url: `${SITE_URL}/soluciones/${g.slug}`,
+        })),
+      }),
     ],
   }),
   component: Home,
@@ -295,7 +341,7 @@ function Home() {
               />
               <div className="mt-8 space-y-3">
                 {[
-                  ["Guatemala", "Sede corporativa · Km 16.5 Carretera al Salvador"],
+                  ["Guatemala", "Sede corporativa · Ciudad San Cristóbal, zona 8 de Mixco"],
                   ["México", "Distribución y operación agrícola"],
                   ["Chile", "Investigación y desarrollo microbiológico"],
                 ].map(([c, d]) => (
