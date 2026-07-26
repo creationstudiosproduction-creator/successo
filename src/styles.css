@@ -194,6 +194,29 @@
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 6px 18px -6px color-mix(in oklab, var(--leaf) 55%, transparent); }
+  50% { box-shadow: 0 12px 34px -6px color-mix(in oklab, var(--leaf) 80%, transparent); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer-x {
+  0% { background-position: -140% 0; }
+  100% { background-position: 240% 0; }
+}
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translate3d(-14px, 10px, 0) rotate(-1.5deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ripple-out {
+  0% { transform: scale(0.7); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
 
 @utility animate-float-slow {
   animation: float-slow 9s ease-in-out infinite;
@@ -203,6 +226,26 @@
 }
 @utility animate-seed-pulse {
   animation: seed-pulse 2.4s ease-in-out infinite;
+}
+@utility animate-glow-pulse {
+  animation: glow-pulse 3.2s ease-in-out infinite;
+}
+@utility animate-sway {
+  animation: sway 7s ease-in-out infinite;
+}
+@utility animate-spin-slow {
+  animation: spin-slow 26s linear infinite;
+}
+@utility animate-ripple {
+  animation: ripple-out 2.6s ease-out infinite;
+}
+@utility animate-shimmer {
+  background-size: 220% 100%;
+  animation: shimmer-x 4.5s linear infinite;
+}
+@utility menu-item-in {
+  animation: menu-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--i, 0ms);
 }
 @utility marquee-track {
   display: flex;
@@ -230,7 +273,13 @@
   .marquee-track,
   .animate-float-slow,
   .animate-drift,
-  .animate-seed-pulse { animation: none !important; }
+  .animate-seed-pulse,
+  .animate-glow-pulse,
+  .animate-sway,
+  .animate-spin-slow,
+  .animate-ripple,
+  .animate-shimmer,
+  .menu-item-in { animation: none !important; }
 }
 
 /* Reveal escalonado para grillas */
