@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Leaf } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
+import { OrganicTag } from "@/components/OrganicTag";
 import { categoryGroups, productsByGroup } from "@/data/products";
 
 export const Route = createFileRoute("/soluciones/")({
@@ -21,9 +22,7 @@ function SolucionesIndex() {
       <section className="relative overflow-hidden bg-leaf-deep py-24 text-white">
         <div className="absolute inset-0 hero-radial" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest">
-            <Leaf className="h-3.5 w-3.5" /> Portafolio
-          </span>
+          <OrganicTag tone="dark">Portafolio</OrganicTag>
           <h1 className="mt-6 max-w-3xl font-display text-5xl font-extrabold leading-tight sm:text-6xl">
             Un bioinsumo para cada momento del cultivo.
           </h1>

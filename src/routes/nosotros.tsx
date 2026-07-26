@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
+import { OrganicTag } from "@/components/OrganicTag";
 import labImg from "@/assets/lab-science.webp";
 import leafImg from "@/assets/leaf-macro.webp";
 import { Award, Globe2, HeartHandshake, Leaf, Microscope, Rocket, ShieldCheck, Sparkles } from "lucide-react";
@@ -34,9 +35,7 @@ function NosotrosPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-bark via-bark/80 to-transparent" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest">
-            <Leaf className="h-3.5 w-3.5" /> Quiénes somos
-          </span>
+          <OrganicTag tone="dark">Quiénes somos</OrganicTag>
           <h1 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-tight sm:text-6xl">
             Devolvemos el equilibrio a la naturaleza <span className="text-[color:var(--leaf-soft)]">de forma nativa.</span>
           </h1>
