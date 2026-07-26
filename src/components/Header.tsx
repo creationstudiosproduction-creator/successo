@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Facebook, Instagram, Leaf, Linkedin, MessageCircle, Navigation, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import logoAsset from "@/assets/successo-logo.png.asset.json";
+import { SOCIAL_LINKS, WAZE_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
 
 const nav = [
   { to: "/", label: "Inicio" },
@@ -23,6 +24,13 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
     <header
@@ -65,34 +73,95 @@ export function Header() {
         </div>
         <button
           onClick={() => setOpen((v) => !v)}
-          className="rounded-full p-2 text-foreground lg:hidden"
+          className="relative grid h-11 w-11 place-items-center rounded-full bg-leaf-soft text-leaf-deep lg:hidden"
           aria-label="Menú"
+          aria-expanded={open}
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {!open && (
+            <span className="pointer-events-none absolute inset-0 animate-ripple rounded-full bg-leaf/30" />
+          )}
+          {open ? (
+            <X className="relative h-6 w-6" />
+          ) : (
+            <span className="relative flex flex-col items-end gap-[5px]">
+              <span className="block h-[2px] w-6 rounded-full bg-leaf-deep" />
+              <span className="block h-[2px] w-4 rounded-full bg-leaf-deep" />
+              <span className="block h-[2px] w-5 rounded-full bg-leaf-deep" />
+            </span>
+          )}
         </button>
       </div>
       {open && (
-        <div className="border-t border-border bg-background/95 backdrop-blur lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
-            {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 text-base font-medium text-foreground/80 hover:bg-secondary"
-                activeProps={{ className: "text-foreground bg-secondary" }}
-                activeOptions={{ exact: n.to === "/" }}
-              >
-                {n.label}
-              </Link>
-            ))}
-            <Link
-              to="/contacto"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-leaf px-5 py-3 text-sm font-semibold text-white"
+        <div className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-cream/97 backdrop-blur-xl lg:hidden">
+          {/* Formas orgánicas en movimiento */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="absolute -left-16 top-8 h-56 w-56 animate-float-slow bg-leaf-soft blur-2xl [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
+            <div className="absolute -right-10 top-1/3 h-64 w-64 animate-drift bg-leaf/15 blur-3xl [border-radius:38%_62%_58%_42%/54%_44%_56%_46%]" />
+            <div className="absolute bottom-6 left-1/4 h-40 w-40 animate-float-slow bg-leaf-soft/70 blur-2xl [border-radius:48%_52%_36%_64%/58%_42%_58%_42%]" />
+          </div>
+
+          <nav className="relative mx-auto flex max-w-xl flex-col px-5 py-8">
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-leaf-deep">
+              <Leaf className="h-4 w-4 animate-sway" />
+              Menú
+            </div>
+            <div className="mt-5 flex flex-col gap-2.5">
+              {nav.map((n, i) => (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  onClick={() => setOpen(false)}
+                  style={{ ["--i" as string]: `${i * 55}ms` }}
+                  className="menu-item-in group relative flex items-center justify-between border border-border bg-white/85 px-5 py-4 shadow-sm transition-all active:scale-[0.98] [border-radius:6px_28px_6px_28px]"
+                  activeProps={{ className: "border-leaf bg-leaf-soft" }}
+                  activeOptions={{ exact: n.to === "/" }}
+                >
+                  <span className="font-display text-xl font-bold text-bark">{n.label}</span>
+                  <span className="text-[10px] font-bold tabular-nums text-leaf-deep/70">
+                    0{i + 1}
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <div
+              className="menu-item-in mt-6 flex flex-col gap-3"
+              style={{ ["--i" as string]: `${nav.length * 55}ms` }}
             >
-              Solicita asesoría
-            </Link>
+              <a
+                href={waLink("Hola Successo, quiero recibir asesoría técnica.")}
+                target="_blank"
+                rel="noopener"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-leaf px-5 py-4 text-sm font-semibold text-white animate-glow-pulse"
+              >
+                <MessageCircle className="h-4 w-4" /> WhatsApp {WHATSAPP_DISPLAY}
+              </a>
+              <Link
+                to="/contacto"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center rounded-2xl border border-leaf px-5 py-4 text-sm font-semibold text-leaf-deep"
+              >
+                Solicita asesoría
+              </Link>
+              <div className="mt-2 flex items-center justify-center gap-3">
+                <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener" aria-label="Facebook" className="rounded-full bg-white p-3 text-earth shadow-sm ring-1 ring-border">
+                  <Facebook className="h-4 w-4" />
+                </a>
+                <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener" aria-label="Instagram" className="rounded-full bg-white p-3 text-earth shadow-sm ring-1 ring-border">
+                  <Instagram className="h-4 w-4" />
+                </a>
+                <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className="rounded-full bg-white p-3 text-earth shadow-sm ring-1 ring-border">
+                  <Linkedin className="h-4 w-4" />
+                </a>
+                <a href={WAZE_URL} target="_blank" rel="noopener" aria-label="Waze" className="rounded-full bg-white p-3 text-earth shadow-sm ring-1 ring-border">
+                  <Navigation className="h-4 w-4" />
+                </a>
+              </div>
+              <p className="pb-4 text-center text-xs text-earth">
+                Ciudad San Cristóbal, zona 8 de Mixco · ¡Desintoxicando el planeta!
+              </p>
+            </div>
           </nav>
         </div>
       )}
