@@ -63,7 +63,7 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-full px-4 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-foreground"
+              className="rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-foreground"
               activeProps={{ className: "text-foreground bg-secondary" }}
               activeOptions={{ exact: n.to === "/" }}
             >

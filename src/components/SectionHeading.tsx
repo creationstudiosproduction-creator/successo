@@ -29,7 +29,7 @@ export function SectionHeading({
         {title}
       </h2>
       {description && (
-        <p className={`mt-5 text-lg leading-relaxed ${tone === "dark" ? "text-white/80" : "text-earth"}`}>
+        <p className={`mt-5 text-lg leading-relaxed ${tone === "dark" ? "text-white/90" : "text-earth"}`}>
           {description}
         </p>
       )}

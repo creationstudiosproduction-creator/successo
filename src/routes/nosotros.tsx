@@ -47,7 +47,7 @@ function NosotrosPage() {
           <h1 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-tight sm:text-6xl">
             Devolvemos el equilibrio a la naturaleza <span className="text-[color:var(--leaf-soft)]">de forma nativa.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/85">
+          <p className="mt-6 max-w-2xl text-lg text-white/90">
             Entendemos la interacción de la vida por debajo y por encima del suelo, por lo que nos
             unimos con los mejores centros de investigación para desarrollar tecnologías que nos
             permiten producir más y mejores alimentos.

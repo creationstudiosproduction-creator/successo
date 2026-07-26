@@ -125,7 +125,7 @@ function Home() {
               Desintoxicando <span className="text-[color:var(--leaf-soft)]">el planeta</span>,
               un cultivo a la vez.
             </Reveal>
-            <Reveal as="p" delay={160} className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+            <Reveal as="p" delay={160} className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
               Tecnología biológica que controla plagas y enfermedades, regenera el suelo y
               produce más y mejores alimentos.
             </Reveal>
@@ -168,7 +168,7 @@ function Home() {
               ].map(([n, l]) => (
                 <div key={l} className="transition-transform duration-500 hover:-translate-y-1">
                   <div className="font-display text-2xl font-bold text-white sm:text-3xl">{n}</div>
-                  <div className="mt-0.5 text-[10px] uppercase tracking-widest text-white/70">{l}</div>
+                  <div className="mt-0.5 text-[10px] uppercase tracking-widest text-white/90">{l}</div>
                 </div>
               ))}
             </Reveal>
@@ -330,7 +330,7 @@ function Home() {
           {[...values, ...values, ...values, ...values].map((v, i) => (
             <span key={`${v}-${i}`} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
               {v}
-              <span className="text-white/50">◆</span>
+              <span className="text-white/80">◆</span>
             </span>
           ))}
         </div>

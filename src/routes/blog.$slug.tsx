@@ -69,7 +69,7 @@ function BlogPost() {
               {post.title}
             </h1>
             {post.authors && (
-              <p className="mt-3 text-sm text-white/75">{post.authors}</p>
+              <p className="mt-3 text-sm text-white/90">{post.authors}</p>
             )}
           </div>
         </div>
