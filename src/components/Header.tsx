@@ -34,9 +34,9 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all ${
+      className={`sticky top-0 z-50 w-full transition-all ${
         scrolled
-          ? "border-b border-border/60 bg-background/85 backdrop-blur-md"
+          ? "border-b border-border/60 bg-background/95 shadow-sm backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
@@ -45,7 +45,7 @@ export function Header() {
           <img
             src={logoAsset.url}
             alt="Successo by Novigo Natura"
-            className="h-11 w-auto"
+            className="h-14 w-auto sm:h-16"
             width={180}
             height={80}
           />
@@ -73,7 +73,7 @@ export function Header() {
         </div>
         <button
           onClick={() => setOpen((v) => !v)}
-          className="relative grid h-11 w-11 place-items-center rounded-full bg-leaf-soft text-leaf-deep lg:hidden"
+          className="relative grid h-12 w-12 place-items-center rounded-full bg-leaf text-white shadow-lg shadow-leaf/30 ring-2 ring-white/80 lg:hidden"
           aria-label="Menú"
           aria-expanded={open}
         >
@@ -84,15 +84,15 @@ export function Header() {
             <X className="relative h-6 w-6" />
           ) : (
             <span className="relative flex flex-col items-end gap-[5px]">
-              <span className="block h-[2px] w-6 rounded-full bg-leaf-deep" />
-              <span className="block h-[2px] w-4 rounded-full bg-leaf-deep" />
-              <span className="block h-[2px] w-5 rounded-full bg-leaf-deep" />
+              <span className="block h-[2.5px] w-6 rounded-full bg-white" />
+              <span className="block h-[2.5px] w-4 rounded-full bg-white" />
+              <span className="block h-[2.5px] w-5 rounded-full bg-white" />
             </span>
           )}
         </button>
       </div>
       {open && (
-        <div className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-cream/97 backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-cream/[0.98] backdrop-blur-xl lg:hidden">
           {/* Formas orgánicas en movimiento */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -left-16 top-8 h-56 w-56 animate-float-slow bg-leaf-soft blur-2xl [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
