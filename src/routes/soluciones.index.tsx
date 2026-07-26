@@ -58,7 +58,7 @@ function SolucionesIndex() {
         </div>
       </section>
 
-      <section className="bg-background py-12">
+      <section className="defer-paint bg-background py-12">
         <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-10">
           {categoryGroups.map((g, i) => {
             const items = productsByGroup(g.slug);

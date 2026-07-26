@@ -55,7 +55,7 @@ function NosotrosPage() {
         </div>
       </section>
 
-      <section className="bg-background py-14">
+      <section className="defer-paint bg-background py-14">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
           <div>
             <SectionHeading
@@ -77,7 +77,7 @@ function NosotrosPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-14">
+      <section className="defer-paint surface-tint py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow="Nuestros valores" title="Seis principios que sostienen todo lo que hacemos." />
           <Reveal className="reveal-group mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -94,7 +94,7 @@ function NosotrosPage() {
         </div>
       </section>
 
-      <section className="bg-background py-14">
+      <section className="defer-paint bg-background py-14">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
           <img src={labImg} alt="Investigación y desarrollo de bioinsumos en laboratorio" className="aspect-[4/3] w-full object-cover shadow-2xl [border-radius:1rem_3.5rem_1rem_3.5rem]" loading="lazy" />
           <div>
@@ -118,7 +118,7 @@ function NosotrosPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-14">
+      <section className="defer-paint surface-tint py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow="Certificaciones y registros" title="Cumplimiento y respaldo técnico." />
           <Reveal className="reveal-group mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
