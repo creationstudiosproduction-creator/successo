@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Quote } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/testimoniales")({
   head: () => ({
@@ -54,9 +55,9 @@ function TestimonialsPage() {
         </div>
       </section>
       <section className="bg-cream pb-24">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-10">
+        <Reveal className="reveal-group mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-10">
           {items.map((t) => (
-            <figure key={t.crop} className="rounded-3xl border border-border bg-white p-8">
+            <figure key={t.crop} className="border border-border bg-white p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-leaf hover:shadow-xl [border-radius:8px_44px_8px_44px]">
               <Quote className="h-8 w-8 text-leaf" />
               <blockquote className="mt-4 font-display text-xl leading-relaxed text-bark">
                 “{t.quote}”
@@ -67,7 +68,7 @@ function TestimonialsPage() {
               </figcaption>
             </figure>
           ))}
-        </div>
+        </Reveal>
       </section>
     </div>
   );
