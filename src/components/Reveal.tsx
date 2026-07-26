@@ -19,6 +19,7 @@ export function Reveal({
   immediate?: boolean;
 }) {
   const ref = useRef<HTMLElement | null>(null);
+  const raf = useRef(0);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
