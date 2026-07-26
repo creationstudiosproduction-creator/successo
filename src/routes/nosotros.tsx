@@ -39,7 +39,7 @@ function NosotrosPage() {
     <div>
       <section className="relative overflow-hidden bg-bark text-white">
         <div className="absolute inset-0 opacity-40">
-          <img src={leafImg} alt="" className="h-full w-full object-cover" />
+          <img src={leafImg} alt="" className="h-full w-full object-cover" width={943} height={1100} loading="eager" fetchPriority="high" decoding="async" />
           <div className="absolute inset-0 bg-gradient-to-r from-bark via-bark/80 to-transparent" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:py-20">

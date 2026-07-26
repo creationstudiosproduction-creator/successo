@@ -303,6 +303,7 @@
 [data-reveal="visible"] {
   opacity: 1;
   transform: none;
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -460,7 +461,6 @@
 }
 
 @utility scroll-parallax {
-  will-change: transform;
   @supports (animation-timeline: view()) {
     animation: parallax-rise linear both;
     animation-timeline: view();
@@ -468,7 +468,6 @@
   }
 }
 @utility scroll-parallax-soft {
-  will-change: transform;
   @supports (animation-timeline: view()) {
     animation: parallax-sink linear both;
     animation-timeline: view();
@@ -476,7 +475,6 @@
   }
 }
 @utility scroll-zoom {
-  will-change: transform;
   @supports (animation-timeline: view()) {
     animation: scroll-zoom-out linear both;
     animation-timeline: view();
@@ -494,7 +492,11 @@
 /* En mobile se reducen las amplitudes y se apaga el parallax pesado */
 @media (max-width: 640px) {
   .scroll-parallax,
-  .scroll-parallax-soft { animation: none !important; }
+  .scroll-parallax-soft,
+  .scroll-drift { animation: none !important; }
+  .animate-spin-slow,
+  .animate-shimmer,
+  .animate-ripple { animation: none !important; }
   [data-reveal] { transform: translate3d(0, 16px, 0); }
   [data-reveal][data-variant="scale"] { transform: translate3d(0, 14px, 0) scale(0.97); }
   [data-reveal][data-variant="tilt"] { transform: translate3d(0, 16px, 0) rotate(-1deg); }

@@ -58,8 +58,11 @@ function BlogPost() {
           src={post.image}
           alt=""
           className="h-full w-full scale-105 object-cover transition-transform duration-[1200ms]"
-          width={1200}
-          height={750}
+          width={1100}
+          height={688}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bark/70 via-bark/20 to-transparent" />
         <div className="absolute inset-x-0 bottom-0">
