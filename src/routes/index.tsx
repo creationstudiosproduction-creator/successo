@@ -123,9 +123,10 @@ function Home() {
               delay={80}
               className="mt-5 font-display text-5xl font-extrabold leading-[1.03] text-white sm:text-6xl lg:text-7xl"
             >
-              Bioinsumos agrícolas en Guatemala:{" "}
-              <span className="text-[color:var(--leaf-soft)]">desintoxicando el planeta</span>,
-              un cultivo a la vez.
+              Bioinsumos agrícolas{" "}
+              <span className="block text-[color:var(--leaf-soft)]">
+                Desintoxicando el planeta, un cultivo a la vez.
+              </span>
             </Reveal>
             <Reveal as="p" delay={160} className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
               Tecnología biológica que controla plagas y enfermedades, regenera el suelo y
