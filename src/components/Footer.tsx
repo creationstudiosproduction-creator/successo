@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import logoAsset from "@/assets/successo-logo.webp.asset.json";
+import logoAsset from "@/assets/successo-logo.png.asset.json";
 import { CONTACT_ADDRESS, CONTACT_EMAIL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
 
 export function Footer() {
