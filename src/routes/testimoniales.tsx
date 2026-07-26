@@ -54,7 +54,7 @@ function TestimonialsPage() {
     <div>
       <section className="bg-background py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <SectionHeading
+          <SectionHeading as="h1"
             eyebrow="Testimonios"
             title="La voz de los productores que ya trabajan con nosotros."
             description="Casos reales seleccionados de nuestros boletines técnicos por cultivo."
