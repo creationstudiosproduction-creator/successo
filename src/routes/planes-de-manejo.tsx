@@ -48,7 +48,7 @@ const plans = [
 function PlanesPage() {
   return (
     <div>
-      <section className="bg-background py-12">
+      <section className="defer-paint bg-background py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading as="h1"
             eyebrow="Planes de manejo"
@@ -57,12 +57,12 @@ function PlanesPage() {
           />
         </div>
       </section>
-      <section className="bg-cream py-8 pb-14">
+      <section className="defer-paint surface-tint py-8 pb-14">
         <Reveal className="reveal-group mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-10">
           {plans.map((p) => (
             <div key={p.crop} className="overflow-hidden border border-border bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl [border-radius:8px_44px_8px_44px]">
               <div className="relative aspect-[4/3]">
-                <img src={p.img} alt={p.crop} className="h-full w-full object-cover" loading="lazy" />
+                <img src={p.img} alt={p.crop} className="scroll-parallax h-full w-full object-cover" loading="lazy" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bark/80 to-transparent p-5">
                   <div className="text-xs font-semibold uppercase tracking-widest text-white/90">Cultivo</div>
                   <div className="font-display text-3xl font-bold text-white">{p.crop}</div>

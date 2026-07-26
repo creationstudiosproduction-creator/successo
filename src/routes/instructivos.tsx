@@ -64,7 +64,7 @@ const guides = [
 function InstructivosPage() {
   return (
     <div>
-      <section className="bg-cream py-12">
+      <section className="defer-paint surface-tint py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading as="h1"
             eyebrow="Buenas prácticas"
@@ -73,7 +73,7 @@ function InstructivosPage() {
           />
         </div>
       </section>
-      <section className="bg-background py-12">
+      <section className="defer-paint bg-background py-12">
         <Reveal className="reveal-group mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-10">
           {guides.map((g, i) => (
             <div key={g.title} className="border border-border bg-white p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-leaf hover:shadow-xl [border-radius:8px_44px_8px_44px]">

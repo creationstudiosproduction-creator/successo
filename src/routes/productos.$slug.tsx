@@ -71,7 +71,7 @@ function ProductPage() {
 
   return (
     <div>
-      <section className="bg-cream py-10">
+      <section className="defer-paint surface-tint py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-wrap items-center gap-2 text-xs text-earth">
             <Link to="/soluciones" className="hover:text-leaf-deep">Soluciones</Link>
@@ -89,7 +89,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="bg-background py-10">
+      <section className="defer-paint bg-background py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="overflow-hidden border border-border bg-white shadow-xl [border-radius:1rem_3.5rem_1rem_3.5rem]">
             <div className="grid grid-cols-1 lg:grid-cols-5">
@@ -168,7 +168,7 @@ function ProductPage() {
       </section>
 
       {related.length > 0 && (
-        <section className="bg-cream py-12">
+        <section className="defer-paint surface-tint py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <div className="flex items-end justify-between">
               <div>
@@ -194,7 +194,7 @@ function ProductPage() {
         </section>
       )}
 
-      <section className="bg-background py-10">
+      <section className="defer-paint bg-background py-10">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <Link to="/soluciones" className="inline-flex items-center gap-2 text-sm font-semibold text-earth hover:text-leaf-deep">
             <ArrowLeft className="h-4 w-4" /> Volver al portafolio

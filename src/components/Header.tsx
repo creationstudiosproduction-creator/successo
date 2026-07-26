@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import logoAsset from "@/assets/successo-logo.png.asset.json";
 import { SOCIAL_LINKS, WAZE_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 const nav = [
   { to: "/", label: "Inicio" },
@@ -46,12 +47,16 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="relative z-[1020] mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div
+        className={`relative z-[1020] mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-500 sm:px-6 lg:px-10 ${
+          scrolled ? "h-16" : "h-20"
+        }`}
+      >
         <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <img
             src={logoAsset.url}
             alt="Successo by Novigo Natura"
-            className="h-14 w-auto sm:h-16"
+            className={`w-auto transition-all duration-500 ${scrolled ? "h-11 sm:h-12" : "h-14 sm:h-16"}`}
             width={180}
             height={80}
             fetchPriority="high"
@@ -63,8 +68,8 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              activeProps={{ className: "text-foreground bg-secondary" }}
+              className="rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-leaf-100 hover:text-leaf-800"
+              activeProps={{ className: "text-leaf-800 bg-leaf-100" }}
               activeOptions={{ exact: n.to === "/" }}
             >
               {n.label}
@@ -74,7 +79,7 @@ export function Header() {
         <div className="hidden lg:block">
           <Link
             to="/contacto"
-            className="inline-flex items-center gap-2 rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-leaf/30 transition-all hover:bg-leaf-deep hover:shadow-md"
+            className="inline-flex items-center gap-2 rounded-full bg-leaf-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-leaf/30 transition-all hover:-translate-y-0.5 hover:bg-leaf-800 hover:shadow-md"
           >
             Solicita asesoría
           </Link>
@@ -99,6 +104,7 @@ export function Header() {
           )}
         </button>
       </div>
+      <ScrollProgress />
       {open && mounted && createPortal(
         <div className="fixed inset-0 z-[950] h-dvh overflow-y-auto bg-cream/[0.98] pt-20 backdrop-blur-xl lg:hidden">
           {/* Formas orgánicas en movimiento */}

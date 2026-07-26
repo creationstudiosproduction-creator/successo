@@ -48,6 +48,21 @@
   --color-leaf: var(--leaf);
   --color-leaf-soft: var(--leaf-soft);
   --color-leaf-deep: var(--leaf-deep);
+  --color-leaf-50: var(--leaf-50);
+  --color-leaf-100: var(--leaf-100);
+  --color-leaf-200: var(--leaf-200);
+  --color-leaf-300: var(--leaf-300);
+  --color-leaf-400: var(--leaf-400);
+  --color-leaf-500: var(--leaf-500);
+  --color-leaf-600: var(--leaf-600);
+  --color-leaf-700: var(--leaf-700);
+  --color-leaf-800: var(--leaf-800);
+  --color-leaf-900: var(--leaf-900);
+  --color-lime-accent: var(--lime-accent);
+  --color-moss: var(--moss);
+  --color-ember: var(--ember);
+  --color-ember-soft: var(--ember-soft);
+  --color-ember-deep: var(--ember-deep);
   --color-bark: var(--bark);
   --color-earth: var(--earth);
   --color-cream: var(--cream);
@@ -79,6 +94,28 @@
   --leaf: oklch(0.72 0.19 135);
   --leaf-soft: oklch(0.9 0.11 130);
   --leaf-deep: oklch(0.42 0.13 140);
+
+  /* Escala monocromática del verde de marca (hue ~135, OKLCH) */
+  --leaf-50: oklch(0.975 0.018 132);
+  --leaf-100: oklch(0.945 0.042 132);
+  --leaf-200: oklch(0.9 0.085 131);
+  --leaf-300: oklch(0.84 0.13 133);
+  --leaf-400: oklch(0.78 0.165 134);
+  --leaf-500: oklch(0.72 0.19 135);
+  --leaf-600: oklch(0.62 0.17 136);
+  --leaf-700: oklch(0.52 0.15 138);
+  --leaf-800: oklch(0.42 0.13 140);
+  --leaf-900: oklch(0.31 0.09 142);
+
+  /* Análogos de apoyo (solo degradados / blobs) */
+  --lime-accent: oklch(0.86 0.17 118);
+  --moss: oklch(0.6 0.1 158);
+
+  /* Complementario cálido controlado (acentos de conversión) */
+  --ember: oklch(0.72 0.15 62);
+  --ember-soft: oklch(0.92 0.06 72);
+  --ember-deep: oklch(0.48 0.12 55);
+
   --bark: oklch(0.32 0.04 60);
   --earth: oklch(0.42 0.03 80);
   --cream: oklch(0.98 0.012 95);
@@ -306,4 +343,131 @@
 
 @media (prefers-reduced-motion: reduce) {
   .reveal-group > * { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Ritmo cromático de secciones ---------- */
+@utility surface-tint {
+  background-image:
+    linear-gradient(180deg, color-mix(in oklab, var(--leaf-100) 55%, transparent), transparent 55%),
+    linear-gradient(0deg, color-mix(in oklab, var(--leaf-50) 90%, transparent), transparent 40%);
+  background-color: var(--cream);
+}
+
+@utility surface-deep {
+  background-image: linear-gradient(150deg, var(--leaf-900), color-mix(in oklab, var(--bark) 80%, var(--leaf-800)));
+  color: white;
+}
+
+@utility accent-underline {
+  background-image: linear-gradient(90deg, var(--leaf-500), var(--lime-accent), var(--ember));
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+  background-position: 0 100%;
+}
+
+/* ---------- Variantes de reveal ---------- */
+[data-reveal][data-variant="scale"] { transform: translate3d(0, 22px, 0) scale(0.94); }
+[data-reveal][data-variant="tilt"] { transform: translate3d(0, 26px, 0) rotate(-1.6deg) scale(0.97); }
+[data-reveal][data-variant="left"] { transform: translate3d(-32px, 0, 0); }
+[data-reveal][data-variant="right"] { transform: translate3d(32px, 0, 0); }
+[data-reveal][data-variant="mask"] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+[data-reveal][data-variant="mask"] > * {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 12px, 0);
+  transition:
+    clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="visible"][data-variant="mask"] > * {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+[data-reveal="visible"][data-variant="scale"],
+[data-reveal="visible"][data-variant="tilt"],
+[data-reveal="visible"][data-variant="left"],
+[data-reveal="visible"][data-variant="right"] { transform: none; }
+
+
+/* ---------- Animaciones ligadas al scroll (CSS nativo) ---------- */
+@keyframes parallax-rise {
+  from { transform: translate3d(0, 7%, 0) scale(1.06); }
+  to { transform: translate3d(0, -7%, 0) scale(1.06); }
+}
+@keyframes parallax-sink {
+  from { transform: translate3d(0, -4%, 0); }
+  to { transform: translate3d(0, 4%, 0); }
+}
+@keyframes scroll-zoom-out {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes scroll-drift-x {
+  from { transform: translate3d(-6%, 0, 0) rotate(-4deg); }
+  to { transform: translate3d(6%, 0, 0) rotate(4deg); }
+}
+@keyframes scroll-hue {
+  from { filter: hue-rotate(-12deg) saturate(0.9); }
+  to { filter: hue-rotate(12deg) saturate(1.15); }
+}
+
+@utility scroll-parallax {
+  will-change: transform;
+  @supports (animation-timeline: view()) {
+    animation: parallax-rise linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+@utility scroll-parallax-soft {
+  will-change: transform;
+  @supports (animation-timeline: view()) {
+    animation: parallax-sink linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+@utility scroll-zoom {
+  will-change: transform;
+  @supports (animation-timeline: view()) {
+    animation: scroll-zoom-out linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@utility scroll-drift {
+  @supports (animation-timeline: view()) {
+    animation: scroll-drift-x linear both, scroll-hue linear both;
+    animation-timeline: view(), view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+/* En mobile se reducen las amplitudes y se apaga el parallax pesado */
+@media (max-width: 640px) {
+  .scroll-parallax,
+  .scroll-parallax-soft { animation: none !important; }
+  [data-reveal] { transform: translate3d(0, 16px, 0); }
+  [data-reveal][data-variant="scale"] { transform: translate3d(0, 14px, 0) scale(0.97); }
+  [data-reveal][data-variant="tilt"] { transform: translate3d(0, 16px, 0) rotate(-1deg); }
+  [data-reveal][data-variant="left"] { transform: translate3d(-18px, 0, 0); }
+  [data-reveal][data-variant="right"] { transform: translate3d(18px, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-parallax,
+  .scroll-parallax-soft,
+  .scroll-zoom,
+  .scroll-drift { animation: none !important; }
+  [data-reveal][data-variant="mask"] > * { clip-path: none; transform: none; transition: none; }
+}
+
+/* Pintado diferido de secciones fuera de pantalla */
+@utility defer-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }

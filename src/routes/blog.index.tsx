@@ -50,7 +50,7 @@ function BlogIndex() {
           />
         </div>
       </section>
-      <section className="bg-cream pb-14">
+      <section className="defer-paint surface-tint pb-14">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-10">
           {blogPosts.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 90} className="flex">

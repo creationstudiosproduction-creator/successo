@@ -14,6 +14,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { OrganicTag } from "@/components/OrganicTag";
 import { OrganicBlobs } from "@/components/OrganicBlobs";
 import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 import { categoryGroups, products } from "@/data/products";
 import { pageHead, jsonLd, SITE_URL } from "@/lib/seo";
 
@@ -166,20 +167,26 @@ function Home() {
 
             <Reveal delay={320} className="mt-8 grid w-full grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
               {[
-                ["+30", "Bioinsumos"],
-                ["3", "Países"],
-                ["+15", "Cultivos"],
-                ["100%", "Biológico"],
-              ].map(([n, l]) => (
-                <div key={l} className="transition-transform duration-500 hover:-translate-y-1">
-                  <div className="font-display text-2xl font-bold text-white sm:text-3xl">{n}</div>
-                  <div className="mt-0.5 text-[10px] uppercase tracking-widest text-white/90">{l}</div>
+                { v: 30, prefix: "+", suffix: "", l: "Bioinsumos" },
+                { v: 3, prefix: "", suffix: "", l: "Países" },
+                { v: 15, prefix: "+", suffix: "", l: "Cultivos" },
+                { v: 100, prefix: "", suffix: "%", l: "Biológico" },
+              ].map((s) => (
+                <div key={s.l} className="group transition-transform duration-500 hover:-translate-y-1">
+                  <CountUp
+                    value={s.v}
+                    prefix={s.prefix}
+                    suffix={s.suffix}
+                    className="font-display text-2xl font-bold tabular-nums text-white sm:text-3xl"
+                  />
+                  <div className="mt-1 h-[2px] w-8 origin-left scale-x-50 bg-gradient-to-r from-[color:var(--leaf-soft)] to-[color:var(--ember-soft)] transition-transform duration-500 group-hover:scale-x-100" />
+                  <div className="mt-1 text-[10px] uppercase tracking-widest text-white/90">{s.l}</div>
                 </div>
               ))}
             </Reveal>
           </div>
 
-          <Reveal delay={200} className="relative hidden lg:col-span-5 lg:block">
+          <Reveal delay={200} variant="scale" className="relative hidden lg:col-span-5 lg:block">
             <div className="relative">
               <img
                 src={heroLeafImg}
@@ -219,27 +226,29 @@ function Home() {
       </section>
 
       {/* Manifiesto */}
-      <section className="relative overflow-hidden bg-background py-14">
+      <section className="defer-paint relative overflow-hidden surface-tint py-14">
         <OrganicBlobs className="opacity-70" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
-          <Reveal className="relative">
-            <img
-              src={soilMicrobiomeImg}
-              alt="Raíces saludables en suelo vivo con consorcios microbiológicos benéficos, hongos micorrizas y microorganismos que restauran el suelo"
-              className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:2rem_5rem_2rem_5rem]"
-              width={1200}
-              height={1400}
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="absolute -bottom-6 -right-6 hidden max-w-xs animate-float-slow bg-white p-5 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem] md:block">
-              <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">Misión</div>
+          <div className="relative">
+            <Reveal variant="mask" className="overflow-hidden [border-radius:2rem_5rem_2rem_5rem]">
+              <img
+                src={soilMicrobiomeImg}
+                alt="Raíces saludables en suelo vivo con consorcios microbiológicos benéficos, hongos micorrizas y microorganismos que restauran el suelo"
+                className="scroll-parallax aspect-[4/5] w-full object-cover shadow-2xl [border-radius:2rem_5rem_2rem_5rem]"
+                width={1200}
+                height={1400}
+                loading="lazy"
+                decoding="async"
+              />
+            </Reveal>
+            <div className="absolute -bottom-6 -right-6 hidden max-w-xs animate-float-slow border-l-[3px] border-[color:var(--ember)] bg-white p-5 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem] md:block">
+              <div className="text-xs font-semibold uppercase tracking-widest text-leaf-700">Misión</div>
               <p className="mt-2 font-display text-lg font-semibold text-bark">
                 Devolver el equilibrio a la naturaleza de forma nativa.
               </p>
             </div>
-          </Reveal>
-          <Reveal delay={120}>
+          </div>
+          <Reveal delay={120} variant="right">
             <SectionHeading
               eyebrow="Nuestro propósito"
               title={<>Tomamos lo mejor de la naturaleza para <span className="text-leaf-deep">multiplicar la vida</span>.</>}
@@ -266,7 +275,7 @@ function Home() {
       </section>
 
       {/* Soluciones grid */}
-      <section className="relative overflow-hidden bg-cream py-14">
+      <section className="defer-paint relative overflow-hidden bg-background py-14">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading
@@ -276,7 +285,7 @@ function Home() {
             />
             <Link
               to="/soluciones"
-              className="inline-flex items-center gap-2 self-start rounded-full border border-bark px-5 py-2.5 text-sm font-semibold text-bark hover:bg-bark hover:text-white"
+              className="inline-flex items-center gap-2 self-start rounded-full border border-bark px-5 py-2.5 text-sm font-semibold text-bark transition-all hover:-translate-y-0.5 hover:bg-bark hover:text-white"
             >
               Ver todas <ArrowRight className="h-4 w-4" />
             </Link>
@@ -285,22 +294,22 @@ function Home() {
             {categoryGroups.map((g, i) => {
               const Icon = groupIcons[g.slug] ?? Leaf;
               return (
-                <Reveal key={g.slug} delay={(i % 3) * 90} className="flex">
+                <Reveal key={g.slug} delay={(i % 3) * 90} variant="tilt" className="flex">
                 <Link
                   to="/soluciones/$slug"
                   params={{ slug: g.slug }}
-                  className="group relative w-full overflow-hidden border border-border bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-leaf hover:shadow-2xl hover:shadow-leaf/15 [border-radius:8px_44px_8px_44px]"
+                  className="group relative w-full overflow-hidden border border-border bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-leaf-400 hover:shadow-2xl hover:shadow-leaf/15 [border-radius:8px_44px_8px_44px]"
                 >
-                  <div className="absolute right-0 top-0 h-36 w-36 -translate-y-10 translate-x-10 bg-leaf-soft/60 blur-2xl transition-transform duration-700 group-hover:scale-150 [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
+                  <div className="absolute right-0 top-0 h-36 w-36 -translate-y-10 translate-x-10 bg-leaf-200/70 blur-2xl transition-transform duration-700 group-hover:scale-150 [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
                   <div className="relative">
-                    <div className="grid h-12 w-12 place-items-center bg-leaf-soft text-leaf-deep transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 [border-radius:8px_20px_8px_20px]">
+                    <div className="grid h-12 w-12 place-items-center bg-gradient-to-br from-leaf-200 to-leaf-100 text-leaf-800 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 [border-radius:8px_20px_8px_20px]">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <div className="mt-6 text-xs font-semibold uppercase tracking-widest text-leaf-deep">
+                    <div className="mt-6 text-xs font-semibold uppercase tracking-widest text-[color:var(--ember-deep)]">
                       0{i + 1}
                     </div>
                     <h3 className="mt-2 font-display text-2xl font-bold text-bark">{g.title}</h3>
-                    <p className="mt-1 text-sm font-medium text-leaf-deep">{g.tagline}</p>
+                    <p className="mt-1 text-sm font-medium text-leaf-700">{g.tagline}</p>
                     <p className="mt-4 text-sm text-earth">{g.description}</p>
                     <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-bark">
                       Explorar <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -315,7 +324,7 @@ function Home() {
       </section>
 
       {/* Featured products */}
-      <section className="bg-background py-14">
+      <section className="defer-paint surface-tint py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
             eyebrow="Productos destacados"
@@ -324,7 +333,7 @@ function Home() {
           />
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((p) => (
-              <Reveal key={p.slug} delay={featured.indexOf(p) * 90} className="flex">
+              <Reveal key={p.slug} delay={featured.indexOf(p) * 90} variant="scale" className="flex">
                 <ProductCard product={p} />
               </Reveal>
             ))}
@@ -333,7 +342,7 @@ function Home() {
       </section>
 
       {/* Values marquee */}
-      <section className="overflow-hidden border-y border-border bg-leaf py-8 text-white">
+      <section className="overflow-hidden border-y border-border bg-gradient-to-r from-leaf-800 via-leaf-600 to-leaf-700 py-8 text-white">
         <div className="marquee-track gap-10 text-sm font-semibold uppercase tracking-[0.25em]">
           {[...values, ...values, ...values, ...values].map((v, i) => (
             <span key={`${v}-${i}`} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
@@ -345,7 +354,7 @@ function Home() {
       </section>
 
       {/* Grupo Novigo + crops */}
-      <section className="bg-cream py-14">
+      <section className="defer-paint bg-background py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
             <div>
@@ -360,19 +369,19 @@ function Home() {
                   ["México", "Distribución y operación agrícola"],
                   ["Chile", "Investigación y desarrollo microbiológico"],
                 ].map(([c, d]) => (
-                  <div className="flex items-center justify-between border-l-[3px] border-leaf/50 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lg [border-radius:2px_24px_2px_24px]" key={c}>
+                  <div className="flex items-center justify-between border-l-[3px] border-leaf-300 bg-cream p-5 transition-all duration-500 hover:-translate-y-1 hover:border-[color:var(--ember)] hover:shadow-lg [border-radius:2px_24px_2px_24px]" key={c}>
                     <div>
                       <div className="font-display text-lg font-bold text-bark">{c}</div>
                       <div className="text-sm text-earth">{d}</div>
                     </div>
-                    <div className="grid h-10 w-10 place-items-center bg-leaf-soft text-leaf-deep [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
+                    <div className="grid h-10 w-10 place-items-center bg-leaf-200 text-leaf-800 [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
                       <Leaf className="h-4 w-4" />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <Reveal delay={120} className="grid grid-cols-2 gap-4">
+            <Reveal delay={120} variant="scale" className="grid grid-cols-2 gap-4">
               {[
                 [coffeeImg, "Café"],
                 [bananaImg, "Banano"],
@@ -402,7 +411,7 @@ function Home() {
       </section>
 
       {/* CTA + short contact */}
-      <section className="relative overflow-hidden bg-background py-14">
+      <section className="defer-paint relative overflow-hidden surface-tint py-14">
         <OrganicBlobs className="opacity-60" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
           <Reveal className="lg:col-span-2">
