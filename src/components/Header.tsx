@@ -54,6 +54,8 @@ export function Header() {
             className="h-14 w-auto sm:h-16"
             width={180}
             height={80}
+            fetchPriority="high"
+            decoding="async"
           />
         </Link>
         <nav className="hidden items-center gap-1 lg:flex">

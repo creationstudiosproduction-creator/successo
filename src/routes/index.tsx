@@ -25,6 +25,10 @@ export const Route = createFileRoute("/")({
       keywords:
         "bioinsumos Guatemala, insecticida microbiológico, fungicida biológico, nematicida biológico, bioestimulantes, Metaveria, TrihB, agricultura sustentable",
     }),
+    links: [
+      { rel: "canonical", href: `${SITE_URL}/` },
+      { rel: "preload", as: "image", href: heroImg, fetchpriority: "high" },
+    ],
     scripts: [
       jsonLd({
         "@context": "https://schema.org",
@@ -101,6 +105,8 @@ function Home() {
             className="h-full w-full scale-105 object-cover"
             width={1600}
             height={1000}
+            loading="eager"
+            fetchPriority="high"
             decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-bark/85 via-leaf-deep/70 to-leaf/50" />
@@ -176,6 +182,7 @@ function Home() {
                 className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:3rem_6rem_3rem_6rem]"
                 width={1200}
                 height={1400}
+                loading="lazy"
                 decoding="async"
               />
               <div className="absolute -left-8 top-10 w-40 animate-float-slow overflow-hidden bg-white/95 p-2 shadow-xl [border-radius:1rem_2.5rem_1rem_2.5rem]">
