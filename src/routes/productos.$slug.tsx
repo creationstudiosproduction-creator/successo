@@ -4,6 +4,7 @@ import { findGroup, findProduct, productsByGroup, type Product } from "@/data/pr
 import { productWaLink } from "@/lib/contact";
 import { ProductCard } from "@/components/ProductCard";
 import { OrganicTag } from "@/components/OrganicTag";
+import { pageHead, jsonLd, breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/productos/$slug")({
   loader: ({ params }) => {
@@ -18,12 +19,46 @@ export const Route = createFileRoute("/productos/$slug")({
       return { meta: [{ title: "Producto no encontrado · Successo" }, { name: "robots", content: "noindex" }] };
     }
     const { product } = loaderData;
+    const alias = product.nameInternational ? ` (${product.nameInternational})` : "";
     return {
-      meta: [
-        { title: `${product.nameNational} · Ficha técnica · Successo` },
-        { name: "description", content: product.description },
-        { property: "og:title", content: `${product.nameNational} · Successo` },
-        { property: "og:description", content: product.description },
+      ...pageHead({
+        title: `${product.nameNational}${alias} · ${product.type} | Successo`,
+        description: `${product.description}`.slice(0, 158),
+        path: `/productos/${product.slug}`,
+        type: "product",
+        keywords: [product.nameNational, product.nameInternational, product.type, product.category, "bioinsumo Guatemala"]
+          .filter(Boolean)
+          .join(", "),
+      }),
+      scripts: [
+        breadcrumbJsonLd([
+          { name: "Inicio", path: "/" },
+          { name: "Soluciones", path: "/soluciones" },
+          { name: product.nameNational, path: `/productos/${product.slug}` },
+        ]),
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.nameNational,
+          alternateName: product.nameInternational,
+          category: product.type,
+          description: product.description,
+          url: `${SITE_URL}/productos/${product.slug}`,
+          brand: { "@type": "Brand", name: "Successo" },
+          manufacturer: { "@type": "Organization", name: "Agroindustrias Successo" },
+          additionalProperty: [
+            product.actives ? { "@type": "PropertyValue", name: "Ingredientes activos", value: product.actives } : null,
+            product.targets ? { "@type": "PropertyValue", name: "Plagas o patógenos objetivo", value: product.targets } : null,
+            product.formulation ? { "@type": "PropertyValue", name: "Formulación", value: product.formulation } : null,
+          ].filter(Boolean),
+          offers: {
+            "@type": "Offer",
+            availability: "https://schema.org/InStock",
+            priceCurrency: "GTQ",
+            url: `${SITE_URL}/productos/${product.slug}`,
+            seller: { "@type": "Organization", name: "Agroindustrias Successo" },
+          },
+        }),
       ],
     };
   },
