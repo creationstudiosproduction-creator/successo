@@ -275,7 +275,7 @@ function Home() {
       </section>
 
       {/* Soluciones grid */}
-      <section className="relative overflow-hidden bg-cream py-14">
+      <section className="defer-paint relative overflow-hidden bg-background py-14">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading
@@ -285,7 +285,7 @@ function Home() {
             />
             <Link
               to="/soluciones"
-              className="inline-flex items-center gap-2 self-start rounded-full border border-bark px-5 py-2.5 text-sm font-semibold text-bark hover:bg-bark hover:text-white"
+              className="inline-flex items-center gap-2 self-start rounded-full border border-bark px-5 py-2.5 text-sm font-semibold text-bark transition-all hover:-translate-y-0.5 hover:bg-bark hover:text-white"
             >
               Ver todas <ArrowRight className="h-4 w-4" />
             </Link>
@@ -294,22 +294,22 @@ function Home() {
             {categoryGroups.map((g, i) => {
               const Icon = groupIcons[g.slug] ?? Leaf;
               return (
-                <Reveal key={g.slug} delay={(i % 3) * 90} className="flex">
+                <Reveal key={g.slug} delay={(i % 3) * 90} variant="tilt" className="flex">
                 <Link
                   to="/soluciones/$slug"
                   params={{ slug: g.slug }}
-                  className="group relative w-full overflow-hidden border border-border bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-leaf hover:shadow-2xl hover:shadow-leaf/15 [border-radius:8px_44px_8px_44px]"
+                  className="group relative w-full overflow-hidden border border-border bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-leaf-400 hover:shadow-2xl hover:shadow-leaf/15 [border-radius:8px_44px_8px_44px]"
                 >
-                  <div className="absolute right-0 top-0 h-36 w-36 -translate-y-10 translate-x-10 bg-leaf-soft/60 blur-2xl transition-transform duration-700 group-hover:scale-150 [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
+                  <div className="absolute right-0 top-0 h-36 w-36 -translate-y-10 translate-x-10 bg-leaf-200/70 blur-2xl transition-transform duration-700 group-hover:scale-150 [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
                   <div className="relative">
-                    <div className="grid h-12 w-12 place-items-center bg-leaf-soft text-leaf-deep transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 [border-radius:8px_20px_8px_20px]">
+                    <div className="grid h-12 w-12 place-items-center bg-gradient-to-br from-leaf-200 to-leaf-100 text-leaf-800 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 [border-radius:8px_20px_8px_20px]">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <div className="mt-6 text-xs font-semibold uppercase tracking-widest text-leaf-deep">
+                    <div className="mt-6 text-xs font-semibold uppercase tracking-widest text-[color:var(--ember-deep)]">
                       0{i + 1}
                     </div>
                     <h3 className="mt-2 font-display text-2xl font-bold text-bark">{g.title}</h3>
-                    <p className="mt-1 text-sm font-medium text-leaf-deep">{g.tagline}</p>
+                    <p className="mt-1 text-sm font-medium text-leaf-700">{g.tagline}</p>
                     <p className="mt-4 text-sm text-earth">{g.description}</p>
                     <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-bark">
                       Explorar <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -324,7 +324,7 @@ function Home() {
       </section>
 
       {/* Featured products */}
-      <section className="bg-background py-14">
+      <section className="defer-paint surface-tint py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
             eyebrow="Productos destacados"
@@ -333,7 +333,7 @@ function Home() {
           />
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((p) => (
-              <Reveal key={p.slug} delay={featured.indexOf(p) * 90} className="flex">
+              <Reveal key={p.slug} delay={featured.indexOf(p) * 90} variant="scale" className="flex">
                 <ProductCard product={p} />
               </Reveal>
             ))}
@@ -342,7 +342,7 @@ function Home() {
       </section>
 
       {/* Values marquee */}
-      <section className="overflow-hidden border-y border-border bg-leaf py-8 text-white">
+      <section className="overflow-hidden border-y border-border bg-gradient-to-r from-leaf-800 via-leaf-600 to-leaf-700 py-8 text-white">
         <div className="marquee-track gap-10 text-sm font-semibold uppercase tracking-[0.25em]">
           {[...values, ...values, ...values, ...values].map((v, i) => (
             <span key={`${v}-${i}`} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
@@ -354,7 +354,7 @@ function Home() {
       </section>
 
       {/* Grupo Novigo + crops */}
-      <section className="bg-cream py-14">
+      <section className="defer-paint bg-background py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
             <div>
@@ -369,19 +369,19 @@ function Home() {
                   ["México", "Distribución y operación agrícola"],
                   ["Chile", "Investigación y desarrollo microbiológico"],
                 ].map(([c, d]) => (
-                  <div className="flex items-center justify-between border-l-[3px] border-leaf/50 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lg [border-radius:2px_24px_2px_24px]" key={c}>
+                  <div className="flex items-center justify-between border-l-[3px] border-leaf-300 bg-cream p-5 transition-all duration-500 hover:-translate-y-1 hover:border-[color:var(--ember)] hover:shadow-lg [border-radius:2px_24px_2px_24px]" key={c}>
                     <div>
                       <div className="font-display text-lg font-bold text-bark">{c}</div>
                       <div className="text-sm text-earth">{d}</div>
                     </div>
-                    <div className="grid h-10 w-10 place-items-center bg-leaf-soft text-leaf-deep [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
+                    <div className="grid h-10 w-10 place-items-center bg-leaf-200 text-leaf-800 [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
                       <Leaf className="h-4 w-4" />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <Reveal delay={120} className="grid grid-cols-2 gap-4">
+            <Reveal delay={120} variant="scale" className="grid grid-cols-2 gap-4">
               {[
                 [coffeeImg, "Café"],
                 [bananaImg, "Banano"],
@@ -395,7 +395,7 @@ function Home() {
                   <img
                     src={src as string}
                     alt={label as string}
-                    className="aspect-[4/5] h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="scroll-zoom aspect-[4/5] h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy"
                     decoding="async"
                   />
@@ -411,7 +411,7 @@ function Home() {
       </section>
 
       {/* CTA + short contact */}
-      <section className="relative overflow-hidden bg-background py-14">
+      <section className="defer-paint relative overflow-hidden surface-tint py-14">
         <OrganicBlobs className="opacity-60" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
           <Reveal className="lg:col-span-2">
