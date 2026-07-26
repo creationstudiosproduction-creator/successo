@@ -430,7 +430,7 @@
   animation: boot-bg-in 1.4s cubic-bezier(0.11, 0.86, 0.14, 1) both;
 }
 @utility boot-veil {
-  animation: boot-veil-in 1.1s cubic-bezier(0.11, 0.86, 0.14, 1) both;
+  animation: boot-veil-in 0.7s cubic-bezier(0.11, 0.86, 0.14, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
   .boot-bg, .boot-veil { animation: none !important; }
