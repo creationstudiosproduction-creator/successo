@@ -22,6 +22,30 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "guia-bioinsumos",
+    title: "Guía completa de bioinsumos para agricultura sustentable",
+    category: "Guía técnica · Bioinsumos",
+    crop: "Todos los cultivos",
+    authors: "Investigación y Desarrollo Successo · Grupo Novigo Natura",
+    excerpt:
+      "Qué son los bioinsumos, cómo funcionan los microorganismos benéficos, qué aportan a la salud del suelo y en qué se diferencian de los insumos químicos tradicionales.",
+    image: leafImg,
+    body: [
+      "Los bioinsumos son productos de origen biológico —microorganismos benéficos, extractos vegetales y metabolitos naturales— utilizados para proteger, nutrir y regenerar los cultivos. A diferencia de los insumos de síntesis química, actúan a través de procesos vivos: colonizan la raíz, compiten con patógenos, solubilizan nutrientes y estimulan las defensas naturales de la planta.",
+      "En la práctica, los bioinsumos agrícolas se agrupan en tres grandes familias. Sanidad vegetal: biofungicidas, bioinsecticidas y bionematicidas basados en hongos y bacterias como Trichoderma harzianum, Bacillus subtilis, Beauveria bassiana, Metarhizium anisopliae y Purpureocillium lilacinum. Nutrición y bioestimulación: bacterias fijadoras de nitrógeno, solubilizadoras de fósforo y movilizadoras de potasio, junto con ácidos húmicos, aminoácidos y algas. Biorremediación: consorcios microbianos que degradan residuos de agroquímicos, hidrocarburos y materia orgánica, y descompactan suelos degradados.",
+      "Beneficios para la salud del suelo: un suelo tratado con bioinsumos recupera su biología. La materia orgánica se mineraliza mejor, aumenta la disponibilidad real de nutrientes, mejora la porosidad y la retención de humedad, y la raíz explora más volumen de suelo. Ese suelo vivo amortigua el estrés hídrico y térmico, y sostiene rendimientos más estables campaña tras campaña.",
+      "Bioinsumos vs. insumos químicos tradicionales: los productos de síntesis dan un golpe de control rápido, pero su uso repetido genera resistencia en plagas y patógenos, deja residuos en fruto y agua, y empobrece la microbiota del suelo. Los bioinsumos trabajan de forma preventiva y acumulativa: exigen planificación y constancia, pero no generan resistencia, no dejan residuos y mejoran el suelo mientras protegen el cultivo. No se trata de sustituir todo de golpe, sino de construir un manejo integrado donde el biológico es la base y el químico se reserva para momentos críticos.",
+      "Cómo empezar con insumos orgánicos y biológicos: 1) diagnostica el suelo y el historial de plagas del lote; 2) define un programa por etapas fenológicas —desde semillero o trasplante, no cuando el problema ya explotó—; 3) respeta dosis, calidad del agua y horarios de aplicación (temprano en la mañana o al atardecer); 4) usa coadyuvantes y fuentes de carbono como melaza para potenciar la colonización; 5) mide: incidencia, severidad, biomasa y rendimiento contra un testigo.",
+      "Los boletines técnicos de este blog documentan resultados de campo con bioinsumos en café, melón, sandía, brócoli, ejote francés, banano, microgreens y ornamentales en Guatemala y Centroamérica. Si necesitas un programa a la medida de tu cultivo, nuestro equipo agronómico puede diseñarlo contigo.",
+    ],
+    takeaways: [
+      "Bioinsumos = microorganismos benéficos, extractos y metabolitos naturales aplicados al cultivo",
+      "Tres familias: sanidad vegetal, nutrición/bioestimulación y biorremediación",
+      "No generan resistencia ni residuos y regeneran la biología del suelo",
+      "Funcionan de forma preventiva: programa por etapas, no aplicación de emergencia",
+    ],
+  },
+  {
     slug: "sigano-control-pythium-microgreens",
     title: "Sigano: control de Pythium para raíces sanas y cosechas más productivas",
     category: "Newsletter técnico · 2025",
