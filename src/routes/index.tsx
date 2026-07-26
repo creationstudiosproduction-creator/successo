@@ -106,15 +106,15 @@ function Home() {
           <img
             src={heroImg}
             alt=""
-            className="h-full w-full scale-105 object-cover"
+            className="boot-bg h-full w-full scale-105 object-cover"
             width={1600}
             height={1000}
             loading="eager"
             fetchPriority="high"
             decoding="async"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-bark/85 via-leaf-deep/70 to-leaf/50" />
-          <OrganicBlobs className="opacity-50 mix-blend-soft-light" />
+          <div className="boot-veil absolute inset-0 bg-gradient-to-br from-bark/85 via-leaf-deep/70 to-leaf/50" />
+          <OrganicBlobs className="boot-veil opacity-50 mix-blend-soft-light [animation-delay:220ms]" />
         </div>
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pt-16 lg:pb-20">
           <div className="lg:col-span-7">
@@ -127,53 +127,71 @@ function Home() {
               delay={80}
               className="mt-5 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl"
             >
-              Bioinsumos agrícolas{" "}
-              <span className="block text-[color:var(--leaf-soft)]">
-                Desintoxicando el planeta, un cultivo a la vez.
-              </span>
+              <Reveal immediate delay={90} as="span" variant="mask" className="block">
+                <span className="block">Bioinsumos agrícolas</span>
+              </Reveal>
+              <Reveal immediate delay={200} as="span" variant="mask" className="block">
+                <span className="block text-[color:var(--leaf-soft)]">
+                  Desintoxicando el planeta, un cultivo a la vez.
+                </span>
+              </Reveal>
             </Reveal>
-            <Reveal immediate as="p" delay={160} className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+            <Reveal immediate as="p" delay={300} className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
               Tecnología biológica que controla plagas y enfermedades, regenera el suelo y
               produce más y mejores alimentos.
             </Reveal>
-            <Reveal immediate delay={200} className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {[
                 { icon: ShieldCheck, t: "Sanidad vegetal" },
                 { icon: Sprout, t: "Nutrición" },
                 { icon: FlaskConical, t: "Biorremediación" },
-              ].map(({ icon: Icon, t }) => (
-                <span
+              ].map(({ icon: Icon, t }, i) => (
+                <Reveal
                   key={t}
+                  immediate
+                  as="span"
+                  variant="scale"
+                  delay={340 + i * 90}
                   className="inline-flex items-center gap-2 border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur [border-radius:4px_16px_4px_16px]"
                 >
                   <Icon className="h-3.5 w-3.5 animate-sway text-[color:var(--leaf-soft)]" />
                   {t}
-                </span>
+                </Reveal>
               ))}
-            </Reveal>
-            <Reveal immediate delay={240} className="mt-7 flex flex-wrap gap-3">
-              <Link
-                to="/soluciones"
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-bark shadow-lg transition-all hover:-translate-y-1 hover:shadow-2xl"
-              >
-                Ver soluciones <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                to="/contacto"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-1 hover:bg-white/15"
-              >
-                Contáctanos
-              </Link>
-            </Reveal>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Reveal immediate as="span" variant="scale" delay={470} className="inline-flex">
+                <Link
+                  to="/soluciones"
+                  className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-bark shadow-lg transition-all hover:-translate-y-1 hover:shadow-2xl"
+                >
+                  Ver soluciones <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Reveal>
+              <Reveal immediate as="span" variant="scale" delay={540} className="inline-flex">
+                <Link
+                  to="/contacto"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-1 hover:bg-white/15"
+                >
+                  Contáctanos
+                </Link>
+              </Reveal>
+            </div>
 
-            <Reveal immediate delay={320} className="mt-8 grid w-full grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
+            <div className="mt-8 grid w-full grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
               {[
                 { v: 30, prefix: "+", suffix: "", l: "Bioinsumos" },
                 { v: 3, prefix: "", suffix: "", l: "Países" },
                 { v: 15, prefix: "+", suffix: "", l: "Cultivos" },
                 { v: 100, prefix: "", suffix: "%", l: "Biológico" },
-              ].map((s) => (
-                <div key={s.l} className="group transition-transform duration-500 hover:-translate-y-1">
+              ].map((s, i) => (
+                <Reveal
+                  key={s.l}
+                  immediate
+                  variant="up"
+                  delay={560 + i * 70}
+                  className="group transition-transform duration-500 hover:-translate-y-1"
+                >
                   <CountUp
                     value={s.v}
                     prefix={s.prefix}
@@ -182,12 +200,12 @@ function Home() {
                   />
                   <div className="mt-1 h-[2px] w-8 origin-left scale-x-50 bg-gradient-to-r from-[color:var(--leaf-soft)] to-[color:var(--ember-soft)] transition-transform duration-500 group-hover:scale-x-100" />
                   <div className="mt-1 text-[10px] uppercase tracking-widest text-white/90">{s.l}</div>
-                </div>
+                </Reveal>
               ))}
-            </Reveal>
+            </div>
           </div>
 
-          <Reveal immediate delay={200} variant="scale" className="relative hidden lg:col-span-5 lg:block">
+          <Reveal immediate delay={180} variant="scale" className="relative hidden lg:col-span-5 lg:block">
             <div className="relative">
               <img
                 src={heroLeafImg}
@@ -199,28 +217,32 @@ function Home() {
                 fetchPriority="high"
                 decoding="async"
               />
-              <div className="absolute -left-8 top-10 w-40 animate-float-slow overflow-hidden bg-white/95 p-2 shadow-xl [border-radius:1rem_2.5rem_1rem_2.5rem]">
-                <img
-                  src={labImg}
-                  alt="Investigadora en laboratorio de biotecnología agrícola"
-                  className="aspect-[4/3] w-full object-cover [border-radius:0.6rem_2rem_0.6rem_2rem]"
-                  width={480}
-                  height={360}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="absolute -bottom-5 -left-4 animate-drift bg-white p-4 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem]">
-                <div className="flex items-center gap-2">
-                  <span className="grid h-9 w-9 place-items-center bg-leaf-soft text-leaf-deep [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
-                    <Leaf className="h-4 w-4 animate-sway" />
-                  </span>
-                  <div>
-                    <div className="font-display text-lg font-bold leading-none text-bark">Bioinsumos</div>
-                    <div className="text-[11px] text-earth">Tecnología y microorganismos</div>
+              <Reveal immediate delay={470} variant="left" className="absolute -left-8 top-10 w-40">
+                <div className="animate-float-slow overflow-hidden bg-white/95 p-2 shadow-xl [border-radius:1rem_2.5rem_1rem_2.5rem]">
+                  <img
+                    src={labImg}
+                    alt="Investigadora en laboratorio de biotecnología agrícola"
+                    className="aspect-[4/3] w-full object-cover [border-radius:0.6rem_2rem_0.6rem_2rem]"
+                    width={480}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </Reveal>
+              <Reveal immediate delay={600} variant="scale" className="absolute -bottom-5 -left-4">
+                <div className="animate-drift bg-white p-4 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem]">
+                  <div className="flex items-center gap-2">
+                    <span className="grid h-9 w-9 place-items-center bg-leaf-soft text-leaf-deep [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
+                      <Leaf className="h-4 w-4 animate-sway" />
+                    </span>
+                    <div>
+                      <div className="font-display text-lg font-bold leading-none text-bark">Bioinsumos</div>
+                      <div className="text-[11px] text-earth">Tecnología y microorganismos</div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </Reveal>
         </div>
@@ -242,36 +264,43 @@ function Home() {
                 decoding="async"
               />
             </Reveal>
-            <div className="absolute -bottom-6 -right-6 hidden max-w-xs animate-float-slow border-l-[3px] border-[color:var(--ember)] bg-white p-5 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem] md:block">
-              <div className="text-xs font-semibold uppercase tracking-widest text-leaf-700">Misión</div>
-              <p className="mt-2 font-display text-lg font-semibold text-bark">
-                Devolver el equilibrio a la naturaleza de forma nativa.
-              </p>
-            </div>
+            <Reveal immediate delay={620} variant="scale" className="absolute -bottom-6 -right-6 hidden max-w-xs md:block">
+              <div className="animate-float-slow border-l-[3px] border-[color:var(--ember)] bg-white p-5 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem]">
+                <div className="text-xs font-semibold uppercase tracking-widest text-leaf-700">Misión</div>
+                <p className="mt-2 font-display text-lg font-semibold text-bark">
+                  Devolver el equilibrio a la naturaleza de forma nativa.
+                </p>
+              </div>
+            </Reveal>
           </div>
-          <Reveal immediate delay={460} variant="right">
-            <SectionHeading
-              eyebrow="Nuestro propósito"
-              title={<>Tomamos lo mejor de la naturaleza para <span className="text-leaf-deep">multiplicar la vida</span>.</>}
-              description="Investigamos, formulamos y producimos consorcios microbiológicos que controlan hongos, bacterias, insectos y nematodos, restauran suelos y potencian la productividad de cultivos alrededor del mundo."
-            />
+          <div>
+            <Reveal immediate delay={420} variant="right">
+              <SectionHeading
+                eyebrow="Nuestro propósito"
+                title={<>Tomamos lo mejor de la naturaleza para <span className="text-leaf-deep">multiplicar la vida</span>.</>}
+                description="Investigamos, formulamos y producimos consorcios microbiológicos que controlan hongos, bacterias, insectos y nematodos, restauran suelos y potencian la productividad de cultivos alrededor del mundo."
+              />
+            </Reveal>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {[
                 { t: "Visión", d: "Desintoxicar el planeta." },
                 { t: "Alcance", d: "Guatemala, México y Chile con proyección internacional." },
                 { t: "I+D", d: "Alianzas con centros de investigación líderes." },
                 { t: "Pecuario", d: "Incursionando en sanidad pecuaria y acuícola." },
-              ].map((c) => (
-                <div
+              ].map((c, i) => (
+                <Reveal
                   key={c.t}
+                  immediate
+                  variant={i % 2 === 0 ? "tilt" : "up"}
+                  delay={520 + i * 80}
                   className="border-l-[3px] border-leaf/50 bg-cream p-5 transition-all duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lg [border-radius:2px_20px_2px_20px]"
                 >
                   <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">{c.t}</div>
                   <p className="mt-2 text-sm text-bark">{c.d}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
