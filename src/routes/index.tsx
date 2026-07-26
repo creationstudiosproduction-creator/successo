@@ -30,6 +30,7 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
       { rel: "preload", as: "image", href: heroImg, fetchPriority: "high" },
+      { rel: "preload", as: "image", href: heroSoilImg, fetchPriority: "high" },
     ],
     scripts: [
       jsonLd({
