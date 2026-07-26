@@ -50,7 +50,7 @@ function PlanesPage() {
     <div>
       <section className="bg-background py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <SectionHeading
+          <SectionHeading as="h1"
             eyebrow="Planes de manejo"
             title="Protocolos biológicos diseñados por cultivo."
             description="Combinamos productos, dosis y momentos de aplicación para lograr el mejor resultado en cada etapa fenológica."

@@ -51,8 +51,9 @@ function ContactoPage() {
       <section className="bg-cream py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
+            as="h1"
             eyebrow="Contáctanos"
-            title="Un asesor técnico te responderá por WhatsApp."
+            title="Contacto y asesoría técnica en bioinsumos"
             description="Completa el formulario, escríbenos directo o visítanos. Estamos para ayudarte a diseñar un manejo biológico exitoso."
           />
         </div>

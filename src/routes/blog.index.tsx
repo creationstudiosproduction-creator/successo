@@ -43,8 +43,9 @@ function BlogIndex() {
         <OrganicBlobs className="opacity-70" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
+            as="h1"
             eyebrow="Blog & boletines"
-            title="Ciencia biológica aplicada al campo."
+            title="Blog técnico de bioinsumos y resultados de campo"
             description="Boletines informativos, hojas técnicas y programas de manejo con resultados reales de campo en café, melón, sandía, brócoli, ejote francés, banano y ornamentales."
           />
         </div>

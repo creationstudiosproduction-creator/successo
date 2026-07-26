@@ -66,7 +66,7 @@ function InstructivosPage() {
     <div>
       <section className="bg-cream py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <SectionHeading
+          <SectionHeading as="h1"
             eyebrow="Buenas prácticas"
             title="Guías Successo para aplicar con seguridad y máxima eficacia."
             description="Cuatro instructivos claves que todo equipo de campo debería dominar antes de aplicar bioinsumos microbiológicos."
