@@ -2,21 +2,204 @@ import coffeeImg from "@/assets/crop-coffee.webp";
 import bananaImg from "@/assets/crop-banano-blog.webp";
 import melonImg from "@/assets/crop-melon.webp";
 import cannabisImg from "@/assets/crop-cannabis.webp";
+import broccoliImg from "@/assets/crop-broccoli.webp";
+import watermelonImg from "@/assets/crop-watermelon.webp";
+import greenbeanImg from "@/assets/crop-greenbean.webp";
+import nurseryImg from "@/assets/nursery-ornamental.webp";
+import leafImg from "@/assets/leaf-macro.webp";
 
 export interface BlogPost {
   slug: string;
   title: string;
   category: string;
+  crop: string;
   excerpt: string;
   image: string;
+  authors?: string;
   body: string[];
+  takeaways?: string[];
 }
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "programa-biofertilizacion-melon-2025",
+    title: "Programa de biofertilización de melón (Cucumis melo)",
+    category: "Programa técnico · 2025",
+    crop: "Melón",
+    authors: "Alex Morales y Jaime Barrios · Investigación y Desarrollo",
+    excerpt:
+      "Programa completo de biofertilización para melón: fijación de nitrógeno, solubilización de fósforo, movilización de potasio y descompactación de suelo por etapas del cultivo.",
+    image: melonImg,
+    body: [
+      "El melón es un cultivo de alta demanda por lo nutritivo de la fruta, pero es muy sensible a las condiciones del suelo. La compactación debilita la absorción de nitrógeno, fósforo y potasio; lograr el equilibrio biológico del suelo con hongos y bacterias minimiza el estrés y se traduce en mayor rendimiento y calidad de producción.",
+      "Biofertilizantes: ayudan a la fijación de nitrógeno atmosférico, la movilización de potasio y la solubilización de fósforo, logrando una nutrición más eficiente durante todo el ciclo. La línea de fijación de nitrógeno se aplica en dosis de 1.5 litros por manzana en una única aplicación entre los 7 y 12 días después del trasplante.",
+      "Para movilización de potasio y solubilización de fósforo se aplica 1 litro por manzana en tres aplicaciones, iniciando el día 16 después del trasplante y con intervalos de 18 días entre aplicación.",
+      "Salud del suelo: el programa incorpora descompactadores y mejoradores de suelo (15 litros por manzana entre los 12 y 18 días después del trasplante, etapa B) para mejorar la nutrición, la biología del suelo y la retención de agua.",
+      "Las investigaciones han demostrado que el rendimiento puede aumentar cerca de un 10% y el uso de fertilizante disminuir hasta un 30%, dependiendo del nivel de fertilización y de los análisis previos de suelo.",
+    ],
+    takeaways: [
+      "Hasta 30% menos fertilizante sintético",
+      "Incremento de rendimiento cercano al 10%",
+      "Programa dividido por etapas desde el trasplante",
+    ],
+  },
+  {
+    slug: "hernia-cruciferas-brocoli-patzicia",
+    title:
+      "Microorganismos benéficos para el control de la hernia de las crucíferas en brócoli",
+    category: "Hoja técnica · Marzo 2024",
+    crop: "Brócoli",
+    authors: "Departamento de Investigación y Desarrollo · Patzicía, Chimaltenango",
+    excerpt:
+      "Ensayo en Patzicía, Chimaltenango, evaluando un programa biológico Successo aplicado vía drench contra Plasmodiophora brassicae en brócoli de exportación.",
+    image: broccoliImg,
+    body: [
+      "A nivel nacional se tienen sembradas aproximadamente 7,000 manzanas de brócoli, con rendimientos entre 24,000 y 26,000 libras por manzana. Guatemala exporta principalmente a Estados Unidos, El Salvador, Belice, Honduras, México y Japón.",
+      "Una de las enfermedades más importantes del cultivo es la hernia de las crucíferas (Plasmodiophora brassicae): las plantas infectadas se atrofian, se malforma el sistema radical y aparece marchitez y clorosis foliar que puede llegar a la muerte de la planta.",
+      "El ensayo se realizó en 65 m² equivalentes a dos surcos, iniciando la aplicación desde la siembra en una plantación comercial. El programa establecido por el Departamento de Investigación y Desarrollo de Agroindustrias Successo se aplicó al suelo vía drench en cuatro aplicaciones.",
+      "Los microorganismos benéficos favorecen el desarrollo radicular uniforme, la solubilidad y asimilación de nutrientes en el suelo y fortalecen el sistema inmunológico de la planta sin causar estrés, permitiendo cumplir los parámetros de residualidad exigidos por los mercados de exportación.",
+    ],
+    takeaways: [
+      "4 aplicaciones al suelo vía drench desde la siembra",
+      "Raíces uniformes y menor incidencia de hernia",
+      "Manejo compatible con exportación",
+    ],
+  },
+  {
+    slug: "sandia-control-hongos-suelo-chiquimulilla",
+    title:
+      "Microorganismos benéficos y revitalizador radicular para el control de enfermedades del suelo en sandía",
+    category: "Hoja técnica · Septiembre 2024",
+    crop: "Sandía",
+    authors: "Departamento de Ciencias de Cultivo y Protección Vegetal · Chiquimulilla, Santa Rosa",
+    excerpt:
+      "Evaluación en 15.5 manzanas de sandía comparando el programa Successo contra un testigo comercial para el control de hongos patógenos del suelo.",
+    image: watermelonImg,
+    body: [
+      "Las exportaciones de sandía han aumentado en los últimos años. Una de las principales limitantes de los agricultores para exportar es el uso desmedido de pesticidas, ya que existen requisitos estrictos sobre niveles de contaminantes generados por agroquímicos.",
+      "El uso de microorganismos benéficos permite un manejo equilibrado de la relación suelo–planta: contribuyen a la mineralización, incrementan la movilización y disponibilidad de nutrientes, controlan hongos patógenos del suelo, favorecen el desarrollo radicular uniforme y fortalecen el sistema inmunológico de la planta.",
+      "El ensayo se llevó a cabo en Chiquimulilla, Santa Rosa, en un área de 15.5 manzanas. La aplicación se realizó al suelo por medio de riego —los microorganismos se aplicaron en el segundo tercio del riego— en tres momentos del ciclo: 15, 25 y 35 días después del trasplante.",
+      "Se compararon dos tratamientos: T1 (programa Successo) y T2 (testigo comercial), evaluando el efecto de hongos benéficos y revitalizador radicular sobre la sanidad del suelo, el desarrollo de raíz y los grados brix del fruto en cosecha.",
+    ],
+    takeaways: [
+      "3 aplicaciones al suelo vía riego (15, 25 y 35 DDT)",
+      "Mayor población de microorganismos benéficos",
+      "Mejor calidad interna del fruto",
+    ],
+  },
+  {
+    slug: "ejote-frances-microorganismos-barberena",
+    title:
+      "Microorganismos aplicados al suelo para el control de plagas y enfermedades en ejote francés",
+    category: "Hoja técnica · Septiembre 2024",
+    crop: "Ejote francés",
+    authors: "Departamento de Ciencias de Cultivo y Protección Vegetal · Barberena, Santa Rosa",
+    excerpt:
+      "Caso de campo en Barberena: efecto del programa Successo sobre compactación de suelo, desarrollo foliar, índice de clorofila y productividad en ejote francés de exportación.",
+    image: greenbeanImg,
+    body: [
+      "Según AGEXPORT, las exportaciones de ejote francés han alcanzado aproximadamente 80 millones de libras por año, con mercados en Estados Unidos, Canadá, Reino Unido, Holanda y México. El manejo integrado del cultivo es determinante para sostener esa productividad cumpliendo los límites de residuos.",
+      "El ensayo se realizó en Barberena, Santa Rosa, aplicando los tratamientos directamente al suelo mediante riego por goteo en el segundo tercio del riego. Se evaluaron dos tratamientos: T1 (programa Successo) y T2 (testigo comercial).",
+      "Se midió la compactación del suelo en cada tratamiento por efecto del mejorador de suelo con calcio: la compactación aumenta la densidad y disminuye la porosidad, lo que afecta directamente el rendimiento del cultivo.",
+      "Adicionalmente se evaluó el desarrollo del sistema foliar y el índice de clorofila, indicadores de la eficiencia fisiológica de la planta y de su capacidad de sostener carga productiva sin estrés.",
+    ],
+    takeaways: [
+      "Menor compactación y mayor porosidad de suelo",
+      "Índice de clorofila superior al testigo comercial",
+      "Aplicación sencilla vía riego por goteo",
+    ],
+  },
+  {
+    slug: "consorcios-microbianos-reduccion-fertilizacion-cafe",
+    title:
+      "Consorcios microbianos para reducir la fertilización tradicional en café",
+    category: "Boletín informativo 01 · 2023",
+    crop: "Café",
+    authors: "Jaime Barrios y Alexander Morales · San Juan Alotenango, Sacatepéquez",
+    excerpt:
+      "Cinco tratamientos en café variedad Marsellesa demostraron que es posible reducir 50% la fertilización tradicional manteniendo rendimiento, grados brix e índice de clorofila.",
+    image: coffeeImg,
+    body: [
+      "El objetivo de la investigación fue determinar la eficiencia del uso de organismos biológicos para disminuir la fertilización tradicional en el cultivo de café variedad Marsellesa. La fertilización tradicional constituye un rubro importante del costo de producción y su eficiencia ha caído porque los suelos carecen de la biología necesaria para nutrir de forma eficiente a la planta.",
+      "El ensayo se realizó en una finca de San Juan Alotenango, Sacatepéquez, en 265 metros cuadrados por tratamiento, con 140 plantas por tratamiento y suelos con 8.68% de materia orgánica. Se realizaron dos aplicaciones con intervalo de 50 días, colocando 200 mL de solución por planta.",
+      "Los tratamientos evaluados fueron: T1 fertilización tradicional + microorganismos, T2 reducción del 25% de fertilizantes + microorganismos, T3 reducción del 50% + microorganismos, T4 sin fertilización + microorganismos y T5 testigo comercial de la finca.",
+      "Después de las biometrías se determinó que el tratamiento tres (T3), con 50% de reducción de fertilizantes más microorganismos, fue eficiente en todos los parámetros evaluados: rendimiento, número de granos por libra, índice de clorofila y grados brix, entre otros indicadores de eficiencia fisiológica de absorción de nutrientes.",
+    ],
+    takeaways: [
+      "50% menos fertilizante sin perder rendimiento",
+      "Mejor índice de clorofila y grados brix",
+      "Dos aplicaciones al suelo con 50 días de intervalo",
+    ],
+  },
+  {
+    slug: "penetri-potencializador-aplicaciones",
+    title: "Penetri como potencializador de aplicaciones foliares y al suelo",
+    category: "Boletín informativo 02 · 2023",
+    crop: "Todos los cultivos",
+    authors: "Jaime Barrios y Fernando Nix",
+    excerpt:
+      "El coadyuvante Penetri reduce la tensión superficial del agua, mejora cobertura y adherencia foliar y aumenta la tasa de infiltración en el suelo.",
+    image: leafImg,
+    body: [
+      "Los coadyuvantes o adyuvantes son sustancias añadidas a las aplicaciones de plaguicidas, fungicidas y productos nutricionales: potencian cada aplicación al lograr mejor cobertura, uniformidad y calidad.",
+      "Penetri es un producto formulado por Agroindustrias Successo a base de poliéter polimetilsiloxano polímero, que permite que las aplicaciones tanto foliares como al suelo sean más eficientes al mejorar distribución, penetración y adherencia.",
+      "Vía foliar reduce la tensión superficial del agua, generando una gota más plana y distribuida sobre la hoja, con penetración por las membranas y mejor adherencia al objetivo, especialmente en épocas de lluvia; también minimiza la deriva. Dosis: 0.75 – 1.0 mL por litro de agua (150 cc por manzana).",
+      "Vía suelo actúa como promotor de la tasa de infiltración de agua en riego por aspersión, goteo y gravedad, incluso en suelos con estructura deteriorada. Dosis: 2.5 – 3.0 mL por litro de agua (300 cc por manzana).",
+    ],
+    takeaways: [
+      "Foliar: 0.75 – 1.0 mL/L de agua",
+      "Suelo: 2.5 – 3.0 mL/L de agua",
+      "Menor deriva y mayor infiltración",
+    ],
+  },
+  {
+    slug: "spartano-manejo-integrado-thrips-gardenia",
+    title:
+      "Spartano S 45 EW en el manejo integrado de thrips en gardenia",
+    category: "Boletín 01 · 2023",
+    crop: "Ornamentales",
+    authors: "Jaime Barrios, Darwin Alvarez y Javier Gramajo · Homestead, Florida",
+    excerpt:
+      "Cinco viveros de gardenia en Florida aplicaron Spartano S 45 EW (Metarhizium, Beauveria y Saccharopolyspora spinosa) con reducción significativa de thrips adultos desde la primera aplicación.",
+    image: nurseryImg,
+    body: [
+      "Los thrips causan daños severos a cultivos en todo el mundo y el control químico va perdiendo efecto por el uso desmedido de moléculas y la falta de rotación adecuada. El Manejo Integrado de Plagas es la herramienta que mantiene las poblaciones en umbrales que no causan daño económico.",
+      "El estudio se realizó en cinco viveros de gardenia en Homestead, Florida, donde los thrips estaban causando daños económicos en brotes vegetativos e inflorescencias en formación.",
+      "Se aplicó Spartano S 45 EW —bioplaguicida que contiene Metarhizium anisopliae, Beauveria bassiana y Saccharopolyspora spinosa— con frecuencia ajustada según el nivel de infestación registrado en cada vivero.",
+      "Los resultados mostraron una reducción significativa de la población de thrips adultos después de la primera aplicación, incrementando el nivel de control en las aplicaciones posteriores y sin generar resistencia dentro del programa de rotación.",
+    ],
+    takeaways: [
+      "Reducción de adultos desde la primera aplicación",
+      "Tres agentes biológicos en una formulación",
+      "Rotación sin generar resistencia",
+    ],
+  },
+  {
+    slug: "thrips-insecto-clave-nurseries-florida",
+    title: "Thrips: el insecto clave en nurseries de Florida",
+    category: "Boletín informativo 03 · 2023",
+    crop: "Ornamentales",
+    authors: "Jaime Barrios y Darwin Alvarez",
+    excerpt:
+      "Conocer el ciclo de vida del thrips —incluida su fase en el suelo— es la base para romper ciclos y controlar la plaga con Metarhizium anisopliae sin generar resistencia.",
+    image: nurseryImg,
+    body: [
+      "El thrips es una de las plagas de mayor importancia económica en cualquier plantación agrícola u ornamental por la distribución cosmopolita de sus especies. Daña severamente brotes vegetativos e inflorescencias en formación, limitando la calidad de apariencia hasta en un 100% si no se controla a tiempo.",
+      "El control químico va quedando sin efecto por su uso desmedido: la cipermetrina, por ejemplo, ha generado resistencia en muchas especies de thrips por el aumento consecutivo de dosis.",
+      "Estudios citados en el boletín indican que las poblaciones de thrips han sido disminuidas gracias a la acción efectiva de Metarhizium anisopliae, principalmente sobre la población adulta. La adición constante de organismos biológicos reduce la población a tratar y genera plantas fisiológicamente más eficientes, al combatir la plaga sin estresar al cultivo.",
+      "El ciclo de vida es determinante: los huevos ovopositados en hojas eclosionan en 2-3 días, pasan por dos estados larvarios, preninfa y ninfa antes de llegar a adulto, y completan el ciclo en 10 a 20 días entre 68 y 95 °F. Parte del ciclo —preninfa y ninfa— ocurre en el suelo, por lo que si no se atiende esa fase la población adulta puede volverse incontrolable.",
+    ],
+    takeaways: [
+      "Atender la fase de suelo (preninfa y ninfa)",
+      "Ciclo completo en 10 a 20 días",
+      "Biológicos dentro de la rotación para evitar resistencia",
+    ],
+  },
+  {
     slug: "evaluacion-metaveria-banano-tortuguilla",
     title: "Evaluación de Metaveria y BioBTBP en banano para el control de tortuguilla",
     category: "Boletín técnico · 2024",
+    crop: "Banano",
     excerpt:
       "Resultados de campo evaluando el consorcio microbiológico Metaveria 40 EW junto a BioBTBP para el control biológico de tortuguilla en plantaciones bananeras.",
     image: bananaImg,
@@ -31,6 +214,7 @@ export const blogPosts: BlogPost[] = [
     slug: "melon-programa-biologico-2024",
     title: "Programa biológico Successo para melón de exportación",
     category: "Boletín técnico · Abril 2024",
+    crop: "Melón",
     excerpt:
       "Protocolo integrado para melón que combina bioinsumos de sanidad, nutrición y biorremediación de suelo con enfoque en residualidad cero.",
     image: melonImg,
@@ -45,6 +229,7 @@ export const blogPosts: BlogPost[] = [
     slug: "cannabis-bioinsecticidas",
     title: "Bioinsecticidas Successo para cannabis medicinal",
     category: "Nota técnica",
+    crop: "Cannabis",
     excerpt:
       "Cannabis medicinal exige tolerancia cero a residuos. Los consorcios microbianos Successo ofrecen manejo eficaz de trips, ácaros y mosca blanca sin comprometer la certificación.",
     image: cannabisImg,
@@ -59,6 +244,7 @@ export const blogPosts: BlogPost[] = [
     slug: "boletin-guatemala-2023",
     title: "Casos de campo Successo · Guatemala 2023",
     category: "Boletín · 2023",
+    crop: "Multicultivo",
     excerpt:
       "Compilado de resultados obtenidos con Metaveria, TrihB y bioestimulantes en café, banano y hortalizas en distintas regiones de Guatemala.",
     image: coffeeImg,
