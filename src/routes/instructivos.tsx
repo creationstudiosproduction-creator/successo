@@ -2,14 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Droplets, HardHat, FlaskConical, SprayCan } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
+import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/instructivos")({
   head: () => ({
-    meta: [
-      { title: "Instructivos · Successo" },
-      { name: "description", content: "Guías Successo para lavado de equipo, uso de EPP, preparación de mezclas y correcta aplicación de bioinsumos." },
-      { property: "og:title", content: "Instructivos · Successo" },
-      { property: "og:description", content: "Buenas prácticas para maximizar el desempeño de los bioinsumos Successo en campo." },
+    ...pageHead({
+      title: "Instructivos de aplicación de bioinsumos | Successo",
+      description:
+        "Guías Successo paso a paso: lavado de equipo, uso de EPP, preparación de mezclas, orden de llenado y aplicación correcta de bioinsumos en campo.",
+      path: "/instructivos",
+    }),
+    scripts: [
+      breadcrumbJsonLd([
+        { name: "Inicio", path: "/" },
+        { name: "Instructivos", path: "/instructivos" },
+      ]),
     ],
   }),
   component: InstructivosPage,
