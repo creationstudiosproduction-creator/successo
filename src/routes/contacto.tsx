@@ -3,7 +3,7 @@ import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/ContactForm";
-import { CONTACT_ADDRESS, CONTACT_EMAIL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
+import { CONTACT_ADDRESS, CONTACT_EMAIL, WAZE_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({
