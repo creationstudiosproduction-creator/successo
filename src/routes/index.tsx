@@ -31,7 +31,6 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
       { rel: "preload", as: "image", href: heroImg, fetchPriority: "high" },
-      { rel: "preload", as: "image", href: heroLeafImg, fetchPriority: "high" },
     ],
     scripts: [
       jsonLd({
@@ -213,8 +212,7 @@ function Home() {
                 className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:3rem_6rem_3rem_6rem]"
                 width={880}
                 height={1100}
-                loading="eager"
-                fetchPriority="high"
+                loading="lazy"
                 decoding="async"
               />
               <Reveal immediate delay={470} variant="left" className="absolute -left-8 top-10 w-40">
