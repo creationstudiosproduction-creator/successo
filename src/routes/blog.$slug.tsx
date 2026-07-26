@@ -59,7 +59,7 @@ function BlogPost() {
         </Link>
         {post.takeaways && post.takeaways.length > 0 && (
           <Reveal className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {post.takeaways.map((t) => (
+            {post.takeaways.map((t: string) => (
               <div
                 key={t}
                 className="border-l-[3px] border-leaf bg-cream p-4 text-sm font-medium text-bark [border-radius:2px_18px_2px_18px]"
