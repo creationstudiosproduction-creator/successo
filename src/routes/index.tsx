@@ -127,7 +127,7 @@ function Home() {
               className="mt-5 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl"
             >
               <Reveal immediate delay={90} as="span" variant="mask" className="block">
-                <span className="block">Bioinsumos agrícolas</span>
+                <span className="block pb-[0.12em]">Bioinsumos agrícolas</span>
               </Reveal>
               <Reveal immediate delay={200} as="span" variant="mask" className="block">
                 <span className="block text-[color:var(--leaf-soft)]">
