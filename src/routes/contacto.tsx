@@ -68,9 +68,9 @@ function ContactoPage() {
               className="block rounded-3xl bg-leaf p-6 text-white shadow-lg shadow-leaf/20 transition-transform hover:-translate-y-1"
             >
               <MessageCircle className="h-6 w-6" />
-              <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-white/80">WhatsApp directo</div>
+              <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-white/90">WhatsApp directo</div>
               <div className="mt-1 font-display text-2xl font-bold">{WHATSAPP_DISPLAY}</div>
-              <div className="mt-1 text-sm text-white/85">Respuesta rápida en horario hábil.</div>
+              <div className="mt-1 text-sm text-white/90">Respuesta rápida en horario hábil.</div>
             </a>
             <div className="border border-border bg-white p-6 [border-radius:8px_40px_8px_40px]">
               <Mail className="h-6 w-6 text-leaf-deep" />

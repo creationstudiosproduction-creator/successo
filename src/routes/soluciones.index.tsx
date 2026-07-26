@@ -51,7 +51,7 @@ function SolucionesIndex() {
           <h1 className="mt-6 max-w-3xl font-display text-5xl font-extrabold leading-tight sm:text-6xl">
             Un bioinsumo para cada momento del cultivo.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-white/85">
+          <p className="mt-5 max-w-2xl text-lg text-white/90">
             Siete líneas complementarias que trabajan en sinergia para resolver los retos de sanidad,
             nutrición y sostenibilidad en agricultura de alto valor.
           </p>

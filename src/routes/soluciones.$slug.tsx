@@ -57,7 +57,7 @@ function GroupPage() {
       <section className="relative overflow-hidden bg-bark py-12 text-white">
         <div className="absolute inset-0 hero-radial opacity-70" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <Link to="/soluciones" className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white">
+          <Link to="/soluciones" className="inline-flex items-center gap-1.5 text-sm text-white/90 hover:text-white">
             <ArrowLeft className="h-4 w-4" /> Todas las soluciones
           </Link>
           <div className="mt-6 text-xs font-semibold uppercase tracking-widest text-[color:var(--leaf-soft)]">
@@ -66,7 +66,7 @@ function GroupPage() {
           <h1 className="mt-3 max-w-3xl font-display text-5xl font-extrabold leading-tight sm:text-6xl">
             {group.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-white/85">{group.description}</p>
+          <p className="mt-5 max-w-2xl text-lg text-white/90">{group.description}</p>
         </div>
       </section>
 
