@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { OrganicTag } from "@/components/OrganicTag";
 
 export function SectionHeading({
   eyebrow,
@@ -6,30 +7,31 @@ export function SectionHeading({
   description,
   align = "left",
   className = "",
+  tone = "light",
 }: {
   eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
   align?: "left" | "center";
   className?: string;
+  tone?: "light" | "dark";
 }) {
   return (
     <div
       className={`${align === "center" ? "mx-auto text-center" : ""} max-w-3xl ${className}`}
     >
-      {eyebrow && (
-        <div
-          className={`mb-4 inline-flex items-center gap-2 rounded-full border border-leaf/30 bg-leaf-soft/50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-leaf-deep`}
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-leaf" />
-          {eyebrow}
-        </div>
-      )}
-      <h2 className="font-display text-4xl font-bold leading-tight text-bark md:text-5xl">
+      {eyebrow && <OrganicTag tone={tone} className="mb-5">{eyebrow}</OrganicTag>}
+      <h2
+        className={`font-display text-4xl font-bold leading-tight md:text-5xl ${
+          tone === "dark" ? "text-white" : "text-bark"
+        }`}
+      >
         {title}
       </h2>
       {description && (
-        <p className="mt-5 text-lg leading-relaxed text-earth">{description}</p>
+        <p className={`mt-5 text-lg leading-relaxed ${tone === "dark" ? "text-white/80" : "text-earth"}`}>
+          {description}
+        </p>
       )}
     </div>
   );
