@@ -234,7 +234,7 @@ function Home() {
               <img
                 src={soilMicrobiomeImg}
                 alt="Raíces saludables en suelo vivo con consorcios microbiológicos benéficos, hongos micorrizas y microorganismos que restauran el suelo"
-                className="scroll-parallax aspect-[4/5] w-full object-cover shadow-2xl"
+                className="scroll-parallax aspect-[4/5] w-full object-cover shadow-2xl [border-radius:2rem_5rem_2rem_5rem]"
                 width={1200}
                 height={1400}
                 loading="lazy"
