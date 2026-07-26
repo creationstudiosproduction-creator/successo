@@ -229,24 +229,26 @@ function Home() {
       <section className="defer-paint relative overflow-hidden surface-tint py-14">
         <OrganicBlobs className="opacity-70" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
-          <Reveal variant="mask" className="relative overflow-hidden [border-radius:2rem_5rem_2rem_5rem]">
-            <img
-              src={soilMicrobiomeImg}
-              alt="Raíces saludables en suelo vivo con consorcios microbiológicos benéficos, hongos micorrizas y microorganismos que restauran el suelo"
-              className="scroll-parallax aspect-[4/5] w-full object-cover shadow-2xl"
-              width={1200}
-              height={1400}
-              loading="lazy"
-              decoding="async"
-            />
-          </Reveal>
-          <Reveal delay={120} variant="right">
-            <div className="absolute -bottom-6 -right-6 hidden max-w-xs animate-float-slow bg-white p-5 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem] md:block">
+          <div className="relative">
+            <Reveal variant="mask" className="overflow-hidden [border-radius:2rem_5rem_2rem_5rem]">
+              <img
+                src={soilMicrobiomeImg}
+                alt="Raíces saludables en suelo vivo con consorcios microbiológicos benéficos, hongos micorrizas y microorganismos que restauran el suelo"
+                className="scroll-parallax aspect-[4/5] w-full object-cover shadow-2xl"
+                width={1200}
+                height={1400}
+                loading="lazy"
+                decoding="async"
+              />
+            </Reveal>
+            <div className="absolute -bottom-6 -right-6 hidden max-w-xs animate-float-slow border-l-[3px] border-[color:var(--ember)] bg-white p-5 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem] md:block">
               <div className="text-xs font-semibold uppercase tracking-widest text-leaf-700">Misión</div>
               <p className="mt-2 font-display text-lg font-semibold text-bark">
                 Devolver el equilibrio a la naturaleza de forma nativa.
               </p>
             </div>
+          </div>
+          <Reveal delay={120} variant="right">
             <SectionHeading
               eyebrow="Nuestro propósito"
               title={<>Tomamos lo mejor de la naturaleza para <span className="text-leaf-deep">multiplicar la vida</span>.</>}
