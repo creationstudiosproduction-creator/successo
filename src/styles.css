@@ -417,6 +417,25 @@
   [data-reveal][data-ramp="on"] { opacity: 1; transform: none; transition: none; }
 }
 
+/* Fondo del hero: entra con zoom-out suave y velado */
+@keyframes boot-bg-in {
+  from { opacity: 0; transform: scale(1.16); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+@keyframes boot-veil-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@utility boot-bg {
+  animation: boot-bg-in 1.4s cubic-bezier(0.11, 0.86, 0.14, 1) both;
+}
+@utility boot-veil {
+  animation: boot-veil-in 1.1s cubic-bezier(0.11, 0.86, 0.14, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-bg, .boot-veil { animation: none !important; }
+}
+
 
 /* ---------- Animaciones ligadas al scroll (CSS nativo) ---------- */
 @keyframes parallax-rise {
