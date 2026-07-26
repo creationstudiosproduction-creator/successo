@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Leaf, Sprout, ShieldCheck, FlaskConical, Bug, Droplets, Beaker, Rat } from "lucide-react";
 import heroImg from "@/assets/hero-fields.webp";
 import leafImg from "@/assets/leaf-macro.webp";
-import soilRootsImg from "@/assets/soil-roots.webp";
+import soilMicrobiomeImg from "@/assets/soil-microbiome.webp";
 import heroSoilImg from "@/assets/hero-soil.webp";
 import labImg from "@/assets/lab-indoor.webp";
 import coffeeImg from "@/assets/crop-coffee.webp";
