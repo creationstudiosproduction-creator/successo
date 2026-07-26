@@ -2,14 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Quote } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
+import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/testimoniales")({
   head: () => ({
-    meta: [
-      { title: "Testimonios · Successo" },
-      { name: "description", content: "Productores que confían en Successo comparten resultados en café, banano, aguacate, melón y más cultivos." },
-      { property: "og:title", content: "Testimonios · Successo" },
-      { property: "og:description", content: "Historias reales de resultados con bioinsumos Successo." },
+    ...pageHead({
+      title: "Testimonios de productores | Agroindustrias Successo",
+      description:
+        "Resultados reales con bioinsumos Successo en café, banano, aguacate, melón y hortalizas: productores comparten su experiencia en campo.",
+      path: "/testimoniales",
+    }),
+    scripts: [
+      breadcrumbJsonLd([
+        { name: "Inicio", path: "/" },
+        { name: "Testimonios", path: "/testimoniales" },
+      ]),
     ],
   }),
   component: TestimonialsPage,
