@@ -20,7 +20,7 @@ export const Route = createFileRoute("/blog/")({
 function BlogIndex() {
   return (
     <div>
-      <section className="relative overflow-hidden bg-background py-20">
+      <section className="relative overflow-hidden bg-background py-12">
         <OrganicBlobs className="opacity-70" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
@@ -30,7 +30,7 @@ function BlogIndex() {
           />
         </div>
       </section>
-      <section className="bg-cream pb-24">
+      <section className="bg-cream pb-14">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-10">
           {blogPosts.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 90} className="flex">

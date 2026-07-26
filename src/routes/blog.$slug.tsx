@@ -31,7 +31,7 @@ export const Route = createFileRoute("/blog/$slug")({
 function BlogPost() {
   const { post } = Route.useLoaderData();
   return (
-    <article className="bg-background pb-24">
+    <article className="bg-background pb-14">
       <div className="relative aspect-[16/7] w-full overflow-hidden">
         <img
           src={post.image}
@@ -53,7 +53,7 @@ function BlogPost() {
           </div>
         </div>
       </div>
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-10">
         <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-earth hover:text-leaf-deep">
           <ArrowLeft className="h-4 w-4" /> Volver al blog
         </Link>

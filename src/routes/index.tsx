@@ -60,7 +60,7 @@ function Home() {
           <div className="absolute inset-0 bg-gradient-to-br from-bark/85 via-leaf-deep/70 to-leaf/50" />
           <OrganicBlobs className="opacity-50 mix-blend-soft-light" />
         </div>
-        <div className="relative mx-auto flex max-w-7xl flex-col items-start px-4 pt-20 pb-24 sm:px-6 lg:px-10 lg:pt-28 lg:pb-32">
+        <div className="relative mx-auto flex max-w-7xl flex-col items-start px-4 pt-20 pb-14 sm:px-6 lg:px-10 lg:pt-28 lg:pb-32">
           <Reveal>
             <OrganicTag tone="dark">Grupo Novigo Natura</OrganicTag>
           </Reveal>
@@ -110,9 +110,9 @@ function Home() {
       </section>
 
       {/* Manifiesto */}
-      <section className="relative overflow-hidden bg-background py-24">
+      <section className="relative overflow-hidden bg-background py-14">
         <OrganicBlobs className="opacity-70" />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
           <Reveal className="relative">
             <img
               src={leafImg}
@@ -157,7 +157,7 @@ function Home() {
       </section>
 
       {/* Soluciones grid */}
-      <section className="relative overflow-hidden bg-cream py-24">
+      <section className="relative overflow-hidden bg-cream py-14">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading
@@ -206,7 +206,7 @@ function Home() {
       </section>
 
       {/* Featured products */}
-      <section className="bg-background py-24">
+      <section className="bg-background py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
             eyebrow="Productos destacados"
@@ -236,9 +236,9 @@ function Home() {
       </section>
 
       {/* Grupo Novigo + crops */}
-      <section className="bg-cream py-24">
+      <section className="bg-cream py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
             <div>
               <SectionHeading
                 eyebrow="Grupo Novigo Natura"
@@ -293,7 +293,7 @@ function Home() {
       </section>
 
       {/* CTA + short contact */}
-      <section className="relative overflow-hidden bg-background py-24">
+      <section className="relative overflow-hidden bg-background py-14">
         <OrganicBlobs className="opacity-60" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
           <Reveal className="lg:col-span-2">

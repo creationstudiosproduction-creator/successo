@@ -12,8 +12,8 @@ import {
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-border bg-cream">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 md:grid-cols-4 lg:px-10">
+    <footer className="mt-12 border-t border-border bg-cream">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-10 sm:px-6 md:grid-cols-4 lg:px-10">
         <div className="md:col-span-2">
           <img src={logoAsset.url} alt="Successo" className="h-14 w-auto" width={220} height={100} />
           <p className="mt-5 max-w-md text-sm leading-relaxed text-earth">
