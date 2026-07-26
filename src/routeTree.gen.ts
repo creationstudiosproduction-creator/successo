@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestimonialesRouteImport } from './routes/testimoniales'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PlanesDeManejoRouteImport } from './routes/planes-de-manejo'
 import { Route as NosotrosRouteImport } from './routes/nosotros'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as InstructivosRouteImport } from './routes/instructivos'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as IndexRouteImport } from './routes/index'
@@ -26,6 +28,11 @@ const TestimonialesRoute = TestimonialesRouteImport.update({
   path: '/testimoniales',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlanesDeManejoRoute = PlanesDeManejoRouteImport.update({
   id: '/planes-de-manejo',
   path: '/planes-de-manejo',
@@ -34,6 +41,11 @@ const PlanesDeManejoRoute = PlanesDeManejoRouteImport.update({
 const NosotrosRoute = NosotrosRouteImport.update({
   id: '/nosotros',
   path: '/nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InstructivosRoute = InstructivosRouteImport.update({
@@ -81,8 +93,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/instructivos': typeof InstructivosRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/nosotros': typeof NosotrosRoute
   '/planes-de-manejo': typeof PlanesDeManejoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimoniales': typeof TestimonialesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/productos/$slug': typeof ProductosSlugRoute
@@ -94,8 +108,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/instructivos': typeof InstructivosRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/nosotros': typeof NosotrosRoute
   '/planes-de-manejo': typeof PlanesDeManejoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimoniales': typeof TestimonialesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/productos/$slug': typeof ProductosSlugRoute
@@ -108,8 +124,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/instructivos': typeof InstructivosRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/nosotros': typeof NosotrosRoute
   '/planes-de-manejo': typeof PlanesDeManejoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimoniales': typeof TestimonialesRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/productos/$slug': typeof ProductosSlugRoute
@@ -123,8 +141,10 @@ export interface FileRouteTypes {
     | '/'
     | '/contacto'
     | '/instructivos'
+    | '/llms.txt'
     | '/nosotros'
     | '/planes-de-manejo'
+    | '/sitemap.xml'
     | '/testimoniales'
     | '/blog/$slug'
     | '/productos/$slug'
@@ -136,8 +156,10 @@ export interface FileRouteTypes {
     | '/'
     | '/contacto'
     | '/instructivos'
+    | '/llms.txt'
     | '/nosotros'
     | '/planes-de-manejo'
+    | '/sitemap.xml'
     | '/testimoniales'
     | '/blog/$slug'
     | '/productos/$slug'
@@ -149,8 +171,10 @@ export interface FileRouteTypes {
     | '/'
     | '/contacto'
     | '/instructivos'
+    | '/llms.txt'
     | '/nosotros'
     | '/planes-de-manejo'
+    | '/sitemap.xml'
     | '/testimoniales'
     | '/blog/$slug'
     | '/productos/$slug'
@@ -163,8 +187,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactoRoute: typeof ContactoRoute
   InstructivosRoute: typeof InstructivosRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   NosotrosRoute: typeof NosotrosRoute
   PlanesDeManejoRoute: typeof PlanesDeManejoRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialesRoute: typeof TestimonialesRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ProductosSlugRoute: typeof ProductosSlugRoute
@@ -182,6 +208,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestimonialesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/planes-de-manejo': {
       id: '/planes-de-manejo'
       path: '/planes-de-manejo'
@@ -194,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/nosotros'
       fullPath: '/nosotros'
       preLoaderRoute: typeof NosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/instructivos': {
@@ -259,8 +299,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactoRoute: ContactoRoute,
   InstructivosRoute: InstructivosRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   NosotrosRoute: NosotrosRoute,
   PlanesDeManejoRoute: PlanesDeManejoRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialesRoute: TestimonialesRoute,
   BlogSlugRoute: BlogSlugRoute,
   ProductosSlugRoute: ProductosSlugRoute,
