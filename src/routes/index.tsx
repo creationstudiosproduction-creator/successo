@@ -208,8 +208,8 @@ function Home() {
                     <Leaf className="h-4 w-4 animate-sway" />
                   </span>
                   <div>
-                    <div className="font-display text-lg font-bold leading-none text-bark">100% nativo</div>
-                    <div className="text-[11px] text-earth">Consorcios microbiológicos</div>
+                    <div className="font-display text-lg font-bold leading-none text-bark">Bioinsumos</div>
+                    <div className="text-[11px] text-earth">Tecnología y microorganismos</div>
                   </div>
                 </div>
               </div>
