@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Leaf, Linkedin, MessageCircle, Navigation, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import logoAsset from "@/assets/successo-logo.png.asset.json";
 import { SOCIAL_LINKS, WAZE_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
 
@@ -17,6 +18,11 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -34,13 +40,13 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all ${
+      className={`sticky top-0 z-[1000] w-full transition-all ${
         scrolled
           ? "border-b border-border/60 bg-background/95 shadow-sm backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div className="relative z-[1020] mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <img
             src={logoAsset.url}
@@ -73,7 +79,7 @@ export function Header() {
         </div>
         <button
           onClick={() => setOpen((v) => !v)}
-          className="relative grid h-12 w-12 place-items-center rounded-full bg-leaf text-white shadow-lg shadow-leaf/30 ring-2 ring-white/80 lg:hidden"
+          className="relative z-[1030] grid h-12 w-12 place-items-center rounded-full bg-leaf text-white shadow-lg shadow-leaf/30 ring-2 ring-white/80 lg:hidden"
           aria-label="Menú"
           aria-expanded={open}
         >
@@ -91,8 +97,8 @@ export function Header() {
           )}
         </button>
       </div>
-      {open && (
-        <div className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-cream/[0.98] backdrop-blur-xl lg:hidden">
+      {open && mounted && createPortal(
+        <div className="fixed inset-0 z-[950] h-dvh overflow-y-auto bg-cream/[0.98] pt-20 backdrop-blur-xl lg:hidden">
           {/* Formas orgánicas en movimiento */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -left-16 top-8 h-56 w-56 animate-float-slow bg-leaf-soft blur-2xl [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
@@ -163,7 +169,8 @@ export function Header() {
               </p>
             </div>
           </nav>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );
