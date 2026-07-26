@@ -18,9 +18,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Agroindustrias Successo · Desintoxicando el planeta" },
-      { name: "description", content: "Bioinsumos microbiológicos, bioestimulantes y nutrición vegetal para producir más y mejores alimentos de forma sustentable." },
+      { name: "description", content: "Bioinsumos microbiológicos, bioestimulantes y nutrición vegetal para producir más y mejores resultados de forma sustentable." },
       { property: "og:title", content: "Agroindustrias Successo · Desintoxicando el planeta" },
-      { property: "og:description", content: "Del Grupo Novigo Natura: sanidad vegetal biológica, mejoradores de suelo, bioestimulantes y coadyuvantes para agricultura de alto valor." },
+      { property: "og:description", content: "Bioinsumos microbiológicos, bioestimulantes y nutrición vegetal para producir más y mejores resultados de forma sustentable." },
     ],
   }),
   component: Home,
