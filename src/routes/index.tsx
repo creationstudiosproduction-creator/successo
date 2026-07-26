@@ -3,7 +3,8 @@ import { ArrowRight, Leaf, Sprout, ShieldCheck, FlaskConical, Bug, Droplets, Bea
 import heroImg from "@/assets/hero-fields.webp";
 import leafImg from "@/assets/leaf-macro.webp";
 import soilRootsImg from "@/assets/soil-roots.webp";
-import labImg from "@/assets/lab-science.webp";
+import heroSoilImg from "@/assets/hero-soil.webp";
+import labImg from "@/assets/lab-indoor.webp";
 import coffeeImg from "@/assets/crop-coffee.webp";
 import bananaImg from "@/assets/crop-banana.webp";
 import avocadoImg from "@/assets/crop-avocado.webp";

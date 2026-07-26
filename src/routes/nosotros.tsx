@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { OrganicTag } from "@/components/OrganicTag";
-import labImg from "@/assets/lab-science.webp";
+import labImg from "@/assets/lab-indoor.webp";
 import leafImg from "@/assets/leaf-macro.webp";
 import { Award, Globe2, HeartHandshake, Leaf, Microscope, Rocket, ShieldCheck, Sparkles } from "lucide-react";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
