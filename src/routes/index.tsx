@@ -118,10 +118,11 @@ function Home() {
         </div>
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pt-16 lg:pb-20">
           <div className="lg:col-span-7">
-            <Reveal>
+            <Reveal immediate>
               <OrganicTag tone="dark">Grupo Novigo Natura</OrganicTag>
             </Reveal>
             <Reveal
+              immediate
               as="h1"
               delay={80}
               className="mt-5 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl"
@@ -131,11 +132,11 @@ function Home() {
                 Desintoxicando el planeta, un cultivo a la vez.
               </span>
             </Reveal>
-            <Reveal as="p" delay={160} className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+            <Reveal immediate as="p" delay={160} className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
               Tecnología biológica que controla plagas y enfermedades, regenera el suelo y
               produce más y mejores alimentos.
             </Reveal>
-            <Reveal delay={200} className="mt-5 flex flex-wrap gap-2">
+            <Reveal immediate delay={200} className="mt-5 flex flex-wrap gap-2">
               {[
                 { icon: ShieldCheck, t: "Sanidad vegetal" },
                 { icon: Sprout, t: "Nutrición" },
@@ -150,7 +151,7 @@ function Home() {
                 </span>
               ))}
             </Reveal>
-            <Reveal delay={240} className="mt-7 flex flex-wrap gap-3">
+            <Reveal immediate delay={240} className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/soluciones"
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-bark shadow-lg transition-all hover:-translate-y-1 hover:shadow-2xl"
@@ -165,7 +166,7 @@ function Home() {
               </Link>
             </Reveal>
 
-            <Reveal delay={320} className="mt-8 grid w-full grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
+            <Reveal immediate delay={320} className="mt-8 grid w-full grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
               {[
                 { v: 30, prefix: "+", suffix: "", l: "Bioinsumos" },
                 { v: 3, prefix: "", suffix: "", l: "Países" },
@@ -186,7 +187,7 @@ function Home() {
             </Reveal>
           </div>
 
-          <Reveal delay={200} variant="scale" className="relative hidden lg:col-span-5 lg:block">
+          <Reveal immediate delay={200} variant="scale" className="relative hidden lg:col-span-5 lg:block">
             <div className="relative">
               <img
                 src={heroLeafImg}
@@ -230,7 +231,7 @@ function Home() {
         <OrganicBlobs className="opacity-70" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
           <div className="relative">
-            <Reveal variant="mask" className="overflow-hidden [border-radius:2rem_5rem_2rem_5rem]">
+            <Reveal immediate delay={380} variant="mask" className="overflow-hidden [border-radius:2rem_5rem_2rem_5rem]">
               <img
                 src={soilMicrobiomeImg}
                 alt="Raíces saludables en suelo vivo con consorcios microbiológicos benéficos, hongos micorrizas y microorganismos que restauran el suelo"
@@ -248,7 +249,7 @@ function Home() {
               </p>
             </div>
           </div>
-          <Reveal delay={120} variant="right">
+          <Reveal immediate delay={460} variant="right">
             <SectionHeading
               eyebrow="Nuestro propósito"
               title={<>Tomamos lo mejor de la naturaleza para <span className="text-leaf-deep">multiplicar la vida</span>.</>}
