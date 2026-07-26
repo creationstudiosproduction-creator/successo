@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import logoAsset from "@/assets/successo-logo.webp.asset.json";
+import logoAsset from "@/assets/successo-logo.png.asset.json";
 
 const nav = [
   { to: "/", label: "Inicio" },

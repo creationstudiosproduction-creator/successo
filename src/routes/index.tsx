@@ -1,14 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Leaf, Sprout, ShieldCheck, FlaskConical, Bug, Droplets, Beaker, Rat } from "lucide-react";
-import heroImg from "@/assets/hero-fields.jpg";
-import leafImg from "@/assets/leaf-macro.jpg";
-import labImg from "@/assets/lab-science.jpg";
-import coffeeImg from "@/assets/crop-coffee.jpg";
-import bananaImg from "@/assets/crop-banana.jpg";
-import avocadoImg from "@/assets/crop-avocado.jpg";
+import heroImg from "@/assets/hero-fields.webp";
+import leafImg from "@/assets/leaf-macro.webp";
+import labImg from "@/assets/lab-science.webp";
+import coffeeImg from "@/assets/crop-coffee.webp";
+import bananaImg from "@/assets/crop-banana.webp";
+import avocadoImg from "@/assets/crop-avocado.webp";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProductCard } from "@/components/ProductCard";
 import { ContactForm } from "@/components/ContactForm";
+import { OrganicTag } from "@/components/OrganicTag";
+import { OrganicBlobs } from "@/components/OrganicBlobs";
+import { Reveal } from "@/components/Reveal";
 import { categoryGroups, products } from "@/data/products";
 
 export const Route = createFileRoute("/")({
@@ -46,74 +49,88 @@ function Home() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImg} alt="" className="h-full w-full object-cover" width={1920} height={1200} />
+          <img
+            src={heroImg}
+            alt=""
+            className="h-full w-full scale-105 object-cover"
+            width={1600}
+            height={1000}
+            decoding="async"
+          />
           <div className="absolute inset-0 bg-gradient-to-br from-bark/85 via-leaf-deep/70 to-leaf/50" />
+          <OrganicBlobs className="opacity-50 mix-blend-soft-light" />
         </div>
         <div className="relative mx-auto flex max-w-7xl flex-col items-start px-4 pt-20 pb-24 sm:px-6 lg:px-10 lg:pt-28 lg:pb-32">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white backdrop-blur">
-            <Leaf className="h-3.5 w-3.5" /> Grupo Novigo Natura
-          </span>
-          <h1 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl">
+          <Reveal>
+            <OrganicTag tone="dark">Grupo Novigo Natura</OrganicTag>
+          </Reveal>
+          <Reveal
+            as="h1"
+            delay={80}
+            className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl"
+          >
             Desintoxicando <span className="text-[color:var(--leaf-soft)]">el planeta</span>,
             un cultivo a la vez.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
+          </Reveal>
+          <Reveal as="p" delay={160} className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
             En Successo entendemos la interacción de la vida por debajo y por encima del
             suelo. Nos aliamos con los mejores centros de investigación para desarrollar
             tecnologías biológicas que producen más y mejores alimentos, controlando
             plagas y enfermedades de forma sustentable.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          </Reveal>
+          <Reveal delay={240} className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/soluciones"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-bark shadow-lg transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-bark shadow-lg transition-all hover:-translate-y-1 hover:shadow-2xl"
             >
-              Ver soluciones <ArrowRight className="h-4 w-4" />
+              Ver soluciones <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               to="/contacto"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/15"
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-1 hover:bg-white/15"
             >
               Contáctanos
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="mt-14 grid w-full grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-4">
+          <Reveal delay={320} className="mt-14 grid w-full grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-4">
             {[
               ["+30", "Bioinsumos"],
               ["3", "Países"],
               ["+15", "Cultivos clave"],
               ["100%", "Enfoque biológico"],
             ].map(([n, l]) => (
-              <div key={l}>
+              <div key={l} className="transition-transform duration-500 hover:-translate-y-1">
                 <div className="font-display text-3xl font-bold text-white sm:text-4xl">{n}</div>
                 <div className="mt-1 text-xs uppercase tracking-widest text-white/70">{l}</div>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Manifiesto */}
-      <section className="relative bg-background py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
-          <div className="relative">
+      <section className="relative overflow-hidden bg-background py-24">
+        <OrganicBlobs className="opacity-70" />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+          <Reveal className="relative">
             <img
               src={leafImg}
               alt="Hoja con rocío"
-              className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl"
+              className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:2rem_5rem_2rem_5rem]"
               width={1200}
               height={1400}
               loading="lazy"
+              decoding="async"
             />
-            <div className="absolute -bottom-6 -right-6 hidden max-w-xs rounded-2xl bg-white p-5 shadow-xl ring-1 ring-border md:block">
+            <div className="absolute -bottom-6 -right-6 hidden max-w-xs animate-float-slow bg-white p-5 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem] md:block">
               <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">Misión</div>
               <p className="mt-2 font-display text-lg font-semibold text-bark">
                 Devolver el equilibrio a la naturaleza de forma nativa.
               </p>
             </div>
-          </div>
-          <div>
+          </Reveal>
+          <Reveal delay={120}>
             <SectionHeading
               eyebrow="Nuestro propósito"
               title={<>Tomamos lo mejor de la naturaleza para <span className="text-leaf-deep">multiplicar la vida</span>.</>}
@@ -126,19 +143,22 @@ function Home() {
                 { t: "I+D", d: "Alianzas con centros de investigación líderes." },
                 { t: "Pecuario", d: "Incursionando en sanidad pecuaria y acuícola." },
               ].map((c) => (
-                <div key={c.t} className="rounded-2xl border border-border bg-cream p-5">
+                <div
+                  key={c.t}
+                  className="border-l-[3px] border-leaf/50 bg-cream p-5 transition-all duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lg [border-radius:2px_20px_2px_20px]"
+                >
                   <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">{c.t}</div>
                   <p className="mt-2 text-sm text-bark">{c.d}</p>
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Soluciones grid */}
-      <section className="bg-cream py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+      <section className="relative overflow-hidden bg-cream py-24">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Portafolio"
@@ -156,15 +176,15 @@ function Home() {
             {categoryGroups.map((g, i) => {
               const Icon = groupIcons[g.slug] ?? Leaf;
               return (
+                <Reveal key={g.slug} delay={(i % 3) * 90} className="flex">
                 <Link
-                  key={g.slug}
                   to="/soluciones/$slug"
                   params={{ slug: g.slug }}
-                  className="group relative overflow-hidden rounded-3xl border border-border bg-white p-7 transition-all hover:-translate-y-1 hover:border-leaf hover:shadow-xl hover:shadow-leaf/10"
+                  className="group relative w-full overflow-hidden border border-border bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-leaf hover:shadow-2xl hover:shadow-leaf/15 [border-radius:8px_44px_8px_44px]"
                 >
-                  <div className="absolute right-0 top-0 h-32 w-32 -translate-y-10 translate-x-10 rounded-full bg-leaf-soft/60 blur-2xl transition-transform group-hover:scale-125" />
+                  <div className="absolute right-0 top-0 h-36 w-36 -translate-y-10 translate-x-10 bg-leaf-soft/60 blur-2xl transition-transform duration-700 group-hover:scale-150 [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
                   <div className="relative">
-                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-leaf-soft text-leaf-deep">
+                    <div className="grid h-12 w-12 place-items-center bg-leaf-soft text-leaf-deep transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 [border-radius:8px_20px_8px_20px]">
                       <Icon className="h-6 w-6" />
                     </div>
                     <div className="mt-6 text-xs font-semibold uppercase tracking-widest text-leaf-deep">
@@ -178,6 +198,7 @@ function Home() {
                     </div>
                   </div>
                 </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -194,19 +215,21 @@ function Home() {
           />
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <Reveal key={p.slug} delay={featured.indexOf(p) * 90} className="flex">
+                <ProductCard product={p} />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Values marquee */}
-      <section className="border-y border-border bg-leaf py-8 text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-2 px-6 text-sm font-semibold uppercase tracking-[0.25em]">
-          {values.map((v, i) => (
-            <span key={v} className="flex items-center gap-4">
+      <section className="overflow-hidden border-y border-border bg-leaf py-8 text-white">
+        <div className="marquee-track gap-10 text-sm font-semibold uppercase tracking-[0.25em]">
+          {[...values, ...values, ...values, ...values].map((v, i) => (
+            <span key={`${v}-${i}`} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
               {v}
-              {i < values.length - 1 && <span className="text-white/50">◆</span>}
+              <span className="text-white/50">◆</span>
             </span>
           ))}
         </div>
@@ -228,19 +251,19 @@ function Home() {
                   ["México", "Distribución y operación agrícola"],
                   ["Chile", "Investigación y desarrollo microbiológico"],
                 ].map(([c, d]) => (
-                  <div key={c} className="flex items-center justify-between rounded-2xl border border-border bg-white p-5">
+                  <div className="flex items-center justify-between border-l-[3px] border-leaf/50 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lg [border-radius:2px_24px_2px_24px]" key={c}>
                     <div>
                       <div className="font-display text-lg font-bold text-bark">{c}</div>
                       <div className="text-sm text-earth">{d}</div>
                     </div>
-                    <div className="grid h-10 w-10 place-items-center rounded-full bg-leaf-soft text-leaf-deep">
+                    <div className="grid h-10 w-10 place-items-center bg-leaf-soft text-leaf-deep [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
                       <Leaf className="h-4 w-4" />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <Reveal delay={120} className="grid grid-cols-2 gap-4">
               {[
                 [coffeeImg, "Café"],
                 [bananaImg, "Banano"],
@@ -249,38 +272,45 @@ function Home() {
               ].map(([src, label], i) => (
                 <div
                   key={label as string}
-                  className={`relative overflow-hidden rounded-3xl ${i % 2 ? "mt-8" : ""}`}
+                  className={`group relative overflow-hidden [border-radius:12px_48px_12px_48px] ${i % 2 ? "mt-8" : ""}`}
                 >
-                  <img src={src as string} alt={label as string} className="aspect-[4/5] h-full w-full object-cover" loading="lazy" />
+                  <img
+                    src={src as string}
+                    alt={label as string}
+                    className="aspect-[4/5] h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-bark/70 to-transparent" />
-                  <div className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-bark">
+                  <div className="absolute bottom-4 left-4 border-l-[3px] border-leaf bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-bark [border-radius:2px_14px_2px_14px]">
                     {label as string}
                   </div>
                 </div>
               ))}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* CTA + short contact */}
-      <section className="bg-background py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
-          <div className="lg:col-span-2">
+      <section className="relative overflow-hidden bg-background py-24">
+        <OrganicBlobs className="opacity-60" />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
+          <Reveal className="lg:col-span-2">
             <SectionHeading
               eyebrow="Hablemos"
               title={<>Tu próximo ciclo empieza <span className="text-leaf-deep">con Successo</span>.</>}
               description="Cuéntanos qué cultivas y qué reto quieres resolver. Un asesor técnico te contactará por WhatsApp con una propuesta a la medida."
             />
-            <div className="mt-8 rounded-3xl bg-cream p-6 ring-1 ring-border">
+            <div className="mt-8 animate-float-slow bg-cream p-6 ring-1 ring-border [border-radius:8px_40px_8px_40px]">
               <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">WhatsApp directo</div>
               <p className="mt-2 font-display text-2xl font-bold text-bark">+502 2299 5800</p>
               <p className="mt-1 text-sm text-earth">Atención inmediata para productores y distribuidores.</p>
             </div>
-          </div>
-          <div className="rounded-3xl bg-cream p-8 ring-1 ring-border lg:col-span-3">
+          </Reveal>
+          <Reveal delay={120} className="bg-cream p-8 ring-1 ring-border [border-radius:8px_48px_8px_48px] lg:col-span-3">
             <ContactForm />
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

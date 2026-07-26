@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Leaf } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
+import { OrganicTag } from "@/components/OrganicTag";
+import { Reveal } from "@/components/Reveal";
 import { categoryGroups, productsByGroup } from "@/data/products";
 
 export const Route = createFileRoute("/soluciones/")({
@@ -21,9 +23,7 @@ function SolucionesIndex() {
       <section className="relative overflow-hidden bg-leaf-deep py-24 text-white">
         <div className="absolute inset-0 hero-radial" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest">
-            <Leaf className="h-3.5 w-3.5" /> Portafolio
-          </span>
+          <OrganicTag tone="dark">Portafolio</OrganicTag>
           <h1 className="mt-6 max-w-3xl font-display text-5xl font-extrabold leading-tight sm:text-6xl">
             Un bioinsumo para cada momento del cultivo.
           </h1>
@@ -58,13 +58,13 @@ function SolucionesIndex() {
                     Ver línea completa <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
-                <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <Reveal className="reveal-group mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((p) => (
                     <Link
                       key={p.slug}
                       to="/productos/$slug"
                       params={{ slug: p.slug }}
-                      className="group rounded-2xl border border-border bg-cream p-5 transition-all hover:border-leaf hover:bg-white hover:shadow-lg"
+                      className="group border border-border bg-cream p-5 transition-all duration-500 hover:-translate-y-1.5 hover:border-leaf hover:bg-white hover:shadow-xl [border-radius:4px_28px_4px_28px]"
                     >
                       <div className="text-[11px] font-semibold uppercase tracking-wider text-leaf-deep">
                         {p.type}
@@ -80,7 +80,7 @@ function SolucionesIndex() {
                       </div>
                     </Link>
                   ))}
-                </div>
+                </Reveal>
               </div>
             );
           })}

@@ -3,6 +3,7 @@ import { ArrowLeft, Beaker, Download, Sparkles, Star, Target } from "lucide-reac
 import { findGroup, findProduct, productsByGroup, type Product } from "@/data/products";
 import { waLink } from "@/lib/contact";
 import { ProductCard } from "@/components/ProductCard";
+import { OrganicTag } from "@/components/OrganicTag";
 
 export const Route = createFileRoute("/productos/$slug")({
   loader: ({ params }) => {
@@ -55,16 +56,13 @@ function ProductPage() {
 
       <section className="bg-background py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="overflow-hidden rounded-[2.5rem] border border-border bg-white shadow-xl">
+          <div className="overflow-hidden border border-border bg-white shadow-xl [border-radius:1rem_3.5rem_1rem_3.5rem]">
             <div className="grid grid-cols-1 lg:grid-cols-5">
               {/* Left: identity */}
               <div className="relative flex flex-col justify-between border-b border-border p-8 lg:col-span-2 lg:border-b-0 lg:border-r lg:p-12">
-                <div className="absolute right-0 top-0 h-40 w-40 -translate-y-10 translate-x-10 rounded-full bg-leaf-soft blur-2xl" />
+                <div className="absolute right-0 top-0 h-44 w-44 -translate-y-10 translate-x-10 animate-float-slow bg-leaf-soft blur-2xl [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
                 <div className="relative">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-leaf/30 bg-leaf-soft/60 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-leaf-deep">
-                    <span className="h-1.5 w-1.5 rounded-full bg-leaf" />
-                    {group?.title}
-                  </div>
+                  <OrganicTag>{group?.title}</OrganicTag>
                   <div className="mt-6 text-sm font-semibold uppercase tracking-widest text-earth">Nacional</div>
                   <h1 className="mt-1 font-display text-4xl font-extrabold leading-tight text-bark sm:text-5xl">
                     {product.nameNational}

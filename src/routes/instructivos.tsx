@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Droplets, HardHat, FlaskConical, SprayCan } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/instructivos")({
   head: () => ({
@@ -66,11 +67,11 @@ function InstructivosPage() {
         </div>
       </section>
       <section className="bg-background py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-10">
+        <Reveal className="reveal-group mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-10">
           {guides.map((g, i) => (
-            <div key={g.title} className="rounded-3xl border border-border bg-white p-8">
+            <div key={g.title} className="border border-border bg-white p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-leaf hover:shadow-xl [border-radius:8px_44px_8px_44px]">
               <div className="flex items-center gap-4">
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-leaf-soft text-leaf-deep">
+                <div className="grid h-12 w-12 place-items-center bg-leaf-soft text-leaf-deep [border-radius:8px_20px_8px_20px]">
                   <g.icon className="h-6 w-6" />
                 </div>
                 <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">
@@ -88,7 +89,7 @@ function InstructivosPage() {
               </ul>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
     </div>
   );

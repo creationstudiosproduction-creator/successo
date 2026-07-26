@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
-import coffeeImg from "@/assets/crop-coffee.jpg";
-import bananaImg from "@/assets/crop-banana.jpg";
-import avocadoImg from "@/assets/crop-avocado.jpg";
+import { Reveal } from "@/components/Reveal";
+import coffeeImg from "@/assets/crop-coffee.webp";
+import bananaImg from "@/assets/crop-banana.webp";
+import avocadoImg from "@/assets/crop-avocado.webp";
 
 export const Route = createFileRoute("/planes-de-manejo")({
   head: () => ({
@@ -50,9 +51,9 @@ function PlanesPage() {
         </div>
       </section>
       <section className="bg-cream py-8 pb-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-10">
+        <Reveal className="reveal-group mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-10">
           {plans.map((p) => (
-            <div key={p.crop} className="overflow-hidden rounded-3xl border border-border bg-white shadow-sm">
+            <div key={p.crop} className="overflow-hidden border border-border bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl [border-radius:8px_44px_8px_44px]">
               <div className="relative aspect-[4/3]">
                 <img src={p.img} alt={p.crop} className="h-full w-full object-cover" loading="lazy" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bark/80 to-transparent p-5">
@@ -80,7 +81,7 @@ function PlanesPage() {
               </div>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
     </div>
   );
