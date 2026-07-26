@@ -264,36 +264,43 @@ function Home() {
                 decoding="async"
               />
             </Reveal>
-            <div className="absolute -bottom-6 -right-6 hidden max-w-xs animate-float-slow border-l-[3px] border-[color:var(--ember)] bg-white p-5 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem] md:block">
-              <div className="text-xs font-semibold uppercase tracking-widest text-leaf-700">Misión</div>
-              <p className="mt-2 font-display text-lg font-semibold text-bark">
-                Devolver el equilibrio a la naturaleza de forma nativa.
-              </p>
-            </div>
+            <Reveal immediate delay={620} variant="scale" className="absolute -bottom-6 -right-6 hidden max-w-xs md:block">
+              <div className="animate-float-slow border-l-[3px] border-[color:var(--ember)] bg-white p-5 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem]">
+                <div className="text-xs font-semibold uppercase tracking-widest text-leaf-700">Misión</div>
+                <p className="mt-2 font-display text-lg font-semibold text-bark">
+                  Devolver el equilibrio a la naturaleza de forma nativa.
+                </p>
+              </div>
+            </Reveal>
           </div>
-          <Reveal immediate delay={460} variant="right">
-            <SectionHeading
-              eyebrow="Nuestro propósito"
-              title={<>Tomamos lo mejor de la naturaleza para <span className="text-leaf-deep">multiplicar la vida</span>.</>}
-              description="Investigamos, formulamos y producimos consorcios microbiológicos que controlan hongos, bacterias, insectos y nematodos, restauran suelos y potencian la productividad de cultivos alrededor del mundo."
-            />
+          <div>
+            <Reveal immediate delay={420} variant="right">
+              <SectionHeading
+                eyebrow="Nuestro propósito"
+                title={<>Tomamos lo mejor de la naturaleza para <span className="text-leaf-deep">multiplicar la vida</span>.</>}
+                description="Investigamos, formulamos y producimos consorcios microbiológicos que controlan hongos, bacterias, insectos y nematodos, restauran suelos y potencian la productividad de cultivos alrededor del mundo."
+              />
+            </Reveal>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {[
                 { t: "Visión", d: "Desintoxicar el planeta." },
                 { t: "Alcance", d: "Guatemala, México y Chile con proyección internacional." },
                 { t: "I+D", d: "Alianzas con centros de investigación líderes." },
                 { t: "Pecuario", d: "Incursionando en sanidad pecuaria y acuícola." },
-              ].map((c) => (
-                <div
+              ].map((c, i) => (
+                <Reveal
                   key={c.t}
+                  immediate
+                  variant={i % 2 === 0 ? "tilt" : "up"}
+                  delay={520 + i * 80}
                   className="border-l-[3px] border-leaf/50 bg-cream p-5 transition-all duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lg [border-radius:2px_20px_2px_20px]"
                 >
                   <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">{c.t}</div>
                   <p className="mt-2 text-sm text-bark">{c.d}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
