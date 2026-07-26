@@ -18,7 +18,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const { post } = loaderData;
     return {
       ...pageHead({
-        title: `${post.title} | Successo`.slice(0, 70),
+        title: `${post.title} | Successo`.slice(0, 60),
         description: post.excerpt.slice(0, 158),
         path: `/blog/${post.slug}`,
         type: "article",
