@@ -98,7 +98,7 @@ export function Header() {
         </button>
       </div>
       {open && mounted && createPortal(
-        <div className="fixed inset-0 z-[1010] h-dvh overflow-y-auto bg-cream/[0.98] pt-20 backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-0 z-[950] h-dvh overflow-y-auto bg-cream/[0.98] pt-20 backdrop-blur-xl lg:hidden">
           {/* Formas orgánicas en movimiento */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute -left-16 top-8 h-56 w-56 animate-float-slow bg-leaf-soft blur-2xl [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
