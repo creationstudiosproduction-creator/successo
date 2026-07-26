@@ -157,8 +157,8 @@ function Home() {
       </section>
 
       {/* Soluciones grid */}
-      <section className="bg-cream py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+      <section className="relative overflow-hidden bg-cream py-24">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Portafolio"
@@ -176,15 +176,15 @@ function Home() {
             {categoryGroups.map((g, i) => {
               const Icon = groupIcons[g.slug] ?? Leaf;
               return (
+                <Reveal key={g.slug} delay={(i % 3) * 90} className="flex">
                 <Link
-                  key={g.slug}
                   to="/soluciones/$slug"
                   params={{ slug: g.slug }}
-                  className="group relative overflow-hidden rounded-3xl border border-border bg-white p-7 transition-all hover:-translate-y-1 hover:border-leaf hover:shadow-xl hover:shadow-leaf/10"
+                  className="group relative w-full overflow-hidden border border-border bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-leaf hover:shadow-2xl hover:shadow-leaf/15 [border-radius:8px_44px_8px_44px]"
                 >
-                  <div className="absolute right-0 top-0 h-32 w-32 -translate-y-10 translate-x-10 rounded-full bg-leaf-soft/60 blur-2xl transition-transform group-hover:scale-125" />
+                  <div className="absolute right-0 top-0 h-36 w-36 -translate-y-10 translate-x-10 bg-leaf-soft/60 blur-2xl transition-transform duration-700 group-hover:scale-150 [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
                   <div className="relative">
-                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-leaf-soft text-leaf-deep">
+                    <div className="grid h-12 w-12 place-items-center bg-leaf-soft text-leaf-deep transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 [border-radius:8px_20px_8px_20px]">
                       <Icon className="h-6 w-6" />
                     </div>
                     <div className="mt-6 text-xs font-semibold uppercase tracking-widest text-leaf-deep">
@@ -198,6 +198,7 @@ function Home() {
                     </div>
                   </div>
                 </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -214,19 +215,21 @@ function Home() {
           />
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <Reveal key={p.slug} delay={featured.indexOf(p) * 90} className="flex">
+                <ProductCard product={p} />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Values marquee */}
-      <section className="border-y border-border bg-leaf py-8 text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-2 px-6 text-sm font-semibold uppercase tracking-[0.25em]">
-          {values.map((v, i) => (
-            <span key={v} className="flex items-center gap-4">
+      <section className="overflow-hidden border-y border-border bg-leaf py-8 text-white">
+        <div className="marquee-track gap-10 text-sm font-semibold uppercase tracking-[0.25em]">
+          {[...values, ...values, ...values, ...values].map((v, i) => (
+            <span key={`${v}-${i}`} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
               {v}
-              {i < values.length - 1 && <span className="text-white/50">◆</span>}
+              <span className="text-white/50">◆</span>
             </span>
           ))}
         </div>
@@ -248,19 +251,19 @@ function Home() {
                   ["México", "Distribución y operación agrícola"],
                   ["Chile", "Investigación y desarrollo microbiológico"],
                 ].map(([c, d]) => (
-                  <div key={c} className="flex items-center justify-between rounded-2xl border border-border bg-white p-5">
+                  <div className="flex items-center justify-between border-l-[3px] border-leaf/50 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lg [border-radius:2px_24px_2px_24px]" key={c}>
                     <div>
                       <div className="font-display text-lg font-bold text-bark">{c}</div>
                       <div className="text-sm text-earth">{d}</div>
                     </div>
-                    <div className="grid h-10 w-10 place-items-center rounded-full bg-leaf-soft text-leaf-deep">
+                    <div className="grid h-10 w-10 place-items-center bg-leaf-soft text-leaf-deep [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
                       <Leaf className="h-4 w-4" />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <Reveal delay={120} className="grid grid-cols-2 gap-4">
               {[
                 [coffeeImg, "Café"],
                 [bananaImg, "Banano"],
@@ -269,38 +272,45 @@ function Home() {
               ].map(([src, label], i) => (
                 <div
                   key={label as string}
-                  className={`relative overflow-hidden rounded-3xl ${i % 2 ? "mt-8" : ""}`}
+                  className={`group relative overflow-hidden [border-radius:12px_48px_12px_48px] ${i % 2 ? "mt-8" : ""}`}
                 >
-                  <img src={src as string} alt={label as string} className="aspect-[4/5] h-full w-full object-cover" loading="lazy" />
+                  <img
+                    src={src as string}
+                    alt={label as string}
+                    className="aspect-[4/5] h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-bark/70 to-transparent" />
-                  <div className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-bark">
+                  <div className="absolute bottom-4 left-4 border-l-[3px] border-leaf bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-bark [border-radius:2px_14px_2px_14px]">
                     {label as string}
                   </div>
                 </div>
               ))}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* CTA + short contact */}
-      <section className="bg-background py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
-          <div className="lg:col-span-2">
+      <section className="relative overflow-hidden bg-background py-24">
+        <OrganicBlobs className="opacity-60" />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
+          <Reveal className="lg:col-span-2">
             <SectionHeading
               eyebrow="Hablemos"
               title={<>Tu próximo ciclo empieza <span className="text-leaf-deep">con Successo</span>.</>}
               description="Cuéntanos qué cultivas y qué reto quieres resolver. Un asesor técnico te contactará por WhatsApp con una propuesta a la medida."
             />
-            <div className="mt-8 rounded-3xl bg-cream p-6 ring-1 ring-border">
+            <div className="mt-8 animate-float-slow bg-cream p-6 ring-1 ring-border [border-radius:8px_40px_8px_40px]">
               <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">WhatsApp directo</div>
               <p className="mt-2 font-display text-2xl font-bold text-bark">+502 2299 5800</p>
               <p className="mt-1 text-sm text-earth">Atención inmediata para productores y distribuidores.</p>
             </div>
-          </div>
-          <div className="rounded-3xl bg-cream p-8 ring-1 ring-border lg:col-span-3">
+          </Reveal>
+          <Reveal delay={120} className="bg-cream p-8 ring-1 ring-border [border-radius:8px_48px_8px_48px] lg:col-span-3">
             <ContactForm />
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
