@@ -48,6 +48,21 @@
   --color-leaf: var(--leaf);
   --color-leaf-soft: var(--leaf-soft);
   --color-leaf-deep: var(--leaf-deep);
+  --color-leaf-50: var(--leaf-50);
+  --color-leaf-100: var(--leaf-100);
+  --color-leaf-200: var(--leaf-200);
+  --color-leaf-300: var(--leaf-300);
+  --color-leaf-400: var(--leaf-400);
+  --color-leaf-500: var(--leaf-500);
+  --color-leaf-600: var(--leaf-600);
+  --color-leaf-700: var(--leaf-700);
+  --color-leaf-800: var(--leaf-800);
+  --color-leaf-900: var(--leaf-900);
+  --color-lime-accent: var(--lime-accent);
+  --color-moss: var(--moss);
+  --color-ember: var(--ember);
+  --color-ember-soft: var(--ember-soft);
+  --color-ember-deep: var(--ember-deep);
   --color-bark: var(--bark);
   --color-earth: var(--earth);
   --color-cream: var(--cream);
@@ -79,6 +94,28 @@
   --leaf: oklch(0.72 0.19 135);
   --leaf-soft: oklch(0.9 0.11 130);
   --leaf-deep: oklch(0.42 0.13 140);
+
+  /* Escala monocromática del verde de marca (hue ~135, OKLCH) */
+  --leaf-50: oklch(0.975 0.018 132);
+  --leaf-100: oklch(0.945 0.042 132);
+  --leaf-200: oklch(0.9 0.085 131);
+  --leaf-300: oklch(0.84 0.13 133);
+  --leaf-400: oklch(0.78 0.165 134);
+  --leaf-500: oklch(0.72 0.19 135);
+  --leaf-600: oklch(0.62 0.17 136);
+  --leaf-700: oklch(0.52 0.15 138);
+  --leaf-800: oklch(0.42 0.13 140);
+  --leaf-900: oklch(0.31 0.09 142);
+
+  /* Análogos de apoyo (solo degradados / blobs) */
+  --lime-accent: oklch(0.86 0.17 118);
+  --moss: oklch(0.6 0.1 158);
+
+  /* Complementario cálido controlado (acentos de conversión) */
+  --ember: oklch(0.72 0.15 62);
+  --ember-soft: oklch(0.92 0.06 72);
+  --ember-deep: oklch(0.48 0.12 55);
+
   --bark: oklch(0.32 0.04 60);
   --earth: oklch(0.42 0.03 80);
   --cream: oklch(0.98 0.012 95);
