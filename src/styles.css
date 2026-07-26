@@ -174,16 +174,28 @@
     border-color: var(--color-border);
   }
 
+  html {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  p, li, span, a {
+    overflow-wrap: break-word;
   }
 }
 
@@ -499,9 +511,16 @@
   .animate-ripple { animation: none !important; }
   [data-reveal] { transform: translate3d(0, 16px, 0); }
   [data-reveal][data-variant="scale"] { transform: translate3d(0, 14px, 0) scale(0.97); }
-  [data-reveal][data-variant="tilt"] { transform: translate3d(0, 16px, 0) rotate(-1deg); }
-  [data-reveal][data-variant="left"] { transform: translate3d(-18px, 0, 0); }
-  [data-reveal][data-variant="right"] { transform: translate3d(18px, 0, 0); }
+  [data-reveal][data-variant="tilt"] { transform: translate3d(0, 16px, 0); }
+  [data-reveal][data-variant="left"] { transform: translate3d(0, 16px, 0); }
+  [data-reveal][data-variant="right"] { transform: translate3d(0, 16px, 0); }
+  /* En móvil los desplazamientos horizontales del arranque provocan recortes: se verticalizan */
+  [data-reveal][data-ramp="on"] { transform: translate3d(0, 22px, 0) scale(0.98); }
+  [data-reveal][data-ramp="on"][data-variant="scale"] { transform: translate3d(0, 20px, 0) scale(0.95); }
+  [data-reveal][data-ramp="on"][data-variant="left"],
+  [data-reveal][data-ramp="on"][data-variant="right"] { transform: translate3d(0, 22px, 0) scale(0.98); }
+  [data-reveal="visible"][data-ramp="on"],
+  [data-reveal="visible"][data-variant] { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
