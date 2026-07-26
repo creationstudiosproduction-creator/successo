@@ -107,8 +107,8 @@ function Home() {
             src={heroImg}
             alt=""
             className="boot-bg h-full w-full scale-105 object-cover"
-            width={1600}
-            height={1000}
+            width={1400}
+            height={875}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -211,8 +211,8 @@ function Home() {
                 src={heroLeafImg}
                 alt="Hoja saludable con gotas de rocío, representando la vitalidad de los cultivos tratados con bioinsumos"
                 className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:3rem_6rem_3rem_6rem]"
-                width={1024}
-                height={1280}
+                width={880}
+                height={1100}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
@@ -258,8 +258,8 @@ function Home() {
                 src={soilMicrobiomeImg}
                 alt="Raíces saludables en suelo vivo con consorcios microbiológicos benéficos, hongos micorrizas y microorganismos que restauran el suelo"
                 className="scroll-parallax aspect-[4/5] w-full object-cover shadow-2xl [border-radius:2rem_5rem_2rem_5rem]"
-                width={1200}
-                height={1400}
+                width={938}
+                height={1100}
                 loading="lazy"
                 decoding="async"
               />
