@@ -341,7 +341,7 @@ function Home() {
               />
               <div className="mt-8 space-y-3">
                 {[
-                  ["Guatemala", "Sede corporativa · Km 16.5 Carretera al Salvador"],
+                  ["Guatemala", "Sede corporativa · Ciudad San Cristóbal, zona 8 de Mixco"],
                   ["México", "Distribución y operación agrícola"],
                   ["Chile", "Investigación y desarrollo microbiológico"],
                 ].map(([c, d]) => (

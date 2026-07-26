@@ -101,7 +101,7 @@ function NosotrosPage() {
             <SectionHeading eyebrow="Grupo Novigo Natura" title="Un consorcio con presencia internacional." />
             <Reveal className="reveal-group mt-8 space-y-3">
               {[
-                ["Guatemala", "Sede corporativa · Km 16.5 Carretera al Salvador"],
+                ["Guatemala", "Sede corporativa · Ciudad San Cristóbal, zona 8 de Mixco"],
                 ["México", "Operación y distribución"],
                 ["Chile", "I+D microbiológica"],
               ].map(([c, d]) => (
