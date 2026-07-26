@@ -121,7 +121,7 @@ function Home() {
             <Reveal
               as="h1"
               delay={80}
-              className="mt-5 font-display text-5xl font-extrabold leading-[1.03] text-white sm:text-6xl lg:text-7xl"
+              className="mt-5 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl"
             >
               Bioinsumos agrícolas{" "}
               <span className="block text-[color:var(--leaf-soft)]">
