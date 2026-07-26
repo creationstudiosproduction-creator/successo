@@ -3,7 +3,7 @@ import { ArrowRight, Leaf, Sprout, ShieldCheck, FlaskConical, Bug, Droplets, Bea
 import heroImg from "@/assets/hero-fields.webp";
 import leafImg from "@/assets/leaf-macro.webp";
 import soilMicrobiomeImg from "@/assets/soil-microbiome.webp";
-import heroSoilImg from "@/assets/hero-soil.webp";
+import heroLeafImg from "@/assets/hero-leaf.webp";
 import labImg from "@/assets/lab-indoor.webp";
 import coffeeImg from "@/assets/crop-coffee.webp";
 import bananaImg from "@/assets/crop-banana.webp";
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
       { rel: "preload", as: "image", href: heroImg, fetchPriority: "high" },
-      { rel: "preload", as: "image", href: heroSoilImg, fetchPriority: "high" },
+      { rel: "preload", as: "image", href: heroLeafImg, fetchPriority: "high" },
     ],
     scripts: [
       jsonLd({
@@ -182,11 +182,11 @@ function Home() {
           <Reveal delay={200} className="relative hidden lg:col-span-5 lg:block">
             <div className="relative">
               <img
-                src={heroSoilImg}
-                alt="Suelo vivo con raíces y microbiología benéfica"
+                src={heroLeafImg}
+                alt="Hoja saludable con gotas de rocío, representando la vitalidad de los cultivos tratados con bioinsumos"
                 className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:3rem_6rem_3rem_6rem]"
-                width={1200}
-                height={1408}
+                width={1024}
+                height={1280}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
