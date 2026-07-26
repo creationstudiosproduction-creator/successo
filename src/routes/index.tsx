@@ -224,8 +224,8 @@ function Home() {
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
           <Reveal className="relative">
             <img
-              src={soilRootsImg}
-              alt="Raíces saludables en suelo vivo con microbiología benéfica"
+              src={soilMicrobiomeImg}
+              alt="Raíces saludables en suelo vivo con consorcios microbiológicos benéficos, hongos micorrizas y microorganismos que restauran el suelo"
               className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:2rem_5rem_2rem_5rem]"
               width={1200}
               height={1400}
