@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Leaf, Sprout, ShieldCheck, FlaskConical, Bug, Droplets, Beaker, Rat } from "lucide-react";
-import heroImg from "@/assets/hero-fields.jpg";
-import leafImg from "@/assets/leaf-macro.jpg";
-import labImg from "@/assets/lab-science.jpg";
-import coffeeImg from "@/assets/crop-coffee.jpg";
-import bananaImg from "@/assets/crop-banana.jpg";
-import avocadoImg from "@/assets/crop-avocado.jpg";
+import heroImg from "@/assets/hero-fields.webp";
+import leafImg from "@/assets/leaf-macro.webp";
+import labImg from "@/assets/lab-science.webp";
+import coffeeImg from "@/assets/crop-coffee.webp";
+import bananaImg from "@/assets/crop-banana.webp";
+import avocadoImg from "@/assets/crop-avocado.webp";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProductCard } from "@/components/ProductCard";
 import { ContactForm } from "@/components/ContactForm";

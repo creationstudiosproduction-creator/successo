@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
-import labImg from "@/assets/lab-science.jpg";
-import leafImg from "@/assets/leaf-macro.jpg";
+import labImg from "@/assets/lab-science.webp";
+import leafImg from "@/assets/leaf-macro.webp";
 import { Award, Globe2, HeartHandshake, Leaf, Microscope, Rocket, ShieldCheck, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/nosotros")({

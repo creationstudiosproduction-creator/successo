@@ -1,7 +1,7 @@
-import coffeeImg from "@/assets/crop-coffee.jpg";
-import bananaImg from "@/assets/crop-banano-blog.jpg";
-import melonImg from "@/assets/crop-melon.jpg";
-import cannabisImg from "@/assets/crop-cannabis.jpg";
+import coffeeImg from "@/assets/crop-coffee.webp";
+import bananaImg from "@/assets/crop-banano-blog.webp";
+import melonImg from "@/assets/crop-melon.webp";
+import cannabisImg from "@/assets/crop-cannabis.webp";
 
 export interface BlogPost {
   slug: string;

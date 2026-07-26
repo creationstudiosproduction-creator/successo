@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
-import coffeeImg from "@/assets/crop-coffee.jpg";
-import bananaImg from "@/assets/crop-banana.jpg";
-import avocadoImg from "@/assets/crop-avocado.jpg";
+import coffeeImg from "@/assets/crop-coffee.webp";
+import bananaImg from "@/assets/crop-banana.webp";
+import avocadoImg from "@/assets/crop-avocado.webp";
 
 export const Route = createFileRoute("/planes-de-manejo")({
   head: () => ({
