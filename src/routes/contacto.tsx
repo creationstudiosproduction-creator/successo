@@ -4,14 +4,36 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/ContactForm";
 import { CONTACT_ADDRESS, CONTACT_EMAIL, WAZE_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
+import { pageHead, jsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({
-    meta: [
-      { title: "Contacto · Successo" },
-      { name: "description", content: "Habla con un asesor técnico Successo. Escríbenos por WhatsApp al +502 2299 5800 o completa el formulario y te contactamos." },
-      { property: "og:title", content: "Contacto · Successo" },
-      { property: "og:description", content: "Solicita asesoría, distribuidores y cotizaciones de bioinsumos Successo." },
+    ...pageHead({
+      title: "Contacto y asesoría técnica | Agroindustrias Successo",
+      description:
+        "Habla con un asesor técnico Successo. WhatsApp +502 2299 5800, sede en Ciudad San Cristóbal, zona 8 de Mixco, Guatemala. Cotizaciones y distribuidores.",
+      path: "/contacto",
+    }),
+    scripts: [
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": `${SITE_URL}/#localbusiness`,
+        name: "Agroindustrias Successo",
+        image: `${SITE_URL}/favicon.ico`,
+        url: `${SITE_URL}/contacto`,
+        telephone: "+50222995800",
+        email: CONTACT_EMAIL,
+        priceRange: "$$",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Ciudad San Cristóbal, zona 8 de Mixco",
+          addressLocality: "Mixco",
+          addressRegion: "Guatemala",
+          addressCountry: "GT",
+        },
+        areaServed: ["GT", "MX", "CL"],
+      }),
     ],
   }),
   component: ContactoPage,
