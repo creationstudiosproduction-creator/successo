@@ -395,7 +395,7 @@ function Home() {
                   <img
                     src={src as string}
                     alt={label as string}
-                    className="scroll-zoom aspect-[4/5] h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="aspect-[4/5] h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy"
                     decoding="async"
                   />
