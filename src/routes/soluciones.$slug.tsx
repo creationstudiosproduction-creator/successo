@@ -31,7 +31,7 @@ function GroupPage() {
   const { group, items } = Route.useLoaderData();
   return (
     <div>
-      <section className="relative overflow-hidden bg-bark py-20 text-white">
+      <section className="relative overflow-hidden bg-bark py-12 text-white">
         <div className="absolute inset-0 hero-radial opacity-70" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <Link to="/soluciones" className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white">
@@ -47,7 +47,7 @@ function GroupPage() {
         </div>
       </section>
 
-      <section className="bg-background py-16">
+      <section className="bg-background py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow={`${items.length} productos`} title="Portafolio de la línea" />
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/soluciones/")({
 function SolucionesIndex() {
   return (
     <div>
-      <section className="relative overflow-hidden bg-leaf-deep py-24 text-white">
+      <section className="relative overflow-hidden bg-leaf-deep py-14 text-white">
         <div className="absolute inset-0 hero-radial" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <OrganicTag tone="dark">Portafolio</OrganicTag>
@@ -34,7 +34,7 @@ function SolucionesIndex() {
         </div>
       </section>
 
-      <section className="bg-background py-20">
+      <section className="bg-background py-12">
         <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-10">
           {categoryGroups.map((g, i) => {
             const items = productsByGroup(g.slug);

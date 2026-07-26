@@ -35,7 +35,7 @@ function NosotrosPage() {
           <img src={leafImg} alt="" className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-bark via-bark/80 to-transparent" />
         </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
           <OrganicTag tone="dark">Quiénes somos</OrganicTag>
           <h1 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-tight sm:text-6xl">
             Devolvemos el equilibrio a la naturaleza <span className="text-[color:var(--leaf-soft)]">de forma nativa.</span>
@@ -48,8 +48,8 @@ function NosotrosPage() {
         </div>
       </section>
 
-      <section className="bg-background py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+      <section className="bg-background py-14">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
           <div>
             <SectionHeading
               eyebrow="Nuestra esencia"
@@ -70,7 +70,7 @@ function NosotrosPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-24">
+      <section className="bg-cream py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow="Nuestros valores" title="Seis principios que sostienen todo lo que hacemos." />
           <Reveal className="reveal-group mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -87,8 +87,8 @@ function NosotrosPage() {
         </div>
       </section>
 
-      <section className="bg-background py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+      <section className="bg-background py-14">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
           <img src={labImg} alt="Investigación" className="aspect-[4/3] w-full object-cover shadow-2xl [border-radius:1rem_3.5rem_1rem_3.5rem]" loading="lazy" />
           <div>
             <SectionHeading eyebrow="Grupo Novigo Natura" title="Un consorcio con presencia internacional." />
@@ -111,7 +111,7 @@ function NosotrosPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-24">
+      <section className="bg-cream py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow="Certificaciones y registros" title="Cumplimiento y respaldo técnico." />
           <Reveal className="reveal-group mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">

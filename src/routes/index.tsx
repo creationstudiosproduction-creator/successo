@@ -60,59 +60,107 @@ function Home() {
           <div className="absolute inset-0 bg-gradient-to-br from-bark/85 via-leaf-deep/70 to-leaf/50" />
           <OrganicBlobs className="opacity-50 mix-blend-soft-light" />
         </div>
-        <div className="relative mx-auto flex max-w-7xl flex-col items-start px-4 pt-20 pb-24 sm:px-6 lg:px-10 lg:pt-28 lg:pb-32">
-          <Reveal>
-            <OrganicTag tone="dark">Grupo Novigo Natura</OrganicTag>
-          </Reveal>
-          <Reveal
-            as="h1"
-            delay={80}
-            className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl"
-          >
-            Desintoxicando <span className="text-[color:var(--leaf-soft)]">el planeta</span>,
-            un cultivo a la vez.
-          </Reveal>
-          <Reveal as="p" delay={160} className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
-            En Successo entendemos la interacción de la vida por debajo y por encima del
-            suelo. Nos aliamos con los mejores centros de investigación para desarrollar
-            tecnologías biológicas que producen más y mejores alimentos, controlando
-            plagas y enfermedades de forma sustentable.
-          </Reveal>
-          <Reveal delay={240} className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/soluciones"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-bark shadow-lg transition-all hover:-translate-y-1 hover:shadow-2xl"
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pt-16 lg:pb-20">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <OrganicTag tone="dark">Grupo Novigo Natura</OrganicTag>
+            </Reveal>
+            <Reveal
+              as="h1"
+              delay={80}
+              className="mt-5 font-display text-5xl font-extrabold leading-[1.03] text-white sm:text-6xl lg:text-7xl"
             >
-              Ver soluciones <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to="/contacto"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-1 hover:bg-white/15"
-            >
-              Contáctanos
-            </Link>
-          </Reveal>
+              Desintoxicando <span className="text-[color:var(--leaf-soft)]">el planeta</span>,
+              un cultivo a la vez.
+            </Reveal>
+            <Reveal as="p" delay={160} className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+              Tecnología biológica que controla plagas y enfermedades, regenera el suelo y
+              produce más y mejores alimentos.
+            </Reveal>
+            <Reveal delay={200} className="mt-5 flex flex-wrap gap-2">
+              {[
+                { icon: ShieldCheck, t: "Sanidad vegetal" },
+                { icon: Sprout, t: "Nutrición" },
+                { icon: FlaskConical, t: "Biorremediación" },
+              ].map(({ icon: Icon, t }) => (
+                <span
+                  key={t}
+                  className="inline-flex items-center gap-2 border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur [border-radius:4px_16px_4px_16px]"
+                >
+                  <Icon className="h-3.5 w-3.5 animate-sway text-[color:var(--leaf-soft)]" />
+                  {t}
+                </span>
+              ))}
+            </Reveal>
+            <Reveal delay={240} className="mt-7 flex flex-wrap gap-3">
+              <Link
+                to="/soluciones"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-bark shadow-lg transition-all hover:-translate-y-1 hover:shadow-2xl"
+              >
+                Ver soluciones <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                to="/contacto"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-1 hover:bg-white/15"
+              >
+                Contáctanos
+              </Link>
+            </Reveal>
 
-          <Reveal delay={320} className="mt-14 grid w-full grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-4">
-            {[
-              ["+30", "Bioinsumos"],
-              ["3", "Países"],
-              ["+15", "Cultivos clave"],
-              ["100%", "Enfoque biológico"],
-            ].map(([n, l]) => (
-              <div key={l} className="transition-transform duration-500 hover:-translate-y-1">
-                <div className="font-display text-3xl font-bold text-white sm:text-4xl">{n}</div>
-                <div className="mt-1 text-xs uppercase tracking-widest text-white/70">{l}</div>
+            <Reveal delay={320} className="mt-8 grid w-full grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
+              {[
+                ["+30", "Bioinsumos"],
+                ["3", "Países"],
+                ["+15", "Cultivos"],
+                ["100%", "Biológico"],
+              ].map(([n, l]) => (
+                <div key={l} className="transition-transform duration-500 hover:-translate-y-1">
+                  <div className="font-display text-2xl font-bold text-white sm:text-3xl">{n}</div>
+                  <div className="mt-0.5 text-[10px] uppercase tracking-widest text-white/70">{l}</div>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+
+          <Reveal delay={200} className="relative hidden lg:col-span-5 lg:block">
+            <div className="relative">
+              <img
+                src={leafImg}
+                alt="Hoja con microorganismos benéficos"
+                className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:3rem_6rem_3rem_6rem]"
+                width={1200}
+                height={1400}
+                decoding="async"
+              />
+              <div className="absolute -left-8 top-10 w-40 animate-float-slow overflow-hidden bg-white/95 p-2 shadow-xl [border-radius:1rem_2.5rem_1rem_2.5rem]">
+                <img
+                  src={labImg}
+                  alt="Laboratorio de investigación Successo"
+                  className="aspect-[4/3] w-full object-cover [border-radius:0.6rem_2rem_0.6rem_2rem]"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            ))}
+              <div className="absolute -bottom-5 -left-4 animate-drift bg-white p-4 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem]">
+                <div className="flex items-center gap-2">
+                  <span className="grid h-9 w-9 place-items-center bg-leaf-soft text-leaf-deep [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
+                    <Leaf className="h-4 w-4 animate-sway" />
+                  </span>
+                  <div>
+                    <div className="font-display text-lg font-bold leading-none text-bark">100% nativo</div>
+                    <div className="text-[11px] text-earth">Consorcios microbiológicos</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
 
       {/* Manifiesto */}
-      <section className="relative overflow-hidden bg-background py-24">
+      <section className="relative overflow-hidden bg-background py-14">
         <OrganicBlobs className="opacity-70" />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
           <Reveal className="relative">
             <img
               src={leafImg}
@@ -157,7 +205,7 @@ function Home() {
       </section>
 
       {/* Soluciones grid */}
-      <section className="relative overflow-hidden bg-cream py-24">
+      <section className="relative overflow-hidden bg-cream py-14">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading
@@ -206,7 +254,7 @@ function Home() {
       </section>
 
       {/* Featured products */}
-      <section className="bg-background py-24">
+      <section className="bg-background py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
             eyebrow="Productos destacados"
@@ -236,9 +284,9 @@ function Home() {
       </section>
 
       {/* Grupo Novigo + crops */}
-      <section className="bg-cream py-24">
+      <section className="bg-cream py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
             <div>
               <SectionHeading
                 eyebrow="Grupo Novigo Natura"
@@ -293,7 +341,7 @@ function Home() {
       </section>
 
       {/* CTA + short contact */}
-      <section className="relative overflow-hidden bg-background py-24">
+      <section className="relative overflow-hidden bg-background py-14">
         <OrganicBlobs className="opacity-60" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
           <Reveal className="lg:col-span-2">

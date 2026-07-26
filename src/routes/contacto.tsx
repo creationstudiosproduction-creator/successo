@@ -26,7 +26,7 @@ const distribuidores = [
 function ContactoPage() {
   return (
     <div>
-      <section className="bg-cream py-20">
+      <section className="bg-cream py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
             eyebrow="Contáctanos"
@@ -36,7 +36,7 @@ function ContactoPage() {
         </div>
       </section>
 
-      <section className="bg-background py-16">
+      <section className="bg-background py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
           <div className="space-y-4 lg:col-span-2">
             <a
@@ -81,7 +81,7 @@ function ContactoPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-20">
+      <section className="bg-cream py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow="Distribuidores" title="Red regional Novigo Natura." />
           <Reveal className="reveal-group mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

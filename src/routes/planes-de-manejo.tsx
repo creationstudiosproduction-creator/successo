@@ -41,7 +41,7 @@ const plans = [
 function PlanesPage() {
   return (
     <div>
-      <section className="bg-background py-20">
+      <section className="bg-background py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
             eyebrow="Planes de manejo"
@@ -50,7 +50,7 @@ function PlanesPage() {
           />
         </div>
       </section>
-      <section className="bg-cream py-8 pb-24">
+      <section className="bg-cream py-8 pb-14">
         <Reveal className="reveal-group mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-10">
           {plans.map((p) => (
             <div key={p.crop} className="overflow-hidden border border-border bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl [border-radius:8px_44px_8px_44px]">
