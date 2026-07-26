@@ -182,11 +182,11 @@ function Home() {
           <Reveal delay={200} className="relative hidden lg:col-span-5 lg:block">
             <div className="relative">
               <img
-                src={heroSoilImg}
-                alt="Suelo vivo con raíces y microbiología benéfica"
+                src={heroLeafImg}
+                alt="Hoja saludable con gotas de rocío, representando la vitalidad de los cultivos tratados con bioinsumos"
                 className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:3rem_6rem_3rem_6rem]"
-                width={1200}
-                height={1408}
+                width={1024}
+                height={1280}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
