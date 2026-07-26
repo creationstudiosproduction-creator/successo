@@ -186,16 +186,24 @@
     overflow-x: clip;
   }
 
+  /* Nunca partir palabras con guiones: la palabra completa baja de línea */
+  * {
+    hyphens: none;
+    -webkit-hyphens: none;
+    hyphenate-character: "";
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
     text-wrap: pretty;
-    overflow-wrap: break-word;
-    hyphens: auto;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 
   p, li, span, a {
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 }
 
