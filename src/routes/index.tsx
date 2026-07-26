@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Leaf, Sprout, ShieldCheck, FlaskConical, Bug, Droplets, Beaker, Rat } from "lucide-react";
 import heroImg from "@/assets/hero-fields.webp";
 import leafImg from "@/assets/leaf-macro.webp";
+import soilRootsImg from "@/assets/soil-roots.webp";
 import labImg from "@/assets/lab-science.webp";
 import coffeeImg from "@/assets/crop-coffee.webp";
 import bananaImg from "@/assets/crop-banana.webp";
@@ -217,8 +218,8 @@ function Home() {
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
           <Reveal className="relative">
             <img
-              src={leafImg}
-              alt="Hoja con rocío"
+              src={soilRootsImg}
+              alt="Raíces saludables en suelo vivo con microbiología benéfica"
               className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:2rem_5rem_2rem_5rem]"
               width={1200}
               height={1400}
