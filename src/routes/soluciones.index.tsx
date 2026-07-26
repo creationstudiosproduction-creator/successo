@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { OrganicTag } from "@/components/OrganicTag";
+import { Reveal } from "@/components/Reveal";
 import { categoryGroups, productsByGroup } from "@/data/products";
 
 export const Route = createFileRoute("/soluciones/")({
@@ -57,13 +58,13 @@ function SolucionesIndex() {
                     Ver línea completa <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
-                <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <Reveal className="reveal-group mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((p) => (
                     <Link
                       key={p.slug}
                       to="/productos/$slug"
                       params={{ slug: p.slug }}
-                      className="group rounded-2xl border border-border bg-cream p-5 transition-all hover:border-leaf hover:bg-white hover:shadow-lg"
+                      className="group border border-border bg-cream p-5 transition-all duration-500 hover:-translate-y-1.5 hover:border-leaf hover:bg-white hover:shadow-xl [border-radius:4px_28px_4px_28px]"
                     >
                       <div className="text-[11px] font-semibold uppercase tracking-wider text-leaf-deep">
                         {p.type}
@@ -79,7 +80,7 @@ function SolucionesIndex() {
                       </div>
                     </Link>
                   ))}
-                </div>
+                </Reveal>
               </div>
             );
           })}

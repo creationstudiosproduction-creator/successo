@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Reveal } from "@/components/Reveal";
 import { OrganicTag } from "@/components/OrganicTag";
 import labImg from "@/assets/lab-science.webp";
 import leafImg from "@/assets/leaf-macro.webp";
@@ -72,32 +73,32 @@ function NosotrosPage() {
       <section className="bg-cream py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow="Nuestros valores" title="Seis principios que sostienen todo lo que hacemos." />
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="reveal-group mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v) => (
-              <div key={v.t} className="rounded-3xl border border-border bg-white p-7">
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-leaf-soft text-leaf-deep">
+              <div key={v.t} className="border border-border bg-white p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-leaf hover:shadow-xl [border-radius:8px_44px_8px_44px]">
+                <div className="grid h-12 w-12 place-items-center bg-leaf-soft text-leaf-deep [border-radius:8px_20px_8px_20px]">
                   <v.icon className="h-6 w-6" />
                 </div>
                 <h3 className="mt-5 font-display text-xl font-bold text-bark">{v.t}</h3>
                 <p className="mt-2 text-sm text-earth">{v.d}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-background py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
-          <img src={labImg} alt="Investigación" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-2xl" loading="lazy" />
+          <img src={labImg} alt="Investigación" className="aspect-[4/3] w-full object-cover shadow-2xl [border-radius:1rem_3.5rem_1rem_3.5rem]" loading="lazy" />
           <div>
             <SectionHeading eyebrow="Grupo Novigo Natura" title="Un consorcio con presencia internacional." />
-            <div className="mt-8 space-y-3">
+            <Reveal className="reveal-group mt-8 space-y-3">
               {[
                 ["Guatemala", "Sede corporativa · Km 16.5 Carretera al Salvador"],
                 ["México", "Operación y distribución"],
                 ["Chile", "I+D microbiológica"],
               ].map(([c, d]) => (
-                <div key={c} className="flex items-center justify-between rounded-2xl border border-border bg-cream p-5">
+                <div key={c} className="flex items-center justify-between border-l-[3px] border-leaf/50 bg-cream p-5 transition-all duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lg [border-radius:2px_24px_2px_24px]">
                   <div>
                     <div className="font-display text-lg font-bold text-bark">{c}</div>
                     <div className="text-sm text-earth">{d}</div>
@@ -105,7 +106,7 @@ function NosotrosPage() {
                   <Globe2 className="h-5 w-5 text-leaf-deep" />
                 </div>
               ))}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -113,7 +114,7 @@ function NosotrosPage() {
       <section className="bg-cream py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow="Certificaciones y registros" title="Cumplimiento y respaldo técnico." />
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <Reveal className="reveal-group mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {[
               "Registros MAGA Guatemala",
               "Registros SENASA / SENASICA",
@@ -124,12 +125,12 @@ function NosotrosPage() {
               "Buenas Prácticas de Manufactura",
               "Alianzas de investigación",
             ].map((c) => (
-              <div key={c} className="rounded-2xl border border-border bg-white p-5">
+              <div key={c} className="border border-border bg-white p-5 transition-all duration-500 hover:-translate-y-1.5 hover:border-leaf hover:shadow-xl [border-radius:4px_28px_4px_28px]">
                 <Award className="h-5 w-5 text-leaf-deep" />
                 <p className="mt-3 text-sm font-semibold text-bark">{c}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

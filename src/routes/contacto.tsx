@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/ContactForm";
 import { CONTACT_ADDRESS, CONTACT_EMAIL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
 
@@ -49,20 +50,20 @@ function ContactoPage() {
               <div className="mt-1 font-display text-2xl font-bold">{WHATSAPP_DISPLAY}</div>
               <div className="mt-1 text-sm text-white/85">Respuesta rápida en horario hábil.</div>
             </a>
-            <div className="rounded-3xl border border-border bg-white p-6">
+            <div className="border border-border bg-white p-6 [border-radius:8px_40px_8px_40px]">
               <Mail className="h-6 w-6 text-leaf-deep" />
               <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-leaf-deep">Correo</div>
               <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 block font-display text-lg font-bold text-bark hover:text-leaf-deep">
                 {CONTACT_EMAIL}
               </a>
             </div>
-            <div className="rounded-3xl border border-border bg-white p-6">
+            <div className="border border-border bg-white p-6 [border-radius:8px_40px_8px_40px]">
               <MapPin className="h-6 w-6 text-leaf-deep" />
               <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-leaf-deep">Sede corporativa</div>
               <p className="mt-1 text-sm text-bark">{CONTACT_ADDRESS}</p>
             </div>
           </div>
-          <div className="rounded-3xl border border-border bg-cream p-8 lg:col-span-3">
+          <div className="border border-border bg-cream p-8 [border-radius:8px_48px_8px_48px] lg:col-span-3">
             <h2 className="font-display text-2xl font-bold text-bark">Cuéntanos qué necesitas</h2>
             <p className="mt-1 text-sm text-earth">Al enviar abrimos WhatsApp con tu mensaje listo.</p>
             <div className="mt-6">
@@ -75,15 +76,15 @@ function ContactoPage() {
       <section className="bg-cream py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow="Distribuidores" title="Red regional Novigo Natura." />
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="reveal-group mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {distribuidores.map((d) => (
-              <div key={d.country} className="rounded-3xl border border-border bg-white p-6">
+              <div key={d.country} className="border border-border bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-leaf hover:shadow-xl [border-radius:8px_40px_8px_40px]">
                 <div className="text-xs font-semibold uppercase tracking-widest text-leaf-deep">{d.country}</div>
                 <div className="mt-2 font-display text-xl font-bold text-bark">{d.detail}</div>
                 <div className="mt-3 text-sm text-earth">Contacto: {d.phone}</div>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
