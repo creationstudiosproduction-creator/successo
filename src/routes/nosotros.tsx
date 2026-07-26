@@ -96,7 +96,7 @@ function NosotrosPage() {
 
       <section className="defer-paint bg-background py-14">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
-          <img src={labImg} alt="Investigación y desarrollo de bioinsumos en laboratorio" className="scroll-parallax aspect-[4/3] w-full object-cover shadow-2xl [border-radius:1rem_3.5rem_1rem_3.5rem]" loading="lazy" />
+          <img src={labImg} alt="Investigación y desarrollo de bioinsumos en laboratorio" className="scroll-parallax-soft aspect-[4/3] w-full object-cover shadow-2xl [border-radius:1rem_3.5rem_1rem_3.5rem]" loading="lazy" />
           <div>
             <SectionHeading eyebrow="Grupo Novigo Natura" title="Un consorcio con presencia internacional." />
             <Reveal className="reveal-group mt-8 space-y-3">
