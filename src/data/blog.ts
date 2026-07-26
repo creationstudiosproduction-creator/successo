@@ -22,6 +22,54 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "sigano-control-pythium-microgreens",
+    title: "Sigano: control de Pythium para raíces sanas y cosechas más productivas",
+    category: "Newsletter técnico · 2025",
+    crop: "Microgreens",
+    authors:
+      "Jaime Orlando Barrios de León y Jorge Luis Tomalá · TrueNatural, Homestead, Florida",
+    excerpt:
+      "Ensayo con seis tratamientos en microgreens de amaranto rojo: Sigano a 48 y 96 onzas/100 galones redujo la incidencia de Pythium de 97–100% a apenas 5–10%.",
+    image: nurseryImg,
+    body: [
+      "El manejo agrícola de Pythium sigue siendo un reto importante. Las prácticas culturales —sustratos estériles, drenaje eficiente y desinfección de herramientas— son esenciales, y aunque los fungicidas se han aplicado ampliamente, ya existen reportes de resistencia en poblaciones de Pythium por dosis subletales.",
+      "Las estrategias actuales incorporan alternativas sostenibles como agentes de control biológico (Trichoderma, Bacillus) y un manejo racional del riego. Pythium es un patógeno clave porque causa pérdidas significativas en viveros y cultivos comerciales bajo condiciones de alta humedad.",
+      "Metodología: microgreens cultivados en bandejas con suelo inoculado con Pythium como fuente de infección. Se evaluaron seis tratamientos (Sigano 12, 16, 24, 48 y 96 onzas por 100 galones de agua, más un testigo), con tres aplicaciones cada tres días. Se midió incidencia de pudrición radicular, severidad, biomasa, germinación y calidad visual.",
+      "Incidencia: los tratamientos de 48 y 96 onzas redujeron drásticamente la incidencia (~5–10%) frente a las dosis bajas y el testigo (97–100%), lo que indica una dosis umbral a partir de la cual Sigano previene la infección inicial.",
+      "Severidad y biomasa: la severidad fue casi total (100%) en las dosis débiles y el testigo, mientras que las dosis altas mostraron reducciones de 5–15%. En biomasa, los tratamientos débiles y el testigo quedaron en cero, mientras las dosis altas alcanzaron entre 4 y 8 onzas, demostrando que un control efectivo de Pythium permite crecimiento sano.",
+      "Análisis garantizado de Sigano: Trichoderma harzianum 1.20 x 10⁹ UFC/mL, Bacillus subtilis 2.48 x 10¹⁰ UFC/mL, Bacillus pumilus 9.20 x 10¹⁰ UFC/mL y Bacillus licheniformis 1.10 x 10¹¹ UFC/mL.",
+      "Conclusión: Sigano es una herramienta prometedora para reducir la dependencia de fungicidas químicos y escalar prácticas sostenibles de manejo de enfermedades en sistemas de producción intensiva.",
+    ],
+    takeaways: [
+      "Incidencia de Pythium de 97–100% a 5–10% con dosis de 48–96 oz/100 gal",
+      "Severidad reducida a 5–15% frente a 100% del testigo",
+      "Biomasa de 4 a 8 onzas donde el testigo no produjo nada",
+    ],
+  },
+  {
+    slug: "espartano-45-ew-trips-ejote-frances",
+    title: "Espartano 45 EW para el control de trips en ejote francés",
+    category: "Hoja técnica · Abril 2025",
+    crop: "Ejote francés",
+    authors:
+      "Fernando Nix, Jaime Barrios y Heliberto Méndez · Investigación y Desarrollo Successo",
+    excerpt:
+      "San Miguel Dueñas, Sacatepéquez: 10 aplicaciones foliares y 4 al suelo de Espartano 45 EW llevaron la población de trips a 50% frente al 95% del testigo en la última lectura.",
+    image: greenbeanImg,
+    body: [
+      "El trips es una de las principales plagas del follaje en ejote francés: adultos y ninfas se alimentan del tejido de hojas y órganos en crecimiento provocando deformaciones, y al alimentarse de órganos florales causan aborto, desecación y caída. El uso excesivo de insecticidas químicos genera resistencia y estrés en la planta, reduciendo el rendimiento.",
+      "Materiales y métodos: el ensayo se realizó en una plantación comercial de ejote francés variedad Wyatt en San Miguel Dueñas, Sacatepéquez. Se aplicó Espartano 45 EW (Metarhizium anisopliae, Beauveria bassiana, Saccharopolyspora spinosa) a 3 cc/L vía foliar y al suelo para el control de ninfas: 10 aplicaciones al follaje (2 semanales) y 4 al suelo.",
+      "En las aplicaciones 5, 6 y 7 se mezcló melaza para potencializar los microorganismos, y en las aplicaciones 8, 9 y 10 se agregó Penetri (50 cc/200 L), coadyuvante que mejora dispersión, adherencia y penetración sobre la superficie foliar.",
+      "Resultados: a partir de la quinta y hasta la séptima aplicación se observó una reducción significativa de trips por planta, con 51.72% en el tratamiento contra 30.45% del testigo en la tendencia de control. En las últimas lecturas el tratado se mantuvo en 40–50% de trips por planta mientras el testigo escaló hasta 95%.",
+      "Conclusiones: los microorganismos de Espartano son pieza clave del manejo integrado de plagas, se observó control directo sobre Megalurothrips y la versatilidad de aplicación foliar y al suelo permite adaptarlo a distintos esquemas de manejo.",
+    ],
+    takeaways: [
+      "Testigo con 95% de trips por planta vs. 50% con Espartano en la lectura final",
+      "Aplicación versátil: foliar y al suelo para ninfas",
+      "Penetri potencia adherencia y penetración de los microorganismos",
+    ],
+  },
+  {
     slug: "programa-biofertilizacion-melon-2025",
     title: "Programa de biofertilización de melón (Cucumis melo)",
     category: "Programa técnico · 2025",

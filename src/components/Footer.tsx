@@ -1,7 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import logoAsset from "@/assets/successo-logo.png.asset.json";
-import { CONTACT_ADDRESS, CONTACT_EMAIL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
+import {
+  CONTACT_ADDRESS,
+  CONTACT_EMAIL,
+  SOCIAL_LINKS,
+  WAZE_URL,
+  WHATSAPP_DISPLAY,
+  waLink,
+} from "@/lib/contact";
 
 export function Footer() {
   return (
@@ -15,14 +22,17 @@ export function Footer() {
             planeta y devolver el equilibrio a la agricultura.
           </p>
           <div className="mt-6 flex gap-3">
-            <a href="#" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border hover:text-leaf-deep">
+            <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener" aria-label="Facebook" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border transition-all hover:-translate-y-0.5 hover:text-leaf-deep">
               <Facebook className="h-4 w-4" />
             </a>
-            <a href="#" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border hover:text-leaf-deep">
+            <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener" aria-label="Instagram" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border transition-all hover:-translate-y-0.5 hover:text-leaf-deep">
               <Instagram className="h-4 w-4" />
             </a>
-            <a href="#" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border hover:text-leaf-deep">
+            <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border transition-all hover:-translate-y-0.5 hover:text-leaf-deep">
               <Linkedin className="h-4 w-4" />
+            </a>
+            <a href={WAZE_URL} target="_blank" rel="noopener" aria-label="Ubicación en Waze" className="rounded-full bg-white p-2.5 text-earth shadow-sm ring-1 ring-border transition-all hover:-translate-y-0.5 hover:text-leaf-deep">
+              <Navigation className="h-4 w-4" />
             </a>
           </div>
         </div>
@@ -45,7 +55,12 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-earth">
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" />
-              <span>{CONTACT_ADDRESS}</span>
+              <span>
+                {CONTACT_ADDRESS}
+                <a href={WAZE_URL} target="_blank" rel="noopener" className="mt-1 block font-semibold text-leaf-deep hover:underline">
+                  Abrir en Waze
+                </a>
+              </span>
             </li>
             <li className="flex items-start gap-2">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" />
