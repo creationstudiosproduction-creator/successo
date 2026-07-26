@@ -61,6 +61,14 @@ function ContactoPage() {
               <MapPin className="h-6 w-6 text-leaf-deep" />
               <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-leaf-deep">Sede corporativa</div>
               <p className="mt-1 text-sm text-bark">{CONTACT_ADDRESS}</p>
+              <a
+                href={WAZE_URL}
+                target="_blank"
+                rel="noopener"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-leaf-deep hover:underline"
+              >
+                Abrir ubicación en Waze
+              </a>
             </div>
           </div>
           <div className="border border-border bg-cream p-8 [border-radius:8px_48px_8px_48px] lg:col-span-3">
