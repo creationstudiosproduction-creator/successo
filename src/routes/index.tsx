@@ -181,19 +181,22 @@ function Home() {
           <Reveal delay={200} className="relative hidden lg:col-span-5 lg:block">
             <div className="relative">
               <img
-                src={leafImg}
-                alt="Hoja con microorganismos benéficos"
+                src={heroSoilImg}
+                alt="Suelo vivo con raíces y microbiología benéfica"
                 className="aspect-[4/5] w-full object-cover shadow-2xl [border-radius:3rem_6rem_3rem_6rem]"
                 width={1200}
-                height={1400}
-                loading="lazy"
+                height={1408}
+                loading="eager"
+                fetchPriority="high"
                 decoding="async"
               />
               <div className="absolute -left-8 top-10 w-40 animate-float-slow overflow-hidden bg-white/95 p-2 shadow-xl [border-radius:1rem_2.5rem_1rem_2.5rem]">
                 <img
                   src={labImg}
-                  alt="Laboratorio de investigación Successo"
+                  alt="Investigadora en laboratorio de biotecnología agrícola"
                   className="aspect-[4/3] w-full object-cover [border-radius:0.6rem_2rem_0.6rem_2rem]"
+                  width={480}
+                  height={360}
                   loading="lazy"
                   decoding="async"
                 />
