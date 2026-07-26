@@ -15,6 +15,7 @@ type HeadOpts = {
 
 /** Metadatos completos (canonical, og, twitter) para una ruta hoja. */
 export function pageHead({ title, description, path, type = "website", image, keywords }: HeadOpts) {
+  const safeTitle = title.slice(0, 60);
   const url = abs(path);
   const meta: Array<Record<string, string>> = [
     { title },
