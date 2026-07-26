@@ -217,25 +217,29 @@ function Home() {
                 fetchPriority="high"
                 decoding="async"
               />
-              <Reveal immediate delay={470} variant="left" className="absolute -left-8 top-10 w-40 animate-float-slow overflow-hidden bg-white/95 p-2 shadow-xl [border-radius:1rem_2.5rem_1rem_2.5rem]">
-                <img
-                  src={labImg}
-                  alt="Investigadora en laboratorio de biotecnología agrícola"
-                  className="aspect-[4/3] w-full object-cover [border-radius:0.6rem_2rem_0.6rem_2rem]"
-                  width={480}
-                  height={360}
-                  loading="lazy"
-                  decoding="async"
-                />
+              <Reveal immediate delay={470} variant="left" className="absolute -left-8 top-10 w-40">
+                <div className="animate-float-slow overflow-hidden bg-white/95 p-2 shadow-xl [border-radius:1rem_2.5rem_1rem_2.5rem]">
+                  <img
+                    src={labImg}
+                    alt="Investigadora en laboratorio de biotecnología agrícola"
+                    className="aspect-[4/3] w-full object-cover [border-radius:0.6rem_2rem_0.6rem_2rem]"
+                    width={480}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </Reveal>
-              <Reveal immediate delay={600} variant="scale" className="absolute -bottom-5 -left-4 animate-drift bg-white p-4 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem]">
-                <div className="flex items-center gap-2">
-                  <span className="grid h-9 w-9 place-items-center bg-leaf-soft text-leaf-deep [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
-                    <Leaf className="h-4 w-4 animate-sway" />
-                  </span>
-                  <div>
-                    <div className="font-display text-lg font-bold leading-none text-bark">Bioinsumos</div>
-                    <div className="text-[11px] text-earth">Tecnología y microorganismos</div>
+              <Reveal immediate delay={600} variant="scale" className="absolute -bottom-5 -left-4">
+                <div className="animate-drift bg-white p-4 shadow-xl ring-1 ring-border [border-radius:1rem_2.5rem_1rem_2.5rem]">
+                  <div className="flex items-center gap-2">
+                    <span className="grid h-9 w-9 place-items-center bg-leaf-soft text-leaf-deep [border-radius:60%_40%_50%_50%/50%_50%_45%_55%]">
+                      <Leaf className="h-4 w-4 animate-sway" />
+                    </span>
+                    <div>
+                      <div className="font-display text-lg font-bold leading-none text-bark">Bioinsumos</div>
+                      <div className="text-[11px] text-earth">Tecnología y microorganismos</div>
+                    </div>
                   </div>
                 </div>
               </Reveal>
