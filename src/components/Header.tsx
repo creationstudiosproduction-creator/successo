@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Leaf, Linkedin, MessageCircle, Navigation, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import logoAsset from "@/assets/successo-logo.png.asset.json";
 import { SOCIAL_LINKS, WAZE_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
 
@@ -17,6 +18,11 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -91,7 +97,7 @@ export function Header() {
           )}
         </button>
       </div>
-      {open && (
+      {open && mounted && createPortal(
         <div className="fixed inset-0 z-[1010] h-dvh overflow-y-auto bg-cream/[0.98] pt-20 backdrop-blur-xl lg:hidden">
           {/* Formas orgánicas en movimiento */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -163,7 +169,8 @@ export function Header() {
               </p>
             </div>
           </nav>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );
