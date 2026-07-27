@@ -18,7 +18,13 @@ export function Footer() {
       <div className="bg-leaf-900 text-white/85">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-10 pt-2 sm:px-6 md:grid-cols-4 lg:px-10">
         <div className="md:col-span-2">
-          <img src={logoAsset.url} alt="Successo" className="h-14 w-auto" width={220} height={100} />
+          <img
+            src={logoAsset.url}
+            alt="Successo"
+            className="h-14 w-auto brightness-0 invert"
+            width={220}
+            height={100}
+          />
           <p className="mt-5 max-w-md text-sm leading-relaxed text-white/80">
             Agroindustrias Successo forma parte del Grupo Novigo Natura, un consorcio
             internacional que desarrolla tecnologías biológicas para desintoxicar el
