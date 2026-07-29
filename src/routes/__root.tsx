@@ -16,6 +16,7 @@ import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { SITE_URL } from "@/lib/seo";
 import { CONTACT_EMAIL, SOCIAL_LINKS, WHATSAPP_NUMBER } from "@/lib/contact";
+import { META_PIXEL_ID, metaPixelScript } from "@/lib/meta-pixel";
 
 function NotFoundComponent() {
   return (
@@ -110,6 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
     ],
     scripts: [
+      { children: metaPixelScript },
       {
         type: "application/ld+json",
         children: JSON.stringify({
