@@ -2,6 +2,8 @@ import { useState } from "react";
 import { z } from "zod";
 import { Send } from "lucide-react";
 import { waLink } from "@/lib/contact";
+import { newEventId, trackPixel } from "@/lib/meta-pixel";
+import { sendMetaEvent } from "@/lib/meta-capi.functions";
 
 const schema = z.object({
   nombre: z.string().trim().min(2, "Ingresa tu nombre").max(80),
@@ -51,6 +53,18 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       .filter(Boolean)
       .join("\n");
     window.open(waLink(msg), "_blank", "noopener,noreferrer");
+    const eventId = newEventId();
+    trackPixel("Lead", { content_name: d.cultivo || "Contacto general" }, eventId);
+    void sendMetaEvent({
+      data: {
+        eventName: "Lead",
+        eventId,
+        eventSourceUrl: typeof window !== "undefined" ? window.location.href : undefined,
+        email: d.email,
+        phone: d.telefono || undefined,
+        customData: { content_name: d.cultivo || "Contacto general" },
+      },
+    }).catch(() => {});
     setStatus("sent");
   }
 
