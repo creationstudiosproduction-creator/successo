@@ -438,6 +438,394 @@ export const datasheets: Record<string, Datasheet> = {
       },
     ],
   },
+
+  trihb: {
+    headline:
+      "Consorcio de microorganismos con acción fungicida y bactericida, eficaz en el control de hongos del suelo que afectan la raíz y que además promueve el desarrollo radicular. Identidad internacional: Tonka 35 EW.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Trichoderma harzianum", percent: 19, cfu: "1.20 × 10⁰⁹ UFC/mL" },
+      { name: "Bacillus subtilis", percent: 5, cfu: "2.48 × 10¹⁰ UFC/mL" },
+      { name: "Streptomyces lydicus", percent: 11, cfu: "1.10 × 10¹⁰ UFC/mL" },
+    ],
+    mechanism:
+      "TriHB 35 EW es un fungicida de contacto que se asocia a la rizosfera creando una zona de protección que evita el establecimiento de patógenos. Limita o detiene la colonización al competir por espacio y alimento en la raíz, y controla por contacto con los metabolitos secundarios y esporas de sus ingredientes activos. Esta combinación de mecanismos ofrece control efectivo de hongos de suelo con muy baja probabilidad de resistencia.",
+    benefits: [
+      "Se incorpora al manejo integrado de enfermedades.",
+      "Apto para agricultura orgánica y convencional.",
+      "Cero días a cosecha: puede aplicarse el mismo día de cosecha.",
+      "Fácil manejo y aplicación.",
+      "Efectivo contra Fusarium oxysporum, Cephalosporium sacchari, Pythium aphanidermatum, Rhizoctonia solani, Phytophthora capsici y Colletotrichum gloeosporioides.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto en su envase original, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, agite hasta obtener una emulsión homogénea y viértala al tanque lleno hasta la mitad; complete con agua limpia y agitación constante.",
+    equipment:
+      "Equipo terrestre o de acción mecánica, riego por goteo (segundo tercio del tiempo de riego), bomba de mochila manual o de motor, de preferencia con boquillas de abanico.",
+    timing:
+      "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante) con al menos 60 % de humedad en el suelo.",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5. No aplicar 72 horas antes o después de bactericidas y fungicidas.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", target: "Enfermedad", dose: "Dosis" },
+    doses: [
+      {
+        crops: "Ejote francés, arveja china, frijol, haba, maní, soya",
+        target: "Marchitamiento (Fusarium oxysporum f. sp. phaseoli)",
+        dose: "1.00 L/ha en 200–400 L de agua (0.7 L/Mz en 140–280 L)",
+      },
+      {
+        crops: "Caña de azúcar",
+        target: "Caña seca (Cephalosporium sacchari)",
+        dose: "1.00 L/ha en 200–400 L de agua (0.7 L/Mz en 140–280 L)",
+      },
+      {
+        crops: "Tomate, chile, papa, berenjena, hierba mora",
+        target: "Marchitamiento (Fusarium oxysporum f. sp. lycopersici)",
+        dose: "1.00 L/ha en 200–400 L de agua (0.7 L/Mz en 140–280 L)",
+      },
+      {
+        crops: "Tomate, chile, papa, berenjena, hierba mora",
+        target: "Pudrición de la raíz (Pythium aphanidermatum)",
+        dose: "1.50 L/ha en 200–400 L de agua (1.0 L/Mz en 140–280 L)",
+      },
+      {
+        crops: "Espinaca, acelga, remolacha",
+        target: "Pudrición de la raíz (Rhizoctonia solani)",
+        dose: "1.00 L/ha en 200–400 L de agua (0.7 L/Mz en 140–280 L)",
+      },
+      {
+        crops: "Chile pimiento",
+        target: "Marchitez del chile (Phytophthora capsici)",
+        dose: "1.00 L/ha en 200–400 L de agua (0.7 L/Mz en 140–280 L)",
+      },
+      {
+        crops: "Aguacate",
+        target: "Antracnosis (Colletotrichum gloeosporioides)",
+        dose: "1.00 L/ha en 200–400 L de agua (0.7 L/Mz en 140–280 L)",
+      },
+    ],
+  },
+
+  royano: {
+    headline:
+      "Consorcio de microorganismos con acción fungicida, eficaz en el control de hongos del follaje, de alta efectividad biológica.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Trichoderma harzianum", percent: 10, cfu: "1.20 × 10⁰⁸ UFC/mL" },
+      { name: "Bacillus subtilis", percent: 5, cfu: "2.48 × 10¹⁰ UFC/mL" },
+      { name: "Lecanicillium lecanii", percent: 10, cfu: "9.60 × 10⁰⁵ UFC/mL" },
+    ],
+    mechanism:
+      "Royano 25 EW es un fungicida de contacto con múltiples mecanismos de acción sobre patógenos foliares. Inicia con competencia por alimento y espacio en la superficie vegetal; el efecto inmediato proviene de la exudación y contacto de metabolitos secundarios sobre infecciones en desarrollo o esporulación. A largo plazo actúa por antagonismo e hiperparasitismo, con excelente control preventivo y curativo según dosis y frecuencia.",
+    benefits: [
+      "Se incorpora al manejo integrado de plagas.",
+      "Apto para agricultura orgánica y convencional.",
+      "Cero días a cosecha: puede aplicarse el mismo día de cosecha.",
+      "Fácil manejo y aplicación.",
+      "Efectivo contra Mildiu Velloso (Pseudoperonospora cubensis) y Mildiu Polvoriento (Erysiphe cichoracearum).",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto en su envase original, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, agite hasta obtener una emulsión homogénea y viértala al tanque lleno hasta la mitad; complete con agua limpia y agitación constante.",
+    equipment:
+      "Equipo terrestre o mecánico, bomba de mochila manual o de motor con boquillas de cono relleno o hueco tipo Tee Jet, y equipos aéreos como aviones, helicópteros o drones.",
+    timing: "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante).",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5. No aplicar 72 horas antes o después de bactericidas y fungicidas.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", target: "Enfermedad", dose: "Dosis" },
+    doses: [
+      {
+        crops: "Zucchini, güicoy, pepino, chilacayote, sandía, melón",
+        target: "Mildiu velloso (Pseudoperonospora cubensis) y mildiu polvoriento (Erysiphe cichoracearum)",
+        dose: "1.0 L/ha en 200 L de agua (0.7 L/Mz en 140 L)",
+      },
+    ],
+  },
+
+  troyano: {
+    headline:
+      "Consorcio de microorganismos con acción fungicida, eficaz en el control de hongos del follaje, de alta efectividad biológica.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Trichoderma harzianum", percent: 10, cfu: "1.20 × 10⁰⁸ UFC/mL" },
+      { name: "Bacillus subtilis", percent: 5, cfu: "2.48 × 10¹⁰ UFC/mL" },
+      { name: "Lecanicillium lecanii", percent: 10, cfu: "9.60 × 10⁰⁵ UFC/mL" },
+    ],
+    mechanism:
+      "Troyano 25 EW es un fungicida de contacto con múltiples mecanismos de acción sobre patógenos foliares. Inicia con competencia por alimento y espacio en la superficie vegetal; el efecto inmediato proviene de la exudación y contacto de metabolitos secundarios sobre infecciones en desarrollo o esporulación. A largo plazo actúa por antagonismo e hiperparasitismo, con excelente control preventivo y curativo según dosis y frecuencia.",
+    benefits: [
+      "Se incorpora al manejo integrado de plagas.",
+      "Apto para agricultura orgánica y convencional.",
+      "Cero días a cosecha: puede aplicarse el mismo día de cosecha.",
+      "Fácil manejo y aplicación.",
+      "Efectivo contra Mildiu Velloso (Pseudoperonospora cubensis) y Mildiu Polvoriento (Erysiphe cichoracearum).",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto en su envase original, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, agite hasta obtener una emulsión homogénea y viértala al tanque lleno hasta la mitad; complete con agua limpia y agitación constante.",
+    equipment:
+      "Equipo terrestre o mecánico, bomba de mochila manual o de motor con boquillas de cono relleno o hueco tipo Tee Jet, y equipos aéreos como aviones, helicópteros o drones.",
+    timing: "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante).",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5. No aplicar 72 horas antes o después de bactericidas y fungicidas.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", target: "Enfermedad", dose: "Dosis" },
+    doses: [
+      {
+        crops: "Zucchini, güicoy, pepino, chilacayote, sandía, melón",
+        target: "Mildiu velloso (Pseudoperonospora cubensis) y mildiu polvoriento (Erysiphe cichoracearum)",
+        dose: "1.0 L/ha en 200 L de agua (0.7 L/Mz en 140 L)",
+      },
+    ],
+  },
+
+  novermo: {
+    headline:
+      "Consorcio de microorganismos entomopatógenos con acción insecticida, de alta efectividad biológica.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Bacillus thuringiensis", percent: 7.5, cfu: "2.05 × 10¹⁰ UFC/mL" },
+      { name: "Paenibacillus popilliae", percent: 7.5, cfu: "1.20 × 10⁰⁹ UFC/mL" },
+      { name: "Lecanicillium lecanii", percent: 20, cfu: "2.80 × 10⁰⁸ UFC/mL" },
+      { name: "Metarhizium anisopliae", percent: 10, cfu: "5.40 × 10⁰⁸ UFC/mL" },
+    ],
+    mechanism:
+      "Novermo 45 SC es un insecticida de contacto con múltiples mecanismos para controlar estadios larvarios, principalmente de lepidópteros. Al ser ingerido o contactado por la larva provoca disturbios metabólicos; luego se establece la acción entomopatógena sobre larvas y pupas en el suelo. Sus metabolitos secundarios son nocivos para las plagas objetivo y detienen el aumento poblacional al controlar estadios inmaduros, con muy baja probabilidad de resistencia.",
+    benefits: [
+      "Se incorpora al manejo integrado de plagas.",
+      "Apto para agricultura orgánica y convencional.",
+      "Cero días a cosecha: puede aplicarse el mismo día de cosecha.",
+      "Fácil manejo y aplicación.",
+      "Efectivo contra gusano cogollero (Spodoptera frugiperda).",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto en su envase original, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, agite hasta obtener una emulsión homogénea y viértala al tanque lleno hasta la mitad; complete con agua limpia y agitación constante.",
+    equipment:
+      "Equipo terrestre o mecánico, bomba de mochila manual o de motor con boquillas de cono relleno o hueco tipo Tee Jet, y equipos aéreos como aviones, helicópteros o drones.",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5. No aplicar 72 horas antes o después de bactericidas y fungicidas.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", target: "Plaga", dose: "Dosis" },
+    doses: [
+      {
+        crops: "Maíz",
+        target: "Gusano cogollero (Spodoptera frugiperda)",
+        dose: "1.40 L/ha en 200 L de agua (1.0 L/Mz en 140 L)",
+      },
+    ],
+  },
+
+  "metaveria-40-ew": {
+    headline:
+      "Consorcio de microorganismos entomopatógenos con acción insecticida de contacto e ingestión, de alta efectividad biológica. Identidad internacional: Dizan 40 EW.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Metarhizium anisopliae", percent: 10, cfu: "5.40 × 10⁰⁸ UFC/mL" },
+      { name: "Beauveria bassiana", percent: 10, cfu: "2.10 × 10⁰⁸ UFC/mL" },
+      { name: "Lecanicillium lecanii", percent: 10, cfu: "2.80 × 10⁰⁸ UFC/mL" },
+      { name: "Paenibacillus popilliae", percent: 5, cfu: "1.10 × 10⁰⁹ UFC/mL" },
+      { name: "Bacillus thuringiensis var. kurstaki", percent: 5, cfu: "2.00 × 10¹⁰ UFC/mL" },
+    ],
+    mechanism:
+      "Metaveria 40 EW regula poblaciones de distintos órdenes de insectos plaga manteniéndolas bajas. Los ingredientes activos entran en contacto con el insecto y producen enzimas que degradan la cutícula, permitiendo la penetración del microorganismo. Una vez dentro del hospedero —por heridas, degradación cuticular o ingestión de tejido colonizado— el biocontrolador se reproduce y emite metabolitos tóxicos en la hemolinfa que causan deformaciones, pérdida de movimiento, necrosis y momificación.",
+    benefits: [
+      "Se incorpora al manejo integrado de plagas.",
+      "Apto para agricultura orgánica y convencional.",
+      "Cero días a cosecha: puede aplicarse el mismo día de cosecha.",
+      "Fácil manejo y aplicación.",
+      "Efectivo contra escama blanca del cocotero, mosca blanca, barrenador del aguacate, trips, picudo negro del banano y broca del café.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto en su envase original, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, agite hasta obtener una emulsión homogénea y viértala al tanque lleno hasta la mitad; complete con agua limpia y agitación constante.",
+    equipment:
+      "Equipo terrestre o mecánico, bomba de mochila manual o de motor con boquillas de cono relleno o hueco tipo Tee Jet, y equipos aéreos como aviones, helicópteros o drones.",
+    timing: "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante).",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5. No aplicar 72 horas antes o después de bactericidas y fungicidas.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", target: "Plaga", dose: "Dosis" },
+    doses: [
+      {
+        crops: "Palma africana",
+        target: "Escama blanca del cocotero (Parlagena bennetti)",
+        dose: "0.5 – 1.0 L/ha en 200–400 L de agua (0.25 – 0.75 L/Mz en 140–280 L)",
+      },
+      {
+        crops: "Tomate, tabaco, ejote francés, arveja china, aguacate, sandía, melón",
+        target: "Mosca blanca (Bemisia tabaci)",
+        dose: "1.0 – 2.14 L/ha en 200–400 L de agua (0.7 – 1.5 L/Mz en 140–280 L)",
+      },
+      {
+        crops: "Aguacate",
+        target: "Barrenador del aguacate (Stenoma catenifer)",
+        dose: "1.5 L/ha en 200 L de agua (1.0 L/Mz en 140 L)",
+      },
+      {
+        crops: "Cardamomo, fresa, melón, sandía",
+        target: "Trips (Frankliniella occidentalis)",
+        dose: "1.0 – 2.14 L/ha en 200–400 L de agua (0.7 – 1.5 L/Mz en 140–280 L)",
+      },
+      {
+        crops: "Banano",
+        target: "Picudo negro del banano (Cosmopolites sordidus)",
+        dose: "1.5 L/ha en 200 L de agua (1.0 L/Mz en 140 L)",
+      },
+      {
+        crops: "Café",
+        target: "Broca del café (Hypothenemus hampei)",
+        dose: "1.5 L/ha en 200 L de agua (1.0 L/Mz en 140 L)",
+      },
+    ],
+  },
+
+  "grundo-vivo": {
+    headline:
+      "Acondicionador fisiológico a base de compuestos conjugados de carbono orgánico que induce la exudación radicular y favorece la colonización de microorganismos rizosféricos.",
+    compositionTitle: "Composición química",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Nitrógeno (N)", percent: 7.97 },
+      { name: "Fósforo (P₂O₅)", percent: 5 },
+      { name: "Potasio (K₂O)", percent: 4.6 },
+    ],
+    mechanism:
+      "Grundo Vivo favorece la exudación radicular y la colonización de microorganismos rizosféricos benéficos gracias a su formulación con compuestos conjugados de carbono orgánico. Esta interacción mejora la relación raíz–suelo, optimiza la absorción de nutrientes y contribuye a rehabilitar sistemas radiculares deprimidos, asegurando actividad radicular constante durante todo el ciclo productivo.",
+    benefits: [
+      "Estimula la exudación radicular y la colonización de microorganismos benéficos.",
+      "Actúa como fertilizante líquido NPK desde las primeras etapas del cultivo.",
+      "Promueve un enraizamiento rápido y eficiente después del trasplante.",
+      "Mejora la interacción raíz–suelo y la asimilación de nutrientes.",
+      "Rehabilita sistemas radiculares deprimidos.",
+      "Mantiene la funcionalidad de la raíz durante todo el ciclo productivo.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Prepare una premezcla en un recipiente limpio con 5 litros de agua sin cloro y la dosis recomendada; viértala al tanque lleno hasta la mitad, complete con agua limpia y agitación constante y aplique al suelo o zona radicular, solo o en mezcla con fertilizantes.",
+    equipment:
+      "Bomba de mochila y fertirriego. Evite aplicar durante precipitación fuerte; fuera de esa condición puede aplicarse a cualquier hora del día.",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5.",
+    doseColumns: { crops: "Cultivos", dose: "Dosis", frequency: "Frecuencia" },
+    doses: [
+      {
+        crops:
+          "Tomate, chile dulce, zanahoria, brócoli, arveja china y dulce, lechuga, ejote francés, cebolla, pepino, melón, sandía, espárrago, okra, soya, rábano, remolacha, maní, papa, maíz, frijol",
+        dose: "1.0 – 2.0 L/ha (0.7 – 1.4 L/Mz)",
+        frequency: "Cada 15 días, máximo 4 aplicaciones por ciclo",
+      },
+      {
+        crops:
+          "Naranja, rambután, macadamia, mango, papaya, café, aguacate, limón, lima, mangostán, chicozapote, pitahaya, cacao, plátano, guayaba, pimienta negra",
+        dose: "1.0 – 2.0 L/ha (0.7 – 1.4 L/Mz)",
+        frequency: "Cada 15 días, máximo 4 aplicaciones por ciclo",
+      },
+      {
+        crops: "Caña de azúcar, palma africana, banano, plátano, piña, maíz",
+        dose: "1.0 – 2.0 L/ha (0.7 – 1.4 L/Mz)",
+        frequency: "Primera aplicación a la siembra y segunda 15 días después",
+      },
+      {
+        crops: "Rosas, clavel, hoja de cuero, girasol, crisantemo, gerbera, gladiola, lisanthus, zinnia",
+        dose: "1.0 – 2.0 L/ha (0.7 – 1.4 L/Mz)",
+        frequency: "Cada 15 días, máximo 4 aplicaciones por ciclo",
+      },
+    ],
+  },
+
+  viventem: {
+    headline:
+      "Bioestimulante foliar y al suelo enriquecido con nitrógeno, fósforo, azufre, zinc, auxinas, giberelinas y ácido acetilsalicílico que mejora la asimilación y el aprovechamiento de los nutrientes.",
+    compositionTitle: "Contenido garantizado",
+    compositionUnit: "% p/v",
+    composition: [
+      { name: "Azufre (S)", percent: 0.81 },
+      { name: "Zinc (Zn)", percent: 2.05 },
+    ],
+    mechanism:
+      "Viventem aporta nutrientes en forma líquida, de rápida asimilación por hojas y raíces, junto con reguladores naturales (auxinas, giberelinas y ácido acetilsalicílico) que apoyan las funciones de crecimiento, desarrollo y producción de la planta.",
+    benefits: [
+      "Mejora la absorción, translocación y asimilación de nutrientes.",
+      "Favorece el desarrollo de la planta y la producción del cultivo.",
+      "Es ambientalmente seguro.",
+    ],
+    applicationMethod:
+      "Aplicar vía foliar cubriendo la mayor parte del follaje. No aplicar con temperaturas mayores a 35 °C ni con alta velocidad del viento; prefiera las primeras horas de la mañana o la tarde.",
+    compatibility:
+      "Realizar pruebas de compatibilidad con agroquímicos de uso común antes de mezclar. No mezclar con productos de fuerte reacción alcalina.",
+    doseColumns: { crops: "Cultivos", dose: "Dosis y frecuencia" },
+    doses: [
+      {
+        crops:
+          "Aguacate, ajo, alcachofa, alfalfa, algodón, arándano, arroz, avena, banano, berenjena, brócoli, café, calabacita, calabaza, cebolla, chile, cítricos, col, coliflor, durazno, espárrago, frambuesa, fresa, frijol, guayabo, lechuga, maíz, mango, manzano, melón, nogal, ornamentales, papa, papayo, pepino, pera, piña, rábano, sandía, tomate, tomatillo, vid, zanahoria, zarzamora",
+        dose: "2 – 3 L/ha al final de la etapa de producción, en intervalos de 15 a 20 días",
+      },
+    ],
+  },
+
+  "stalo-mg-fe-zn": {
+    headline:
+      "Fertilizante foliar de alta asimilación a base de hierro, magnesio, zinc, oligosacarinas y ácidos polihidroxicarboxílicos que incrementa la división celular.",
+    compositionTitle: "Contenido mínimo garantizado",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Azufre (S)", percent: 6.05 },
+      { name: "Magnesio (MgO)", percent: 4.16 },
+      { name: "Hierro (Fe)", percent: 4 },
+      { name: "Zinc (Zn)", percent: 0.97 },
+    ],
+    mechanism:
+      "Stalo Mg-Fe-Zn es un fertilizante líquido de elementos secundarios que promueven la división celular y estimulan el crecimiento de las plantas, con rápida asimilación foliar.",
+    benefits: [
+      "Previene y corrige deficiencias de magnesio, hierro y zinc.",
+      "Rápida asimilación en la planta.",
+      "Mejora el desarrollo vegetativo.",
+      "Es ambientalmente seguro.",
+    ],
+    applicationMethod:
+      "Aplicar vía foliar cubriendo la mayor parte del follaje. Mida la dosis, prepare una premezcla en un recipiente con agua limpia y viértala al tanque agitando constantemente. No aplicar con altas temperaturas ni con alta velocidad del viento.",
+    compatibility:
+      "Realizar pruebas de compatibilidad con agroquímicos de uso común antes de mezclar. No mezclar con productos de fuerte reacción alcalina.",
+    doseColumns: { crops: "Cultivos", dose: "Dosis", frequency: "Frecuencia" },
+    doses: [
+      {
+        crops:
+          "Tomate, chile dulce, zanahoria, brócoli, arveja china y dulce, lechuga, ejote francés, cebolla, pepino, melón, sandía, espárrago, okra, soya, rábano, remolacha, maní, papa, maíz, frijol",
+        dose: "1.0 – 2.0 L/ha (0.7 – 1.4 L/Mz)",
+        frequency: "Cada 15 días, máximo 3 aplicaciones por ciclo",
+      },
+      {
+        crops:
+          "Naranja, rambután, macadamia, mango, papaya, café, aguacate, limón, lima, mangostán, chicozapote, pitahaya, cacao, guayaba, pimienta negra",
+        dose: "1.0 – 2.0 L/ha (0.7 – 1.4 L/Mz)",
+        frequency: "Cada 15 días, máximo 3 aplicaciones por ciclo",
+      },
+      {
+        crops: "Banano, plátano, piña",
+        dose: "1.0 – 2.0 L/ha (0.7 – 1.4 L/Mz)",
+        frequency: "Cada 30 días, máximo 2 aplicaciones por ciclo",
+      },
+      {
+        crops: "Rosas, clavel, hoja de cuero, girasol, crisantemo, gerbera, gladiola, lisanthus, zinnia",
+        dose: "1.0 – 2.0 L/ha (0.7 – 1.4 L/Mz)",
+        frequency: "Cada 15 días, máximo 3 aplicaciones por ciclo",
+      },
+    ],
+  },
 };
 
 export function findDatasheet(slug: string): Datasheet | undefined {
