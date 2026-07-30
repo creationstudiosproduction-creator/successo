@@ -15,15 +15,15 @@ export function ProductCard({ product }: { product: Product }) {
           <Link
             to="/productos/$slug"
             params={{ slug: product.slug }}
-            className="mb-4 grid h-44 place-items-center rounded-3xl bg-leaf-soft/40"
+            className="mb-4 grid h-44 place-items-center"
           >
             <img
               src={image}
               alt={`Envase de ${product.nameNational}, ${product.type}`}
               loading="lazy"
               decoding="async"
-              width="648"
-              height="900"
+              width="700"
+              height="980"
               className="h-40 w-auto object-contain drop-shadow-xl transition-transform duration-500 group-hover:scale-105"
             />
           </Link>
