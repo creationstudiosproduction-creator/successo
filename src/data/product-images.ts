@@ -19,6 +19,7 @@ import galahad from "@/assets/product-galahad.webp.asset.json";
 import galahadN from "@/assets/product-galahad-n.webp.asset.json";
 import noviglueCrw from "@/assets/product-noviglue-crw.webp.asset.json";
 import iqForte from "@/assets/product-iq-forte.webp.asset.json";
+import segador from "@/assets/product-segador.webp.asset.json";
 
 export const productImages: Record<string, string> = {
   trihb: trihb.url,
@@ -42,6 +43,7 @@ export const productImages: Record<string, string> = {
   "galahad-n": galahadN.url,
   "noviglue-crw": noviglueCrw.url,
   "iq-forte": iqForte.url,
+  segador: segador.url,
 };
 
 export function productImage(slug: string): string | undefined {
