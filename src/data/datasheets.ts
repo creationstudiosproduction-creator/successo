@@ -1179,6 +1179,120 @@ export const datasheets: Record<string, Datasheet> = {
       { crops: "Drench", dose: "75 a 125 mL por tonel de 200 L" },
     ],
   },
+
+  kapsul: {
+    headline:
+      "Coadyuvante a base de ácidos grasos: emulsificante, adherente y encapsulante que protege los ingredientes activos de agroquímicos y agrobiológicos de los factores que los degradan.",
+    compositionTitle: "Composición",
+    compositionUnit: "% m/v",
+    composition: [{ name: "Aceite de soya", percent: 90 }],
+    mechanism:
+      "Kapsul 90 EC se dispersa instantáneamente en el agua y se caracteriza por una alta capacidad de encapsulamiento de productos químicos y biológicos. Sus componentes garantizan una buena emulsión, evitando el lavado de los productos y protegiendo el ingrediente activo de aguas inadecuadas.",
+    benefits: [
+      "Reduce la pérdida de los pesticidas biológicos y químicos.",
+      "Incrementa la acción lubricante que permite el ingreso de los productos a través de los tejidos.",
+      "Es de fácil manejo y aplicación.",
+      "Puede utilizarse como encapsulador o como adherente.",
+    ],
+    applicationMethod:
+      "Agregue Kapsul 90 EC, mezcle con los productos a utilizar y agite. Ya establecida la mezcla, realice la aplicación foliar con equipos manuales o mecanizados.",
+    equipment: "Equipo terrestre: bombas de mochila manuales y equipos motorizados.",
+    timing:
+      "Aplicar tomando en cuenta las recomendaciones del producto que se desea encapsular.",
+    preHarvest:
+      "Sin restricciones por tratarse de un producto inocuo para humanos y animales. Considere el período de carencia del plaguicida a mezclar.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "Incompatible con halógenos, ácidos fuertes, bases fuertes y oxidantes fuertes.",
+    precautions:
+      "Aplicación por personal adulto con equipo de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar. Lave el equipo antes y después de cada jornada y manténgalo fuera del alcance de niños y animales domésticos.",
+    presentations: "1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Uso", dose: "Recomendación" },
+    doses: [
+      {
+        crops: "Encapsulante / adherente en mezcla",
+        dose: "Según las recomendaciones del producto que se desea encapsular",
+      },
+    ],
+  },
+
+  emulzio: {
+    headline:
+      "Coadyuvante agrícola adherente, emulsificante, penetrante y humectante que potencia plaguicidas, fertilizantes foliares y defoliantes.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [{ name: "Alcohol graso etoxilado AEO3 (CAS 68439-50-9)", percent: 70 }],
+    mechanism:
+      "EmulZio 70 SL mejora las propiedades adherentes, dispersantes, penetrantes y humectantes de los plaguicidas, fertilizantes foliares y defoliantes con los que se aplica.",
+    benefits: [
+      "Puede incorporarse al Manejo Integrado de Plagas (MIP).",
+      "Es de fácil manejo y aplicación.",
+      "Especialmente efectivo para lograr un mejor efecto penetrante y dispersante de los productos con los que se utiliza.",
+    ],
+    applicationMethod:
+      "Mida el pH del agua (rango 5.5 – 7.5). Agite bien el envase original, prepare una premezcla en un recipiente limpio con 5 litros de agua sin cloro y la dosis recomendada hasta obtener una emulsión homogénea. Vierta la premezcla en el tanque lleno hasta la mitad, complete con agua limpia y agitación constante y finalmente aplique la dosis de EmulZio 70 SL.",
+    equipment:
+      "Aplicar siguiendo las indicaciones del equipo recomendado para el producto que se va a potencializar.",
+    timing: "En los horarios recomendados para el producto que se va a potencializar.",
+    preHarvest: "Cero días.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "Compatible con la mayoría de plaguicidas, fertilizantes y defoliantes de aspersión utilizados en la agricultura.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar y lave el equipo antes y después de cada jornada.",
+    presentations: "1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Productos", dose: "Dosis" },
+    doses: [
+      { crops: "Insecticidas", dose: "100 mL por cada 100 L de agua" },
+      { crops: "Herbicidas", dose: "100 mL por cada 100 L de agua" },
+      { crops: "Emulsiones con aceite", dose: "1 mL por litro de agua" },
+    ],
+  },
+
+  novicor: {
+    headline:
+      "Corrector de dureza del agua y pH a base de ácidos carboxílicos: secuestra los iones metálicos del agua de aspersión para que los agroquímicos y agrobiológicos no pierdan efectividad.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% p/p",
+    composition: [
+      { name: "Sal disódica de EDTA", percent: 96 },
+      { name: "Ácido cítrico", percent: 4 },
+    ],
+    mechanism:
+      "Novicor 100 SP contiene la sal disódica del ácido etilendiaminotetraacético, con propiedades quelantes: forma con los iones metálicos complejos (quelatos) en anillos heterocíclicos polidentados mucho más estables que la unión a un solo átomo ligante. Así transforma las sales de iones metálicos presentes —inestables, poco solubles y muy reactivas— en un compuesto estable no reactivo, evitando que los agroquímicos reaccionen con las sales disueltas y pierdan efectividad.",
+    benefits: [
+      "Favorece la estabilidad de agroquímicos y agrobiológicos en mezcla.",
+      "Buferiza la mezcla a pH 4.",
+      "Apto para agricultura orgánica y convencional.",
+      "Exento de tolerancias en cultivos.",
+      "Incrementa la efectividad de las aplicaciones de agroquímicos y agrobiológicos.",
+      "Es de fácil manejo y aplicación.",
+    ],
+    applicationMethod:
+      "Llene el tanque con el 50 % del volumen de agua, agregue el producto (y los demás productos compatibles) con agitación constante y por último complete el volumen de agua, seguido de un adherente si fuera necesario. La aplicación es foliar con equipos manuales o mecanizados.",
+    equipment:
+      "Aplicaciones terrestres: bombas de mochila manuales y equipos motorizados.",
+    preHarvest:
+      "Sin restricción por tratarse de un producto inocuo para humanos y animales. Considere el período de carencia del plaguicida a mezclar.",
+    phytotoxicity: "No es fitotóxico cuando se utiliza en las dosis recomendadas.",
+    compatibility:
+      "Incompatible con halógenos, ácidos fuertes, bases fuertes y oxidantes fuertes.",
+    precautions:
+      "Aplicación por personal adulto con equipo de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar. Lave el equipo antes y después de cada jornada y manténgalo fuera del alcance de niños y animales domésticos.",
+    presentations: "1 y 5 kg.",
+    doseColumns: { crops: "Delta dureza del agua (ppm)", dose: "Dosis (g/L de producto)" },
+    doses: [
+      { crops: "900", dose: "3.00 g/L" },
+      { crops: "800", dose: "2.80 g/L" },
+      { crops: "700", dose: "2.54 g/L" },
+      { crops: "600", dose: "2.22 g/L" },
+      { crops: "500", dose: "1.84 g/L" },
+      { crops: "400", dose: "1.40 g/L" },
+      { crops: "300", dose: "0.91 g/L" },
+      { crops: "200", dose: "0.35 g/L" },
+      { crops: "150", dose: "0.05 g/L" },
+    ],
+  },
 };
 
 export function findDatasheet(slug: string): Datasheet | undefined {
