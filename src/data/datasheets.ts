@@ -626,6 +626,79 @@ export const datasheets: Record<string, Datasheet> = {
     ],
   },
 
+  segador: {
+    headline:
+      "Insecticida–acaricida microbiológico de contacto e ingestión a base de un consorcio de hongos entomopatógenos, en emulsión acuosa concentrada.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Metarhizium anisopliae", percent: 10, cfu: "1.40 × 10⁰⁵ UFC/mL" },
+      { name: "Beauveria bassiana", percent: 10, cfu: "2.10 × 10⁰⁵ UFC/mL" },
+      { name: "Lecanicillium lecanii", percent: 10, cfu: "2.80 × 10⁰⁵ UFC/mL" },
+      { name: "Paecilomyces fumosoroseus", percent: 26, cfu: "1.10 × 10⁰⁵ UFC/mL" },
+    ],
+    mechanism:
+      "Segador 56 EW actúa por contacto e ingestión y regula poblaciones de distintos órdenes de insectos plaga, incluyendo huevecillos. Los ingredientes activos producen enzimas que degradan la cutícula y permiten la penetración del microorganismo; una vez dentro del hospedero, el biocontrolador se reproduce y emite metabolitos tóxicos que ingresan a la hemolinfa, causando deformaciones, alteraciones metabólicas, pérdida de movimiento y finalmente momificación por necrosis completa.",
+    benefits: [
+      "Se incorpora al manejo integrado de plagas.",
+      "Apto para agricultura orgánica.",
+      "Cero días a cosecha.",
+      "Fácil manejo y aplicación.",
+      "Especialmente efectivo contra ácaros (Tetranychus sp.), araña roja (Tetranychus urticae), mosca blanca (Bemisia tabaci) y pulgones (Aphis gossypii, Myzus spp., Brevicoryne brassicae).",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto en su envase original, prepare una premezcla en un recipiente limpio con 5 litros de agua sin cloro y la dosis recomendada hasta obtener una emulsión homogénea; viértala al tanque lleno hasta la mitad y complete con agua limpia con el agitador en funcionamiento. Aplicación foliar.",
+    equipment:
+      "Equipo terrestre o mecánico, bomba de mochila manual o de motor con boquillas de cono relleno o hueco tipo Tee Jet, y equipos aéreos como aviones, helicópteros o drones.",
+    timing: "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante).",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5. No aplicar 72 horas antes o después de bactericidas y fungicidas no compatibles.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación. Báñese con agua y jabón después de aplicar y lave el equipo al final de cada jornada.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", target: "Plaga", dose: "Dosis" },
+    doses: [
+      {
+        crops: "Banano",
+        target: "Ácaros (Tetranychus sp.)",
+        dose: "1.5 L/ha en 285–857 L de agua (1.05 L/Mz en 200–600 L)",
+      },
+      {
+        crops: "Aguacate",
+        target: "Mosca blanca (Bemisia tabaci)",
+        dose: "1.5 L/ha en 285–857 L de agua (1.05 L/Mz en 200–600 L)",
+      },
+      {
+        crops: "Fresa",
+        target: "Araña roja (Tetranychus urticae)",
+        dose: "1.5 L/ha en 285–857 L de agua (1.05 L/Mz en 200–600 L)",
+      },
+      {
+        crops: "Melón y sandía",
+        target:
+          "Araña roja (Tetranychus urticae), mosca blanca (Bemisia tabaci) y pulgón (Aphis gossypii)",
+        dose: "1.5 L/ha en 285–857 L de agua (1.05 L/Mz en 200–600 L)",
+      },
+      {
+        crops: "Tabaco",
+        target: "Mosca blanca (Bemisia tabaci) y pulgón (Myzus spp.)",
+        dose: "1.42 L/ha en 285–857 L de agua (1.0 L/Mz en 200–600 L)",
+      },
+      {
+        crops: "Arveja china y ejote francés",
+        target: "Mosca blanca (Bemisia tabaci) y pulgón (Aphis gossypii)",
+        dose: "1.42 L/ha en 285–857 L de agua (1.0 L/Mz en 200–600 L)",
+      },
+      {
+        crops: "Brócoli y coliflor",
+        target: "Pulgón ceniciento de la col (Brevicoryne brassicae)",
+        dose: "1.42 L/ha en 285–857 L de agua (1.0 L/Mz en 200–600 L)",
+      },
+    ],
+  },
+
   "metaveria-40-ew": {
     headline:
       "Consorcio de microorganismos entomopatógenos con acción insecticida de contacto e ingestión, de alta efectividad biológica. Identidad internacional: Dizan 40 EW.",
