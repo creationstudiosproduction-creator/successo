@@ -627,6 +627,7 @@ export const datasheets: Record<string, Datasheet> = {
   },
 
   "metaveria-40-ew": {
+    // placeholder-anchor
     headline:
       "Consorcio de microorganismos entomopatógenos con acción insecticida de contacto e ingestión, de alta efectividad biológica. Identidad internacional: Dizan 40 EW.",
     compositionTitle: "Ingredientes activos",
