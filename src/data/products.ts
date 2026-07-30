@@ -181,14 +181,17 @@ export const products: Product[] = [
   {
     slug: "trihb",
     nameNational: "TrihB",
+    nameInternational: "Tonka 35 EW",
     category: "fungicidas",
     group: "sanidad",
     type: "Fungicida microbiológico",
+    formulation: "Emulsión acuosa concentrada",
     description:
-      "Bioantagonista a base de Trichoderma para prevención y control de patógenos de suelo y foliares.",
+      "Consorcio de microorganismos con acción fungicida y bactericida, eficaz en el control de hongos del suelo que afectan la raíz y promotor del desarrollo radicular.",
     application: "Suelo y foliar",
-    actives: "Trichoderma harzianum, Trichoderma asperellum, Bacillus subtilis",
-    targets: "Fusarium, Rhizoctonia, Pythium, Sclerotinia, Botrytis.",
+    actives: "Trichoderma harzianum, Bacillus subtilis, Streptomyces lydicus",
+    targets:
+      "Fusarium oxysporum, Cephalosporium sacchari, Pythium aphanidermatum, Rhizoctonia solani, Phytophthora capsici, Colletotrichum gloeosporioides.",
   },
   {
     slug: "royano",
