@@ -826,6 +826,359 @@ export const datasheets: Record<string, Datasheet> = {
       },
     ],
   },
+
+  biomet: {
+    headline:
+      "Consorcio de microorganismos entomopatógenos con acción insecticida de contacto y alta efectividad biológica, especialmente sobre chinches.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Bacillus thuringiensis", percent: 10, cfu: "1.60 × 10¹⁰ UFC/mL" },
+      { name: "Beauveria bassiana", percent: 5, cfu: "8.50 × 10⁰⁸ UFC/mL" },
+      { name: "Metarhizium anisopliae", percent: 30, cfu: "5.40 × 10⁰⁸ UFC/mL" },
+      { name: "Lecanicillium lecanii", percent: 5, cfu: "9.60 × 10¹⁰ UFC/mL" },
+      { name: "Purpureocillium lilacinum", percent: 20, cfu: "9.20 × 10⁰⁸ UFC/mL" },
+    ],
+    mechanism:
+      "Biomet 70 EW es un insecticida de contacto con múltiples mecanismos de acción. Actúa al entrar en contacto o ser ingerido por el insecto, provocando disturbios metabólicos; luego, bajo condiciones favorables, se establece la acción antagónica entomopatógena sobre las poblaciones objetivo. También detiene el aumento poblacional al controlar estadios inmaduros, con muy poca posibilidad de generar resistencia.",
+    benefits: [
+      "Puede incorporarse al Manejo Integrado de Plagas (MIP).",
+      "Apto para la agricultura orgánica y convencional.",
+      "Cero días a cosecha.",
+      "Es de fácil manejo y aplicación.",
+      "Especialmente efectivo para chinche salivosa (Aeneolamia postica), entre otros.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto en su envase original, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada hasta obtener una emulsión homogénea, viértala al tanque lleno hasta la mitad y complete con agua limpia y agitación constante. Aplicación foliar.",
+    equipment:
+      "Equipo terrestre o de acción mecánica, bomba de mochila manual o de motor, preferentemente con boquillas de cono relleno o cono hueco tipo Tee Jet; también equipos aéreos (avión, helicóptero o dron).",
+    timing: "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante).",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5. No aplicar 72 horas antes o después de bactericidas y fungicidas.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar y lave el equipo antes y después de cada jornada.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivo", target: "Plaga", dose: "Dosis" },
+    doses: [
+      {
+        crops: "Caña de azúcar",
+        target: "Chinche salivosa (Aeneolamia postica)",
+        dose: "1.00 L/ha en 200 L de agua (0.7 L/Mz en 140 L)",
+      },
+    ],
+  },
+
+  cercopido: {
+    headline:
+      "Consorcio de microorganismos entomopatógenos con acción insecticida de contacto, de alta efectividad biológica sobre chinches.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Bacillus thuringiensis", percent: 10, cfu: "1.06 × 10¹⁰ UFC/mL" },
+      { name: "Beauveria bassiana", percent: 5, cfu: "8.50 × 10⁰⁸ UFC/mL" },
+      { name: "Metarhizium anisopliae", percent: 30, cfu: "5.40 × 10⁰⁸ UFC/mL" },
+      { name: "Lecanicillium lecanii", percent: 5, cfu: "9.60 × 10⁰⁸ UFC/mL" },
+      { name: "Purpureocillium lilacinum", percent: 20, cfu: "9.20 × 10⁰⁸ UFC/mL" },
+    ],
+    mechanism:
+      "Cercopido 70 EW es un insecticida de contacto con múltiples mecanismos de acción. Trabaja al entrar en contacto o ser ingerido por el insecto provocando disturbios metabólicos y, bajo condiciones favorables, establece la acción antagónica entomopatógena sobre las poblaciones objetivo. También controla estadios inmaduros, deteniendo el aumento poblacional con baja probabilidad de resistencia.",
+    benefits: [
+      "Puede incorporarse al Manejo Integrado de Plagas (MIP).",
+      "Apto para la agricultura orgánica y convencional.",
+      "Cero días a cosecha.",
+      "Es de fácil manejo y aplicación.",
+      "Especialmente efectivo para chinche salivosa (Aeneolamia postica), entre otros.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto en su envase original, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, viértala al tanque lleno hasta la mitad y complete con agua limpia y agitación constante. Aplicación foliar.",
+    equipment:
+      "Equipo terrestre o de acción mecánica, bomba de mochila manual o de motor con boquillas de cono relleno o cono hueco tipo Tee Jet; también equipos aéreos (avión, helicóptero o dron).",
+    timing: "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante).",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5. No aplicar 72 horas antes o después de bactericidas y fungicidas.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar y lave el equipo antes y después de cada jornada.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivo", target: "Plaga", dose: "Dosis" },
+    doses: [
+      {
+        crops: "Caña de azúcar",
+        target: "Chinche salivosa (Aeneolamia postica)",
+        dose: "1.00 L/ha en 200 L de agua (0.7 L/Mz en 140 L)",
+      },
+    ],
+  },
+
+  bonanitro: {
+    headline:
+      "Consorcio de microorganismos fijadores de nitrógeno que promueve el crecimiento vegetal, favorece la biodiversidad del suelo y mejora la capacidad de intercambio catiónico.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Azospirillum brasilense", percent: 5, cfu: "6.00 × 10¹⁰ UFC/mL" },
+      { name: "Azotobacter vinelandii", percent: 12.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+      { name: "Azotobacter chroococcum", percent: 12.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+      { name: "Gluconacetobacter diazotrophicus", percent: 12.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+    ],
+    mechanism:
+      "Bonanitro es eficaz en la fijación biológica de nitrógeno mediante una asociación en el área radicular, promoviendo la disponibilidad de este nutriente para la planta.",
+    benefits: [
+      "Restablece la fertilidad biológica del suelo.",
+      "Promueve una fertilización de alta eficiencia.",
+      "Incrementa la biomasa activa en el suelo rizosférico.",
+      "Aporta a la reducción de la salinidad del suelo.",
+      "Favorece el desarrollo de la planta y la producción del cultivo.",
+      "Aumenta el contenido de nitrógeno en hojas, brotes, granos y frutos.",
+      "Mejora la disponibilidad y absorción de nitrógeno.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto en su envase original, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, viértala al tanque lleno hasta la mitad y complete con agua limpia y agitación constante. Aplicación al suelo.",
+    equipment:
+      "Equipo terrestre o de acción mecánica, riego por goteo (aplicar en el segundo tercio del tiempo de riego), bomba de mochila manual o de motor, preferentemente con boquillas de abanico.",
+    timing:
+      "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante), con al menos 60 % de humedad en el suelo.",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5. No aplicar 72 horas antes o después de bactericidas y fungicidas.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar y lave el equipo antes y después de cada jornada.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", dose: "Dosis" },
+    doses: [{ crops: "Todos los cultivos", dose: "1 a 2 L/ha (0.7 a 1.4 L/Mz)" }],
+  },
+
+  "galahad-n": {
+    headline:
+      "Consorcio de microorganismos benéficos fijadores de nitrógeno que promueve el crecimiento vegetal e incrementa la toma y disponibilidad de nitrógeno.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Azospirillum brasilense", percent: 5, cfu: "6.00 × 10¹⁰ UFC/mL" },
+      { name: "Azotobacter vinelandii", percent: 12.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+      { name: "Azotobacter chroococcum", percent: 12.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+      { name: "Gluconacetobacter diazotrophicus", percent: 12.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+    ],
+    mechanism:
+      "Galahad N es eficaz en la fijación biológica de nitrógeno por asociación en el área radicular, promoviendo la disponibilidad de este nutriente para la planta.",
+    benefits: [
+      "Restablece la fertilidad biológica del suelo.",
+      "Promueve una fertilización de alta eficiencia.",
+      "Incrementa la biomasa activa en el suelo rizosférico.",
+      "Aporta a la reducción de la salinidad del suelo.",
+      "Favorece el desarrollo de la planta y la producción del cultivo.",
+      "Aumenta el contenido de nitrógeno en hojas, brotes, granos y frutos.",
+      "Mejora la disponibilidad y absorción de nitrógeno.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, viértala al tanque lleno hasta la mitad y complete con agua limpia y agitación constante. Aplicación al suelo.",
+    equipment:
+      "Equipo terrestre o de acción mecánica, riego por goteo (segundo tercio del tiempo de riego), bomba de mochila manual o de motor con boquillas de abanico.",
+    timing:
+      "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante), con al menos 60 % de humedad en el suelo.",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", dose: "Dosis" },
+    doses: [{ crops: "Todos los cultivos", dose: "1 a 2 L/ha (0.7 a 1.4 L/Mz)" }],
+  },
+
+  bonasol: {
+    headline:
+      "Consorcio de microorganismos que promueve la solubilización y disponibilidad de nutrientes y mejora el suelo aumentando la diversidad microbiológica benéfica.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Azospirillum brasilense", percent: 3, cfu: "6.00 × 10¹⁰ UFC/mL" },
+      { name: "Azotobacter vinelandii", percent: 2.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+      { name: "Bacillus subtilis", percent: 2.5, cfu: "2.80 × 10¹⁰ UFC/mL" },
+      { name: "Pseudomonas fluorescens", percent: 2.5, cfu: "7.10 × 10¹⁰ UFC/mL" },
+      { name: "Pseudomonas putida", percent: 2.5, cfu: "8.00 × 10¹⁰ UFC/mL" },
+      { name: "Gluconacetobacter diazotrophicus", percent: 2.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+    ],
+    mechanism:
+      "Bonasol es eficaz en la movilización, solubilización y fijación de nutrientes: mejora la interacción radicular con el suelo a través de bacterias rizosféricas que promueven la disponibilidad y asimilación de N, P y K, generando un ambiente propicio para una absorción eficiente.",
+    benefits: [
+      "Restablece la fertilidad biológica del suelo.",
+      "Incrementa la biomasa activa en el suelo rizosférico.",
+      "Favorece el desarrollo de la planta y la producción del cultivo.",
+      "Mejora la disponibilidad y absorción de nitrógeno, fósforo y potasio.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, viértala al tanque lleno hasta la mitad y complete con agua limpia y agitación constante. Aplicación al suelo.",
+    equipment:
+      "Equipo terrestre o de acción mecánica, riego por goteo (segundo tercio del tiempo de riego), bomba de mochila manual o de motor con boquillas de abanico.",
+    timing:
+      "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante), con al menos 60 % de humedad en el suelo.",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", dose: "Dosis" },
+    doses: [{ crops: "Todos los cultivos", dose: "1 a 2 L/ha (0.7 a 1.4 L/Mz)" }],
+  },
+
+  galahad: {
+    headline:
+      "Consorcio de microorganismos de alta efectividad biológica que promueve la solubilización y disponibilidad de nutrientes y aumenta la diversidad microbiológica del suelo.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Azospirillum brasilense", percent: 3, cfu: "6.00 × 10¹⁰ UFC/mL" },
+      { name: "Azotobacter vinelandii", percent: 2.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+      { name: "Bacillus subtilis", percent: 2.5, cfu: "2.80 × 10¹⁰ UFC/mL" },
+      { name: "Pseudomonas fluorescens", percent: 2.5, cfu: "7.10 × 10¹⁰ UFC/mL" },
+      { name: "Pseudomonas putida", percent: 2.5, cfu: "8.00 × 10¹⁰ UFC/mL" },
+      { name: "Gluconacetobacter diazotrophicus", percent: 2.5, cfu: "5.00 × 10¹⁰ UFC/mL" },
+    ],
+    mechanism:
+      "Galahad es eficaz en la movilización, solubilización y fijación de nutrientes: mejora la interacción radicular con el suelo mediante bacterias rizosféricas que promueven la disponibilidad y asimilación de N, P y K.",
+    benefits: [
+      "Restablece la fertilidad biológica del suelo.",
+      "Incrementa la biomasa activa en el suelo rizosférico.",
+      "Favorece el desarrollo de la planta y la producción del cultivo.",
+      "Mejora la disponibilidad y absorción de nitrógeno, fósforo y potasio.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, viértala al tanque lleno hasta la mitad y complete con agua limpia y agitación constante. Aplicación al suelo.",
+    equipment:
+      "Equipo terrestre o de acción mecánica, riego por goteo (segundo tercio del tiempo de riego), bomba de mochila manual o de motor con boquillas de abanico.",
+    timing:
+      "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante), con al menos 60 % de humedad en el suelo.",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", dose: "Dosis" },
+    doses: [{ crops: "Todos los cultivos", dose: "1 a 2 L/ha (0.7 a 1.4 L/Mz)" }],
+  },
+
+  yungo: {
+    headline:
+      "Consorcio de microorganismos benéficos y micorrizas que amplían la exploración radicular y mejoran la toma activa de nutrientes y agua.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Pseudomonas fluorescens", percent: 5, cfu: "6.00 × 10¹⁰ UFC/mL" },
+      { name: "Azotobacter vinelandii", percent: 10, cfu: "5.00 × 10¹⁰ UFC/mL" },
+      { name: "Glomus intraradices", percent: 10, cfu: "2.00 × 10⁰⁹ UFC/mL" },
+      { name: "Glomus clarum", percent: 10, cfu: "1.00 × 10⁰⁹ UFC/mL" },
+      { name: "Gigaspora margarita", percent: 10, cfu: "3.00 × 10⁰⁸ UFC/mL" },
+      { name: "Rhizobium leguminosarum", percent: 10, cfu: "8.10 × 10⁰⁹ UFC/mL" },
+    ],
+    mechanism:
+      "Yungo es eficaz en la movilización y solubilización de nutrientes: mejora la interacción radicular con el suelo mediante hongos endo y ectomicorrizogénicos capaces de incrementar el tejido radicular, ampliando la zona de exploración del suelo.",
+    benefits: [
+      "Incrementa el área de exploración radicular y la toma de nutrientes.",
+      "Restablece la fertilidad biológica del suelo.",
+      "Incrementa la tasa de crecimiento del sistema radicular y su actividad fisiológica.",
+      "Favorece la disponibilidad de nutrientes.",
+      "Apto para agricultura orgánica y exento de tolerancias en cultivos.",
+      "Incrementa la calidad de las cosechas.",
+      "Es de fácil manejo y aplicación.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, viértala al tanque lleno hasta la mitad y complete con agua limpia y agitación constante. Aplicación al suelo.",
+    equipment:
+      "Equipo terrestre o de acción mecánica, riego por goteo (segundo tercio del tiempo de riego), bomba de mochila manual o de motor con boquillas de abanico.",
+    timing:
+      "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante), con al menos 60 % de humedad en el suelo.",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", dose: "Dosis" },
+    doses: [{ crops: "Todos los cultivos", dose: "1 a 2 L/ha (0.7 a 1.4 L/Mz)" }],
+  },
+
+  rhyzol: {
+    headline:
+      "Consorcio de microorganismos benéficos y micorrizas que estimulan la exudación radicular, la colonización del suelo y la toma activa de nutrientes y agua.",
+    compositionTitle: "Ingredientes activos",
+    compositionUnit: "% m/v",
+    composition: [
+      { name: "Pseudomonas fluorescens", percent: 5, cfu: "6.00 × 10¹⁰ UFC/mL" },
+      { name: "Azotobacter vinelandii", percent: 10, cfu: "5.00 × 10¹⁰ UFC/mL" },
+      { name: "Glomus intraradices", percent: 10, cfu: "2.00 × 10⁰⁹ UFC/mL" },
+      { name: "Glomus clarum", percent: 10, cfu: "1.00 × 10⁰⁹ UFC/mL" },
+      { name: "Gigaspora margarita", percent: 10, cfu: "3.00 × 10⁰⁸ UFC/mL" },
+      { name: "Rhizobium leguminosarum", percent: 10, cfu: "8.10 × 10⁰⁹ UFC/mL" },
+    ],
+    mechanism:
+      "Rhyzol es eficaz en la movilización y solubilización de nutrientes gracias a hongos endo y ectomicorrizogénicos que incrementan el tejido radicular y amplían la zona de exploración del suelo.",
+    benefits: [
+      "Incrementa el área de exploración radicular y la toma de nutrientes.",
+      "Restablece la fertilidad biológica del suelo.",
+      "Incrementa la tasa de crecimiento del sistema radicular y su actividad fisiológica.",
+      "Favorece la disponibilidad de nutrientes.",
+      "Apto para agricultura orgánica y exento de tolerancias en cultivos.",
+      "Incrementa la calidad de las cosechas.",
+      "Es de fácil manejo y aplicación.",
+    ],
+    applicationMethod:
+      "Verifique que el pH del agua esté entre 5.5 y 7.5. Agite el producto, prepare una premezcla con 5 litros de agua limpia sin cloro y la dosis recomendada, viértala al tanque lleno hasta la mitad y complete con agua limpia y agitación constante. Aplicación al suelo.",
+    equipment:
+      "Equipo terrestre o de acción mecánica, riego por goteo (segundo tercio del tiempo de riego), bomba de mochila manual o de motor con boquillas de abanico.",
+    timing:
+      "Aplicar en horas frescas (5:00 a 9:00 AM y de 4:00 PM en adelante), con al menos 60 % de humedad en el suelo.",
+    preHarvest: "Cero días, sin restricción: producto inocuo para humanos y animales.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "No mezclar con fungicidas, fertilizantes o surfactantes sin prueba previa de compatibilidad. No compatible con productos de pH menor a 5.5 o mayor a 7.5.",
+    precautions:
+      "Aplicación por personal adulto con ropa de protección. No comer, fumar ni beber durante la aplicación; báñese con agua y jabón al terminar.",
+    presentations: "250 y 500 mL; 1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Cultivos", dose: "Dosis" },
+    doses: [{ crops: "Todos los cultivos", dose: "1 a 2 L/ha (0.7 a 1.4 L/Mz)" }],
+  },
+
+  penetri: {
+    headline:
+      "Coadyuvante siliconado no iónico, adherente, dispersante, penetrante y humectante que reduce la tensión superficial de la mezcla y mejora la cobertura y penetración del ingrediente activo.",
+    compositionTitle: "Composición",
+    compositionUnit: "% p/v",
+    composition: [{ name: "Poliéter polimetilsiloxano polímero", percent: 100 }],
+    benefits: [
+      "Mejora la cobertura de la aspersión aún bajo condiciones climáticas adversas.",
+      "Evita la acumulación del ingrediente activo sobre la hoja, dejando una película uniforme.",
+      "Humecta y reduce la tensión superficial mejorando la superficie de contacto de las gotas.",
+      "Aumenta la penetración del ingrediente activo, mejorando la efectividad.",
+      "Por su alta concentración, las dosis de adherente y agua para la mezcla son bajas.",
+    ],
+    applicationMethod:
+      "Revise que el equipo esté limpio y en buen estado, mida el pH del agua según el producto a usar y agite el envase 30 segundos. Llene el tanque, realice el procedimiento de mezcla del producto principal, agregue los demás productos en el orden correcto y finalmente añada la dosis de Penetri 100 SL directamente al agua, agitando durante 1 minuto.",
+    equipment:
+      "Cualquier equipo terrestre o aéreo con bajo, medio o alto volumen. No tiene acción perjudicial sobre el equipo.",
+    preHarvest: "El indicado para el plaguicida con el que se realiza la mezcla.",
+    phytotoxicity: "No causa fitotoxicidad en las dosis recomendadas.",
+    compatibility:
+      "Compatible con la mayoría de agroquímicos; evite mezclar con productos muy ácidos o muy alcalinos.",
+    precautions:
+      "Aplicación por personal capacitado con guantes, overol, lentes y mascarilla. Conserve el producto en su envase original cerrado, almacene bajo llave en área seca y ventilada a temperatura no mayor de 50 °C, realice triple lavado a los envases vacíos y no contamine cuerpos de agua.",
+    presentations: "1, 5, 20 y 200 L.",
+    doseColumns: { crops: "Tipo de aplicación", dose: "Dosis" },
+    doses: [
+      { crops: "Foliar", dose: "50 a 100 mL por tonel de 200 L" },
+      { crops: "Drench", dose: "75 a 125 mL por tonel de 200 L" },
+    ],
+  },
 };
 
 export function findDatasheet(slug: string): Datasheet | undefined {
