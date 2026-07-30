@@ -12,6 +12,13 @@ import metaveria from "@/assets/product-metaveria-40-ew.webp.asset.json";
 import sigano from "@/assets/product-sigano.webp.asset.json";
 import cercopido from "@/assets/product-cercopido.webp.asset.json";
 import royano from "@/assets/product-royano.webp.asset.json";
+import novermo from "@/assets/product-novermo.webp.asset.json";
+import rhyzol from "@/assets/product-rhyzol.webp.asset.json";
+import lilasol from "@/assets/product-lilasol.webp.asset.json";
+import galahad from "@/assets/product-galahad.webp.asset.json";
+import galahadN from "@/assets/product-galahad-n.webp.asset.json";
+import noviglueCrw from "@/assets/product-noviglue-crw.webp.asset.json";
+import iqForte from "@/assets/product-iq-forte.webp.asset.json";
 
 export const productImages: Record<string, string> = {
   trihb: trihb.url,
@@ -28,6 +35,13 @@ export const productImages: Record<string, string> = {
   sigano: sigano.url,
   cercopido: cercopido.url,
   royano: royano.url,
+  novermo: novermo.url,
+  rhyzol: rhyzol.url,
+  lilasol: lilasol.url,
+  galahad: galahad.url,
+  "galahad-n": galahadN.url,
+  "noviglue-crw": noviglueCrw.url,
+  "iq-forte": iqForte.url,
 };
 
 export function productImage(slug: string): string | undefined {

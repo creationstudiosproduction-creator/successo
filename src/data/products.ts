@@ -292,6 +292,41 @@ export const products: Product[] = [
     actives:
       "Pseudomonas fluorescens, Azotobacter vinelandii, Glomus intraradices, Glomus clarum, Gigaspora margarita, Rhizopogon fulvigleba, Rhizobium leguminosarum",
   },
+  {
+    slug: "galahad",
+    nameNational: "GalaHad",
+    category: "mejoradores-suelo",
+    group: "nutricion",
+    type: "Sustancia afín a fertilizantes",
+    description:
+      "Consorcio de bacterias promotoras del crecimiento que solubilizan nutrientes y activan la biología del suelo.",
+    application: "Suelo y fertirriego",
+    actives:
+      "Azospirillum brasilense, Azotobacter vinelandii, Bacillus subtilis, Pseudomonas fluorescens, Pseudomonas putida, Gluconacetobacter diazotrophicus",
+  },
+  {
+    slug: "galahad-n",
+    nameNational: "GalaHad N",
+    category: "mejoradores-suelo",
+    group: "nutricion",
+    type: "Fijador biológico de nitrógeno",
+    description:
+      "Formulación enfocada en la fijación biológica de nitrógeno atmosférico para reducir la dependencia de fertilizantes nitrogenados.",
+    application: "Suelo y fertirriego",
+    actives:
+      "Azospirillum brasilense, Azotobacter vinelandii, Azotobacter chroococcum, Gluconacetobacter diazotrophicus",
+  },
+  {
+    slug: "iq-forte",
+    nameNational: "iQ Forte",
+    category: "fertilizantes",
+    group: "nutricion",
+    type: "Bioestimulante de oligopéptidos",
+    description:
+      "Sustancia afín a fertilizantes con oligopéptidos, aminoácidos libres y proteína de origen vegetal que activa el metabolismo del cultivo y mitiga el estrés.",
+    application: "Foliar, fertirriego y drench",
+    actives: "Oligopéptidos 14.5%, aminoácidos libres 14.5%, proteína 16.0%",
+  },
   // Bioestimulantes
   {
     slug: "chrisanto",
