@@ -241,6 +241,7 @@ export const products: Product[] = [
   {
     slug: "lilasol",
     nameNational: "Lilasol",
+    nameInternational: "Tristan 55 EW",
     category: "nematicidas",
     group: "sanidad",
     type: "Nematicida microbiológico",

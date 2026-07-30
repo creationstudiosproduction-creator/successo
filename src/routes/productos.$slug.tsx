@@ -5,6 +5,8 @@ import { productWaLink } from "@/lib/contact";
 import { productImage } from "@/data/product-images";
 import { ProductCard } from "@/components/ProductCard";
 import { OrganicTag } from "@/components/OrganicTag";
+import { ProductDatasheet } from "@/components/ProductDatasheet";
+import { findDatasheet } from "@/data/datasheets";
 import { pageHead, jsonLd, breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/productos/$slug")({
@@ -13,7 +15,8 @@ export const Route = createFileRoute("/productos/$slug")({
     if (!product) throw notFound();
     const group = findGroup(product.group);
     const related = productsByGroup(product.group).filter((p) => p.slug !== product.slug).slice(0, 3);
-    return { product, group, related };
+    const datasheet = findDatasheet(product.slug) ?? null;
+    return { product, group, related, datasheet };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -67,7 +70,7 @@ export const Route = createFileRoute("/productos/$slug")({
 });
 
 function ProductPage() {
-  const { product, group, related } = Route.useLoaderData();
+  const { product, group, related, datasheet } = Route.useLoaderData();
   const waHref = productWaLink(product);
   const image = productImage(product.slug);
 
@@ -182,8 +185,10 @@ function ProductPage() {
         </div>
       </section>
 
+      {datasheet && <ProductDatasheet sheet={datasheet} name={product.nameNational} />}
+
       {related.length > 0 && (
-        <section className="defer-paint surface-tint py-12">
+        <section className="defer-paint bg-background py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
             <div className="flex items-end justify-between">
               <div>
