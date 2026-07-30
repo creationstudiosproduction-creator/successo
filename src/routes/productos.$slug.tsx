@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Beaker, MessageCircle, Sparkles, Star, Target } from "lucide-react";
 import { findGroup, findProduct, productsByGroup, type Product } from "@/data/products";
 import { productWaLink } from "@/lib/contact";
+import { productImage } from "@/data/product-images";
 import { ProductCard } from "@/components/ProductCard";
 import { OrganicTag } from "@/components/OrganicTag";
 import { pageHead, jsonLd, breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
@@ -68,6 +69,7 @@ export const Route = createFileRoute("/productos/$slug")({
 function ProductPage() {
   const { product, group, related } = Route.useLoaderData();
   const waHref = productWaLink(product);
+  const image = productImage(product.slug);
 
   return (
     <div>
@@ -98,6 +100,19 @@ function ProductPage() {
                 <div className="absolute right-0 top-0 h-44 w-44 -translate-y-10 translate-x-10 animate-float-slow bg-leaf-soft blur-2xl [border-radius:62%_38%_46%_54%/48%_56%_44%_52%]" />
                 <div className="relative">
                   <OrganicTag>{group?.title}</OrganicTag>
+                  {image && (
+                    <div className="mt-6 grid place-items-center rounded-3xl bg-leaf-soft/40 p-6">
+                      <img
+                        src={image}
+                        alt={`Envase de ${product.nameNational}, ${product.type}`}
+                        width="648"
+                        height="900"
+                        fetchPriority="high"
+                        decoding="async"
+                        className="h-64 w-auto object-contain drop-shadow-2xl sm:h-72"
+                      />
+                    </div>
+                  )}
                   <div className="mt-6 text-sm font-semibold uppercase tracking-widest text-earth">Nacional</div>
                   <h1 className="mt-1 font-display text-4xl font-extrabold leading-tight text-bark sm:text-5xl">
                     {product.nameNational}
