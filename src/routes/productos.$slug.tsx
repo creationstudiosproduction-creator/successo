@@ -101,12 +101,12 @@ function ProductPage() {
                 <div className="relative">
                   <OrganicTag>{group?.title}</OrganicTag>
                   {image && (
-                    <div className="mt-6 grid place-items-center rounded-3xl bg-leaf-soft/40 p-6">
+                    <div className="mt-6 grid place-items-center p-2">
                       <img
                         src={image}
                         alt={`Envase de ${product.nameNational}, ${product.type}`}
-                        width="648"
-                        height="900"
+                        width="700"
+                        height="980"
                         fetchPriority="high"
                         decoding="async"
                         className="h-64 w-auto object-contain drop-shadow-2xl sm:h-72"
