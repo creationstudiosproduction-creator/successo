@@ -155,6 +155,19 @@ export const products: Product[] = [
     application: "Foliar",
   },
   {
+    slug: "cercopido",
+    nameNational: "Cercopido",
+    category: "insecticidas",
+    group: "sanidad",
+    type: "Insecticida microbiológico",
+    description:
+      "Consorcio microbiano de amplio espectro formulado para el control de chinches salivosas (cercópidos) y plagas asociadas en pastos y caña.",
+    application: "Foliar y suelo",
+    actives:
+      "Bacillus thuringiensis, Beauveria bassiana, Metarhizium anisopliae, Lecanicillium lecanii, Purpureocillium lilacinum",
+    targets: "Chinche salivosa (Aeneolamia spp.), mosca pinta, larvas y ninfas en suelo.",
+  },
+  {
     slug: "segador",
     nameNational: "Segador",
     category: "insecticidas",
@@ -198,6 +211,18 @@ export const products: Product[] = [
       "Diseñado para el control integrado de Sigatoka negra y otras enfermedades foliares del banano y musáceas.",
     application: "Foliar",
     targets: "Sigatoka negra (Mycosphaerella fijiensis), Sigatoka amarilla.",
+  },
+  {
+    slug: "troyano",
+    nameNational: "Troyano",
+    category: "fungicidas",
+    group: "sanidad",
+    type: "Fungicida microbiológico",
+    description:
+      "Fungicida biológico de acción preventiva y antagónica frente a hongos fitopatógenos de suelo y follaje.",
+    application: "Suelo y foliar",
+    actives: "Trichoderma harzianum, Bacillus subtilis, Lecanicillium lecanii",
+    targets: "Fusarium, Rhizoctonia, Sclerotinia, Botrytis, Phytophthora.",
   },
   // Larvicidas
   {
@@ -254,6 +279,18 @@ export const products: Product[] = [
     description:
       "Consorcio promotor del crecimiento radicular para una rizósfera más activa y resiliente.",
     application: "Semilla y suelo",
+  },
+  {
+    slug: "yungo",
+    nameNational: "Yungo",
+    category: "mejoradores-suelo",
+    group: "nutricion",
+    type: "Inoculante micorrícico",
+    description:
+      "Consorcio de micorrizas y bacterias promotoras del crecimiento que amplía la exploración radicular y la absorción de fósforo.",
+    application: "Semilla, suelo y drench",
+    actives:
+      "Pseudomonas fluorescens, Azotobacter vinelandii, Glomus intraradices, Glomus clarum, Gigaspora margarita, Rhizopogon fulvigleba, Rhizobium leguminosarum",
   },
   // Bioestimulantes
   {
