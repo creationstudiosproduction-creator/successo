@@ -1,6 +1,6 @@
 export const WHATSAPP_NUMBER = "50222995800";
 export const WHATSAPP_DISPLAY = "+502 2299 5800";
-export const CONTACT_EMAIL = "info@novigonatura.com";
+export const CONTACT_EMAIL = "contacto@successo.bio";
 export const CONTACT_ADDRESS =
   "Ciudad San Cristóbal, zona 8 de Mixco, Guatemala";
 
