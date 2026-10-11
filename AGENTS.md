@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep Empresa B institutional content in its own public route and include it in shared navigation and the sitemap so it remains directly discoverable.
+- Assign editorial crop imagery per blog entry rather than per crop category to avoid repeating images across articles.
