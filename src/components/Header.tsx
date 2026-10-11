@@ -9,6 +9,7 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 const nav = [
   { to: "/", label: "Inicio" },
   { to: "/nosotros", label: "Nosotros" },
+  { to: "/b-corp", label: "Empresa B" },
   { to: "/soluciones", label: "Soluciones" },
   { to: "/planes-de-manejo", label: "Planes" },
   { to: "/instructivos", label: "Instructivos" },
@@ -68,7 +69,7 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-leaf-100 hover:text-leaf-800"
+              className="rounded-full px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-leaf-100 hover:text-leaf-800"
               activeProps={{ className: "text-leaf-800 bg-leaf-100" }}
               activeOptions={{ exact: n.to === "/" }}
             >

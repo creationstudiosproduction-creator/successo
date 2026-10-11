@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
-import coffeeImg from "@/assets/crop-coffee.webp";
-import bananaImg from "@/assets/crop-banana.webp";
-import avocadoImg from "@/assets/crop-avocado.webp";
+import coffeeImg from "@/assets/plan-cafe.webp";
+import bananaImg from "@/assets/plan-banano.webp";
+import avocadoImg from "@/assets/plan-aguacate.webp";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/planes-de-manejo")({
@@ -62,7 +62,7 @@ function PlanesPage() {
           {plans.map((p) => (
             <div key={p.crop} className="overflow-hidden border border-border bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl [border-radius:8px_44px_8px_44px]">
               <div className="relative aspect-[4/3]">
-                <img src={p.img} alt={p.crop} className="scroll-parallax h-full w-full object-cover" loading="lazy" />
+                <img src={p.img} alt={p.crop} className="scroll-parallax h-full w-full object-cover" width={1152} height={768} loading="lazy" decoding="async" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bark/80 to-transparent p-5">
                   <div className="text-xs font-semibold uppercase tracking-widest text-white/90">Cultivo</div>
                   <div className="font-display text-3xl font-bold text-white">{p.crop}</div>
