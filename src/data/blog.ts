@@ -1,12 +1,18 @@
 import coffeeImg from "@/assets/crop-coffee.webp";
 import bananaImg from "@/assets/crop-banano-blog.webp";
-import melonImg from "@/assets/crop-melon.webp";
 import cannabisImg from "@/assets/crop-cannabis.webp";
-import broccoliImg from "@/assets/crop-broccoli.webp";
-import watermelonImg from "@/assets/crop-watermelon.webp";
 import greenbeanImg from "@/assets/crop-greenbean.webp";
-import nurseryImg from "@/assets/nursery-ornamental.webp";
 import leafImg from "@/assets/leaf-macro.webp";
+import microgreensImg from "@/assets/blog-microgreens.webp";
+import nutritionImg from "@/assets/blog-melon-nutricion.webp";
+import broccoliImg from "@/assets/blog-brocoli.webp";
+import watermelonImg from "@/assets/blog-sandia.webp";
+import beanSoilImg from "@/assets/blog-ejote-suelo.webp";
+import gardeniaImg from "@/assets/blog-gardenia.webp";
+import thripsImg from "@/assets/blog-thrips.webp";
+import melonImg from "@/assets/blog-melon-cosecha.webp";
+import seedlingsAsset from "@/assets/suelo-plantulas.webp.asset.json";
+import fieldAsset from "@/assets/campo-hortalizas.webp.asset.json";
 
 export interface BlogPost {
   slug: string;
@@ -29,7 +35,7 @@ export const blogPosts: BlogPost[] = [
     authors: "Investigación y Desarrollo Successo · Grupo Novigo Natura",
     excerpt:
       "Qué son los bioinsumos, cómo funcionan los microorganismos benéficos, qué aportan a la salud del suelo y en qué se diferencian de los insumos químicos tradicionales.",
-    image: leafImg,
+    image: seedlingsAsset.url,
     body: [
       "Los bioinsumos son productos de origen biológico —microorganismos benéficos, extractos vegetales y metabolitos naturales— utilizados para proteger, nutrir y regenerar los cultivos. A diferencia de los insumos de síntesis química, actúan a través de procesos vivos: colonizan la raíz, compiten con patógenos, solubilizan nutrientes y estimulan las defensas naturales de la planta.",
       "En la práctica, los bioinsumos agrícolas se agrupan en tres grandes familias. Sanidad vegetal: biofungicidas, bioinsecticidas y bionematicidas basados en hongos y bacterias como Trichoderma harzianum, Bacillus subtilis, Beauveria bassiana, Metarhizium anisopliae y Purpureocillium lilacinum. Nutrición y bioestimulación: bacterias fijadoras de nitrógeno, solubilizadoras de fósforo y movilizadoras de potasio, junto con ácidos húmicos, aminoácidos y algas. Biorremediación: consorcios microbianos que degradan residuos de agroquímicos, hidrocarburos y materia orgánica, y descompactan suelos degradados.",
@@ -54,7 +60,7 @@ export const blogPosts: BlogPost[] = [
       "Jaime Orlando Barrios de León y Jorge Luis Tomalá · TrueNatural, Homestead, Florida",
     excerpt:
       "Ensayo con seis tratamientos en microgreens de amaranto rojo: Sigano a 48 y 96 onzas/100 galones redujo la incidencia de Pythium de 97–100% a apenas 5–10%.",
-    image: nurseryImg,
+    image: microgreensImg,
     body: [
       "El manejo agrícola de Pythium sigue siendo un reto importante. Las prácticas culturales —sustratos estériles, drenaje eficiente y desinfección de herramientas— son esenciales, y aunque los fungicidas se han aplicado ampliamente, ya existen reportes de resistencia en poblaciones de Pythium por dosis subletales.",
       "Las estrategias actuales incorporan alternativas sostenibles como agentes de control biológico (Trichoderma, Bacillus) y un manejo racional del riego. Pythium es un patógeno clave porque causa pérdidas significativas en viveros y cultivos comerciales bajo condiciones de alta humedad.",
@@ -101,7 +107,7 @@ export const blogPosts: BlogPost[] = [
     authors: "Alex Morales y Jaime Barrios · Investigación y Desarrollo",
     excerpt:
       "Programa completo de biofertilización para melón: fijación de nitrógeno, solubilización de fósforo, movilización de potasio y descompactación de suelo por etapas del cultivo.",
-    image: melonImg,
+    image: nutritionImg,
     body: [
       "El melón es un cultivo de alta demanda por lo nutritivo de la fruta, pero es muy sensible a las condiciones del suelo. La compactación debilita la absorción de nitrógeno, fósforo y potasio; lograr el equilibrio biológico del suelo con hongos y bacterias minimiza el estrés y se traduce en mayor rendimiento y calidad de producción.",
       "Biofertilizantes: ayudan a la fijación de nitrógeno atmosférico, la movilización de potasio y la solubilización de fósforo, logrando una nutrición más eficiente durante todo el ciclo. La línea de fijación de nitrógeno se aplica en dosis de 1.5 litros por manzana en una única aplicación entre los 7 y 12 días después del trasplante.",
@@ -168,7 +174,7 @@ export const blogPosts: BlogPost[] = [
     authors: "Departamento de Ciencias de Cultivo y Protección Vegetal · Barberena, Santa Rosa",
     excerpt:
       "Caso de campo en Barberena: efecto del programa Successo sobre compactación de suelo, desarrollo foliar, índice de clorofila y productividad en ejote francés de exportación.",
-    image: greenbeanImg,
+    image: beanSoilImg,
     body: [
       "Según AGEXPORT, las exportaciones de ejote francés han alcanzado aproximadamente 80 millones de libras por año, con mercados en Estados Unidos, Canadá, Reino Unido, Holanda y México. El manejo integrado del cultivo es determinante para sostener esa productividad cumpliendo los límites de residuos.",
       "El ensayo se realizó en Barberena, Santa Rosa, aplicando los tratamientos directamente al suelo mediante riego por goteo en el segundo tercio del riego. Se evaluaron dos tratamientos: T1 (programa Successo) y T2 (testigo comercial).",
@@ -233,7 +239,7 @@ export const blogPosts: BlogPost[] = [
     authors: "Jaime Barrios, Darwin Alvarez y Javier Gramajo · Homestead, Florida",
     excerpt:
       "Cinco viveros de gardenia en Florida aplicaron Spartano S 45 EW (Metarhizium, Beauveria y Saccharopolyspora spinosa) con reducción significativa de thrips adultos desde la primera aplicación.",
-    image: nurseryImg,
+    image: gardeniaImg,
     body: [
       "Los thrips causan daños severos a cultivos en todo el mundo y el control químico va perdiendo efecto por el uso desmedido de moléculas y la falta de rotación adecuada. El Manejo Integrado de Plagas es la herramienta que mantiene las poblaciones en umbrales que no causan daño económico.",
       "El estudio se realizó en cinco viveros de gardenia en Homestead, Florida, donde los thrips estaban causando daños económicos en brotes vegetativos e inflorescencias en formación.",
@@ -254,7 +260,7 @@ export const blogPosts: BlogPost[] = [
     authors: "Jaime Barrios y Darwin Alvarez",
     excerpt:
       "Conocer el ciclo de vida del thrips —incluida su fase en el suelo— es la base para romper ciclos y controlar la plaga con Metarhizium anisopliae sin generar resistencia.",
-    image: nurseryImg,
+    image: thripsImg,
     body: [
       "El thrips es una de las plagas de mayor importancia económica en cualquier plantación agrícola u ornamental por la distribución cosmopolita de sus especies. Daña severamente brotes vegetativos e inflorescencias en formación, limitando la calidad de apariencia hasta en un 100% si no se controla a tiempo.",
       "El control químico va quedando sin efecto por su uso desmedido: la cipermetrina, por ejemplo, ha generado resistencia en muchas especies de thrips por el aumento consecutivo de dosis.",
@@ -319,7 +325,7 @@ export const blogPosts: BlogPost[] = [
     crop: "Multicultivo",
     excerpt:
       "Compilado de resultados obtenidos con Metaveria, TrihB y bioestimulantes en café, banano y hortalizas en distintas regiones de Guatemala.",
-    image: coffeeImg,
+    image: fieldAsset.url,
     body: [
       "Durante 2023 acompañamos a productores en Alta Verapaz, Escuintla y Zacapa evaluando el desempeño de nuestro portafolio en condiciones reales de manejo.",
       "En café, la combinación Metaveria + Royano permitió mantener la incidencia de broca y roya en niveles bajos aun en un año climáticamente adverso.",

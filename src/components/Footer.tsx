@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import logoAsset from "@/assets/successo-logo.png.asset.json";
-import { ForestSilhouette } from "@/components/ForestSilhouette";
 import {
   CONTACT_ADDRESS,
   CONTACT_EMAIL,
@@ -14,9 +13,8 @@ import {
 export function Footer() {
   return (
     <footer className="mt-12">
-      <ForestSilhouette className="block h-24 w-full text-leaf-900 sm:h-32 lg:h-40" />
       <div className="bg-leaf-900 text-white/85">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-10 pt-2 sm:px-6 md:grid-cols-4 lg:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-10 sm:px-6 md:grid-cols-4 lg:px-10">
         <div className="md:col-span-2">
           <img
             src={logoAsset.url}
@@ -50,6 +48,7 @@ export function Footer() {
           <h4 className="text-sm font-semibold uppercase tracking-wider text-white">Explora</h4>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
             <li><Link to="/nosotros" className="hover:text-white">Nosotros</Link></li>
+            <li><Link to="/b-corp" className="hover:text-white">Empresa B</Link></li>
             <li><Link to="/soluciones" className="hover:text-white">Soluciones</Link></li>
             <li><Link to="/planes-de-manejo" className="hover:text-white">Planes de manejo</Link></li>
             <li><Link to="/instructivos" className="hover:text-white">Instructivos</Link></li>

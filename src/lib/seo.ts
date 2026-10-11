@@ -32,7 +32,7 @@ export function pageHead({ title, description, path, type = "website", image, ke
     { name: "twitter:description", content: description },
   ];
   if (keywords) meta.push({ name: "keywords", content: keywords });
-  if (image) {
+  if (image?.startsWith("https://")) {
     meta.push({ property: "og:image", content: abs(image) });
     meta.push({ name: "twitter:image", content: abs(image) });
   }
