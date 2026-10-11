@@ -16,6 +16,7 @@ import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as InstructivosRouteImport } from './routes/instructivos'
 import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as BCorpRouteImport } from './routes/b-corp'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SolucionesIndexRouteImport } from './routes/soluciones.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -58,6 +59,11 @@ const ContactoRoute = ContactoRouteImport.update({
   path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BCorpRoute = BCorpRouteImport.update({
+  id: '/b-corp',
+  path: '/b-corp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -91,6 +97,7 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/b-corp': typeof BCorpRoute
   '/contacto': typeof ContactoRoute
   '/instructivos': typeof InstructivosRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/b-corp': typeof BCorpRoute
   '/contacto': typeof ContactoRoute
   '/instructivos': typeof InstructivosRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -122,6 +130,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/b-corp': typeof BCorpRoute
   '/contacto': typeof ContactoRoute
   '/instructivos': typeof InstructivosRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/b-corp'
     | '/contacto'
     | '/instructivos'
     | '/llms.txt'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/b-corp'
     | '/contacto'
     | '/instructivos'
     | '/llms.txt'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/b-corp'
     | '/contacto'
     | '/instructivos'
     | '/llms.txt'
@@ -185,6 +197,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BCorpRoute: typeof BCorpRoute
   ContactoRoute: typeof ContactoRoute
   InstructivosRoute: typeof InstructivosRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/b-corp': {
+      id: '/b-corp'
+      path: '/b-corp'
+      fullPath: '/b-corp'
+      preLoaderRoute: typeof BCorpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -297,6 +317,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BCorpRoute: BCorpRoute,
   ContactoRoute: ContactoRoute,
   InstructivosRoute: InstructivosRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
