@@ -1,7 +1,7 @@
 import coffeeImg from "@/assets/crop-coffee.webp";
 import bananaImg from "@/assets/crop-banano-blog.webp";
 import cannabisImg from "@/assets/crop-cannabis.webp";
-import greenbeanImg from "@/assets/crop-greenbean.webp";
+import greenbeanPhoto from "@/assets/ejotes-reales.webp.asset.json";
 import leafImg from "@/assets/leaf-macro.webp";
 import microgreensImg from "@/assets/blog-microgreens.webp";
 import nutritionImg from "@/assets/blog-melon-nutricion.webp";
@@ -85,7 +85,7 @@ export const blogPosts: BlogPost[] = [
       "Fernando Nix, Jaime Barrios y Heliberto Méndez · Investigación y Desarrollo Successo",
     excerpt:
       "San Miguel Dueñas, Sacatepéquez: 10 aplicaciones foliares y 4 al suelo de Espartano 45 EW llevaron la población de trips a 50% frente al 95% del testigo en la última lectura.",
-    image: greenbeanImg,
+    image: greenbeanPhoto.url,
     body: [
       "El trips es una de las principales plagas del follaje en ejote francés: adultos y ninfas se alimentan del tejido de hojas y órganos en crecimiento provocando deformaciones, y al alimentarse de órganos florales causan aborto, desecación y caída. El uso excesivo de insecticidas químicos genera resistencia y estrés en la planta, reduciendo el rendimiento.",
       "Materiales y métodos: el ensayo se realizó en una plantación comercial de ejote francés variedad Wyatt en San Miguel Dueñas, Sacatepéquez. Se aplicó Espartano 45 EW (Metarhizium anisopliae, Beauveria bassiana, Saccharopolyspora spinosa) a 3 cc/L vía foliar y al suelo para el control de ninfas: 10 aplicaciones al follaje (2 semanales) y 4 al suelo.",
