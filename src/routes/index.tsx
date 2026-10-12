@@ -254,7 +254,7 @@ function Home() {
             <Reveal immediate delay={380} variant="mask" className="overflow-hidden [border-radius:2rem_5rem_2rem_5rem]">
               <img
                 src={soilMicrobiomeImg}
-                alt="Raíces saludables en suelo vivo con consorcios microbiológicos benéficos, hongos micorrizas y microorganismos que restauran el suelo"
+                alt="Raíces de una planta joven en suelo con materia orgánica y lombrices"
                 className="scroll-parallax aspect-[4/5] w-full object-cover shadow-2xl [border-radius:2rem_5rem_2rem_5rem]"
                 width={938}
                 height={1100}
