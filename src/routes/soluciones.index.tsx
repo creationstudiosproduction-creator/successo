@@ -60,6 +60,10 @@ function SolucionesIndex() {
 
       <section className="defer-paint bg-background py-12">
         <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-10">
+          <Link to="/pack-suelo-sano" className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-6 text-leaf-800">
+            <span><strong className="block font-display text-xl">Pack Suelo Sano · Q450</strong><span className="text-sm text-muted-foreground">NOVICOR 5 kg + PENETRI 1 L</span></span>
+            <span className="inline-flex items-center gap-2 font-semibold">Conoce el pack <ArrowRight className="h-4 w-4" /></span>
+          </Link>
           {categoryGroups.map((g, i) => {
             const items = productsByGroup(g.slug);
             return (

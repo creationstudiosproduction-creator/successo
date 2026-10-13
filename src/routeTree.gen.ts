@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestimonialesRouteImport } from './routes/testimoniales'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PlanesDeManejoRouteImport } from './routes/planes-de-manejo'
+import { Route as PackSueloSanoRouteImport } from './routes/pack-suelo-sano'
 import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as InstructivosRouteImport } from './routes/instructivos'
@@ -37,6 +38,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const PlanesDeManejoRoute = PlanesDeManejoRouteImport.update({
   id: '/planes-de-manejo',
   path: '/planes-de-manejo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PackSueloSanoRoute = PackSueloSanoRouteImport.update({
+  id: '/pack-suelo-sano',
+  path: '/pack-suelo-sano',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NosotrosRoute = NosotrosRouteImport.update({
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/instructivos': typeof InstructivosRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/nosotros': typeof NosotrosRoute
+  '/pack-suelo-sano': typeof PackSueloSanoRoute
   '/planes-de-manejo': typeof PlanesDeManejoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimoniales': typeof TestimonialesRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/instructivos': typeof InstructivosRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/nosotros': typeof NosotrosRoute
+  '/pack-suelo-sano': typeof PackSueloSanoRoute
   '/planes-de-manejo': typeof PlanesDeManejoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimoniales': typeof TestimonialesRoute
@@ -135,6 +143,7 @@ export interface FileRoutesById {
   '/instructivos': typeof InstructivosRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/nosotros': typeof NosotrosRoute
+  '/pack-suelo-sano': typeof PackSueloSanoRoute
   '/planes-de-manejo': typeof PlanesDeManejoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/testimoniales': typeof TestimonialesRoute
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
     | '/instructivos'
     | '/llms.txt'
     | '/nosotros'
+    | '/pack-suelo-sano'
     | '/planes-de-manejo'
     | '/sitemap.xml'
     | '/testimoniales'
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/instructivos'
     | '/llms.txt'
     | '/nosotros'
+    | '/pack-suelo-sano'
     | '/planes-de-manejo'
     | '/sitemap.xml'
     | '/testimoniales'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/instructivos'
     | '/llms.txt'
     | '/nosotros'
+    | '/pack-suelo-sano'
     | '/planes-de-manejo'
     | '/sitemap.xml'
     | '/testimoniales'
@@ -202,6 +214,7 @@ export interface RootRouteChildren {
   InstructivosRoute: typeof InstructivosRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   NosotrosRoute: typeof NosotrosRoute
+  PackSueloSanoRoute: typeof PackSueloSanoRoute
   PlanesDeManejoRoute: typeof PlanesDeManejoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TestimonialesRoute: typeof TestimonialesRoute
@@ -233,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/planes-de-manejo'
       fullPath: '/planes-de-manejo'
       preLoaderRoute: typeof PlanesDeManejoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pack-suelo-sano': {
+      id: '/pack-suelo-sano'
+      path: '/pack-suelo-sano'
+      fullPath: '/pack-suelo-sano'
+      preLoaderRoute: typeof PackSueloSanoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nosotros': {
@@ -322,6 +342,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstructivosRoute: InstructivosRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   NosotrosRoute: NosotrosRoute,
+  PackSueloSanoRoute: PackSueloSanoRoute,
   PlanesDeManejoRoute: PlanesDeManejoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TestimonialesRoute: TestimonialesRoute,

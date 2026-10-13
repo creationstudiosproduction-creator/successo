@@ -170,6 +170,9 @@
 }
 
 @layer base {
+  .pack-page h1, .pack-page h2, .pack-page h3, .pack-page p, .pack-page a {
+    letter-spacing: 0;
+  }
   * {
     border-color: var(--color-border);
   }
