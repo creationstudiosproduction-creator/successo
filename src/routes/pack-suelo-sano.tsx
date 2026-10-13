@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, Check, Droplets, FlaskConical, Plus, ShieldCheck } from "lucide-react";
-import campaign from "@/assets/pack-suelo-sano-768.webp.asset.json";
-import campaignSmall from "@/assets/pack-suelo-sano-480.webp.asset.json";
+import packProducts from "@/assets/pack-products-cutout.webp";
 import { PackWhatsApp } from "@/components/PackWhatsApp";
 import { pageHead, jsonLd } from "@/lib/seo";
 
@@ -16,7 +15,7 @@ const faqs = [
 
 export const Route = createFileRoute("/pack-suelo-sano")({
   head: () => ({
-    ...pageHead({ title: "Pack Suelo Sano · NOVICOR + PENETRI | Successo", description: "Solicita el Pack Suelo Sano por Q450: NOVICOR 100 SP de 5 kg + PENETRI 100 SL de 1 L. Ahorra Q50 y recibe orientación por WhatsApp de Successo.", path: "/pack-suelo-sano", image: campaign.url }),
+    ...pageHead({ title: "Pack Suelo Sano · NOVICOR + PENETRI | Successo", description: "Solicita el Pack Suelo Sano por Q450: NOVICOR 100 SP de 5 kg + PENETRI 100 SL de 1 L. Ahorra Q50 y recibe orientación por WhatsApp de Successo.", path: "/pack-suelo-sano" }),
     scripts: [jsonLd({ "@context": "https://schema.org", "@type": "Product", name: "Pack Suelo Sano", description: "NOVICOR 100 SP de 5 kg + PENETRI 100 SL de 1 L. Corrector de dureza del agua y pH más coadyuvante para cobertura, humectación y penetración.", brand: { "@type": "Brand", name: "Successo" }, offers: { "@type": "Offer", price: "450", priceCurrency: "GTQ" } })],
   }),
   component: PackPage,
@@ -37,10 +36,7 @@ function PackPage() {
             <div className="mt-6"><PackWhatsApp placement="hero" /></div>
             <p className="mt-3 max-w-md text-xs leading-relaxed text-muted-foreground">Disponibilidad, impuestos, vigencia y condiciones de entrega a confirmar por WhatsApp.</p>
           </div>
-          <picture className="block">
-            <source media="(max-width: 520px)" srcSet={campaignSmall.url} />
-            <img src={campaign.url} alt="Campaña Pack Suelo Sano de Successo con NOVICOR y PENETRI junto a un productor" width={768} height={768} fetchPriority="high" loading="eager" decoding="async" className="mx-auto h-auto w-full max-w-[640px] object-contain" />
-          </picture>
+          <img src={packProducts} alt="Pack Suelo Sano: botella de PENETRI 100 SL de 1 L y envase de NOVICOR 100 SP de 5 kg, sin fondo" width={755} height={850} fetchPriority="high" loading="eager" decoding="async" className="mx-auto h-auto w-full max-w-[330px] object-contain sm:max-w-[420px] lg:max-w-[460px]" />
         </div>
       </div>
       <div className="border-t border-leaf-200"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm text-leaf-900 sm:px-8"><span className="inline-flex items-center gap-2"><ShieldCheck className="h-5 w-5" /> Orientación técnica de Successo</span><span className="inline-flex items-center gap-2">Conoce lo que incluye <ArrowDown className="h-4 w-4" /></span></div></div>
