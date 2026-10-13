@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PackHeader, PackFooter } from "@/components/PackShell";
 import { FloatingActions } from "@/components/FloatingActions";
 import { SITE_URL } from "@/lib/seo";
 import { CONTACT_EMAIL, SOCIAL_LINKS, WHATSAPP_NUMBER } from "@/lib/contact";
@@ -192,6 +193,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isPack = pathname.replace(/\/$/, "") === "/pack-suelo-sano";
   const firstRender = useRef(true);
 
   useEffect(() => {
@@ -205,12 +207,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
-        <Header />
+        {isPack ? <PackHeader /> : <Header />}
         <main className="flex-1">
           <Outlet />
         </main>
-        <Footer />
-        <FloatingActions />
+        {isPack ? <PackFooter /> : <Footer />}
+        {!isPack && <FloatingActions />}
       </div>
     </QueryClientProvider>
   );
