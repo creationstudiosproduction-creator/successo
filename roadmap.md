@@ -1,7 +1,8 @@
 ## Cambios solicitados
-- [ ] Crear landing exclusiva del Pack Suelo Sano con oferta, imagen optimizada y WhatsApp personalizado.
-- [ ] Incorporar SEO, sitemap, enlace desde Soluciones y HTML estático del pack.
-- [ ] Verificar landing y botones en teléfono y computadora.
+- [x] Crear landing exclusiva del Pack Suelo Sano con oferta, imagen optimizada y WhatsApp personalizado.
+- [x] Incorporar SEO, sitemap, enlace desde Soluciones y configurar generación estática del pack.
+- [x] Verificar landing y botones en teléfono y computadora.
+- [ ] Confirmar archivo HTML estático y capacidad de tráfico en la versión publicada: pendiente de publicación.
 - [x] Corregir todas las fotografías agrícolas con anatomía irreal, incluyendo café, aguacate y ejote.
 - [x] Optimizar todas las imágenes conservando la calidad visual y verificar su presentación.
 - [x] Sustituir imágenes de planes y blog por fotos distintas, fieles al cultivo y sin productos inventados.
