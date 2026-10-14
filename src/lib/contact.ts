@@ -4,6 +4,11 @@ export const CONTACT_EMAIL = "contacto@successo.bio";
 export const CONTACT_ADDRESS =
   "Ciudad San Cristóbal, zona 8 de Mixco, Guatemala";
 
+/** Agencia que desarrolla el sitio. */
+export const AGENCY_URL = "https://domarketingconsulting.com";
+export const AGENCY_NAME = "Do Marketing Consulting";
+
+
 export const WAZE_URL =
   "https://ul.waze.com/ul?venue_id=176554130.1765541298.5216037&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location";
 

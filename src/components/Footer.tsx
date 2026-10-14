@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import logoAsset from "@/assets/successo-logo.png.asset.json";
 import {
+  AGENCY_NAME,
+  AGENCY_URL,
   CONTACT_ADDRESS,
   CONTACT_EMAIL,
   SOCIAL_LINKS,
@@ -9,6 +11,7 @@ import {
   WHATSAPP_DISPLAY,
   waLink,
 } from "@/lib/contact";
+
 
 export function Footer() {
   return (
@@ -88,9 +91,24 @@ export function Footer() {
       <div className="border-t border-white/15 py-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-white/65 sm:flex-row sm:px-6 lg:px-10">
           <p>© {new Date().getFullYear()} Agroindustrias Successo · Grupo Novigo Natura. Todos los derechos reservados.</p>
-          <p>Desintoxicando el planeta.</p>
+          <p className="flex flex-wrap items-center justify-center gap-x-1">
+            <span>Desintoxicando el planeta.</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span>
+              Powered by{" "}
+              <a
+                href={AGENCY_URL}
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-white underline-offset-4 hover:underline"
+              >
+                {AGENCY_NAME}
+              </a>
+            </span>
+          </p>
         </div>
       </div>
+
       </div>
     </footer>
   );
