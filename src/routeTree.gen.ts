@@ -9,60 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TestimonialesRouteImport } from './routes/testimoniales'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as PlanesDeManejoRouteImport } from './routes/planes-de-manejo'
-import { Route as PackSueloSanoRouteImport } from './routes/pack-suelo-sano'
-import { Route as NosotrosRouteImport } from './routes/nosotros'
-import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as InstructivosRouteImport } from './routes/instructivos'
-import { Route as ContactoRouteImport } from './routes/contacto'
-import { Route as BCorpRouteImport } from './routes/b-corp'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SolucionesIndexRouteImport } from './routes/soluciones.index'
+import { Route as BCorpRouteImport } from './routes/b-corp'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as InstructivosRouteImport } from './routes/instructivos'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as NosotrosRouteImport } from './routes/nosotros'
+import { Route as PackSueloSanoRouteImport } from './routes/pack-suelo-sano'
+import { Route as PlanesDeManejoRouteImport } from './routes/planes-de-manejo'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TestimonialesRouteImport } from './routes/testimoniales'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as SolucionesSlugRouteImport } from './routes/soluciones.$slug'
-import { Route as ProductosSlugRouteImport } from './routes/productos.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ProductosSlugRouteImport } from './routes/productos.$slug'
+import { Route as SolucionesIndexRouteImport } from './routes/soluciones.index'
+import { Route as SolucionesSlugRouteImport } from './routes/soluciones.$slug'
 
-const TestimonialesRoute = TestimonialesRouteImport.update({
-  id: '/testimoniales',
-  path: '/testimoniales',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlanesDeManejoRoute = PlanesDeManejoRouteImport.update({
-  id: '/planes-de-manejo',
-  path: '/planes-de-manejo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PackSueloSanoRoute = PackSueloSanoRouteImport.update({
-  id: '/pack-suelo-sano',
-  path: '/pack-suelo-sano',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NosotrosRoute = NosotrosRouteImport.update({
-  id: '/nosotros',
-  path: '/nosotros',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
-  id: '/llms.txt',
-  path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InstructivosRoute = InstructivosRouteImport.update({
-  id: '/instructivos',
-  path: '/instructivos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactoRoute = ContactoRouteImport.update({
-  id: '/contacto',
-  path: '/contacto',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BCorpRoute = BCorpRouteImport.update({
@@ -70,14 +35,44 @@ const BCorpRoute = BCorpRouteImport.update({
   path: '/b-corp',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SolucionesIndexRoute = SolucionesIndexRouteImport.update({
-  id: '/soluciones/',
-  path: '/soluciones/',
+const InstructivosRoute = InstructivosRouteImport.update({
+  id: '/instructivos',
+  path: '/instructivos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosotrosRoute = NosotrosRouteImport.update({
+  id: '/nosotros',
+  path: '/nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PackSueloSanoRoute = PackSueloSanoRouteImport.update({
+  id: '/pack-suelo-sano',
+  path: '/pack-suelo-sano',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanesDeManejoRoute = PlanesDeManejoRouteImport.update({
+  id: '/planes-de-manejo',
+  path: '/planes-de-manejo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestimonialesRoute = TestimonialesRouteImport.update({
+  id: '/testimoniales',
+  path: '/testimoniales',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -85,9 +80,9 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SolucionesSlugRoute = SolucionesSlugRouteImport.update({
-  id: '/soluciones/$slug',
-  path: '/soluciones/$slug',
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductosSlugRoute = ProductosSlugRouteImport.update({
@@ -95,9 +90,14 @@ const ProductosSlugRoute = ProductosSlugRouteImport.update({
   path: '/productos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
+const SolucionesIndexRoute = SolucionesIndexRouteImport.update({
+  id: '/soluciones/',
+  path: '/soluciones/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucionesSlugRoute = SolucionesSlugRouteImport.update({
+  id: '/soluciones/$slug',
+  path: '/soluciones/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -227,60 +227,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/testimoniales': {
-      id: '/testimoniales'
-      path: '/testimoniales'
-      fullPath: '/testimoniales'
-      preLoaderRoute: typeof TestimonialesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/planes-de-manejo': {
-      id: '/planes-de-manejo'
-      path: '/planes-de-manejo'
-      fullPath: '/planes-de-manejo'
-      preLoaderRoute: typeof PlanesDeManejoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pack-suelo-sano': {
-      id: '/pack-suelo-sano'
-      path: '/pack-suelo-sano'
-      fullPath: '/pack-suelo-sano'
-      preLoaderRoute: typeof PackSueloSanoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nosotros': {
-      id: '/nosotros'
-      path: '/nosotros'
-      fullPath: '/nosotros'
-      preLoaderRoute: typeof NosotrosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/llms.txt': {
-      id: '/llms.txt'
-      path: '/llms.txt'
-      fullPath: '/llms.txt'
-      preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/instructivos': {
-      id: '/instructivos'
-      path: '/instructivos'
-      fullPath: '/instructivos'
-      preLoaderRoute: typeof InstructivosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contacto': {
-      id: '/contacto'
-      path: '/contacto'
-      fullPath: '/contacto'
-      preLoaderRoute: typeof ContactoRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/b-corp': {
@@ -290,18 +241,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BCorpRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/soluciones/': {
-      id: '/soluciones/'
-      path: '/soluciones'
-      fullPath: '/soluciones/'
-      preLoaderRoute: typeof SolucionesIndexRouteImport
+    '/instructivos': {
+      id: '/instructivos'
+      path: '/instructivos'
+      fullPath: '/instructivos'
+      preLoaderRoute: typeof InstructivosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nosotros': {
+      id: '/nosotros'
+      path: '/nosotros'
+      fullPath: '/nosotros'
+      preLoaderRoute: typeof NosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pack-suelo-sano': {
+      id: '/pack-suelo-sano'
+      path: '/pack-suelo-sano'
+      fullPath: '/pack-suelo-sano'
+      preLoaderRoute: typeof PackSueloSanoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planes-de-manejo': {
+      id: '/planes-de-manejo'
+      path: '/planes-de-manejo'
+      fullPath: '/planes-de-manejo'
+      preLoaderRoute: typeof PlanesDeManejoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimoniales': {
+      id: '/testimoniales'
+      path: '/testimoniales'
+      fullPath: '/testimoniales'
+      preLoaderRoute: typeof TestimonialesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -311,11 +304,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/soluciones/$slug': {
-      id: '/soluciones/$slug'
-      path: '/soluciones/$slug'
-      fullPath: '/soluciones/$slug'
-      preLoaderRoute: typeof SolucionesSlugRouteImport
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/productos/$slug': {
@@ -325,11 +318,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
+    '/soluciones/': {
+      id: '/soluciones/'
+      path: '/soluciones'
+      fullPath: '/soluciones/'
+      preLoaderRoute: typeof SolucionesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/soluciones/$slug': {
+      id: '/soluciones/$slug'
+      path: '/soluciones/$slug'
+      fullPath: '/soluciones/$slug'
+      preLoaderRoute: typeof SolucionesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
