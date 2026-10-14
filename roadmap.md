@@ -1,4 +1,5 @@
 ## Cambios solicitados
+- [x] Reestructurar Pack Suelo Sano como landing de conversión basada en problema, mecanismo, valor, objeciones y acción.
 - [x] Sustituir el anuncio completo del pack por los dos productos recortados, sin fondo y optimizados.
 - [x] Crear landing exclusiva del Pack Suelo Sano con oferta, imagen optimizada y WhatsApp personalizado.
 - [x] Incorporar SEO, sitemap, enlace desde Soluciones y configurar generación estática del pack.
