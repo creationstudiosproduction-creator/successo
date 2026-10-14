@@ -25,16 +25,6 @@ const faqs = [
   { question: "¿Cómo solicito orientación y confirmo la entrega?", answer: "Escríbenos al +502 2299 5800 desde cualquiera de los botones. El mensaje ya incluye el nombre, contenido y precio del pack. El equipo confirmará disponibilidad, cobertura y costo de entrega; abrir la conversación no realiza un cobro." },
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map(({ question, answer }) => ({
-    "@type": "Question",
-    name: question,
-    acceptedAnswer: { "@type": "Answer", text: answer },
-  })),
-};
-
 export const Route = createFileRoute("/pack-suelo-sano")({
   head: () => ({
     ...pageHead({
@@ -45,7 +35,6 @@ export const Route = createFileRoute("/pack-suelo-sano")({
     }),
     scripts: [
       jsonLd({ "@context": "https://schema.org", "@type": "Product", name: "Pack Suelo Sano", description: "NOVICOR 100 SP de 5 kg + PENETRI 100 SL de 1 L para preparar el agua y favorecer la cobertura de aplicaciones compatibles.", brand: { "@type": "Brand", name: "Successo" }, offers: { "@type": "Offer", price: "450", priceCurrency: "GTQ" } }),
-      jsonLd(faqSchema),
     ],
   }),
   component: PackPage,
@@ -65,7 +54,8 @@ function PackPage() {
         <div className="grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div>
             <p className="max-w-xl text-base font-bold uppercase text-leaf-800">Antes de invertir más en una aplicación, asegúrate de prepararla mejor</p>
-            <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold leading-[1.08] text-foreground sm:text-6xl">El potencial de tu aplicación también depende del agua y la cobertura.</h1>
+            <h1 className="mt-3 max-w-3xl font-display text-5xl font-extrabold leading-[1.08] text-foreground sm:text-6xl">Pack <span className="text-leaf-800">Suelo Sano.</span></h1>
+            <p className="mt-4 max-w-2xl text-2xl font-bold leading-tight sm:text-3xl">El potencial de tu aplicación también depende del agua y la cobertura.</p>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">El <strong className="text-foreground">Pack Suelo Sano</strong> reúne dos herramientas con funciones complementarias: NOVICOR acondiciona el agua y PENETRI favorece una cobertura más uniforme en aplicaciones compatibles.</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-leaf-200 py-4 text-sm font-semibold text-leaf-900"><span>NOVICOR 100 SP · 5 kg</span><Plus className="h-4 w-4" /><span>PENETRI 100 SL · 1 L</span></div>
             <div className="mt-5 flex flex-wrap items-end gap-4"><span className="font-display text-6xl font-extrabold leading-none text-foreground">Q450</span><div className="pb-1"><p className="text-sm text-muted-foreground">Valor por separado <s>Q500</s></p><p className="font-semibold text-leaf-800">Ahorro inmediato de Q50</p></div></div>
@@ -73,7 +63,6 @@ function PackPage() {
             <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">Consulta sin compromiso. Disponibilidad, impuestos, vigencia y condiciones de entrega se confirman por WhatsApp.</p>
           </div>
           <div className="relative mx-auto w-full max-w-[520px]">
-            <div className="absolute inset-x-10 bottom-7 h-16 rounded-full bg-leaf-900/10 blur-xl" aria-hidden="true" />
             <img src={packProducts} alt="Pack Suelo Sano con PENETRI 100 SL de 1 L y NOVICOR 100 SP de 5 kg" width={755} height={850} fetchPriority="high" loading="eager" decoding="async" className="relative mx-auto h-auto w-full max-w-[350px] object-contain sm:max-w-[440px] lg:max-w-[500px]" />
           </div>
         </div>
