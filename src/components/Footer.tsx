@@ -89,7 +89,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15 py-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-white/65 sm:flex-row sm:px-6 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pb-2 pr-4 text-center text-xs text-white/65 sm:flex-row sm:px-6 sm:pr-24 lg:px-10 lg:pr-28">
           <p>© {new Date().getFullYear()} Agroindustrias Successo · Grupo Novigo Natura. Todos los derechos reservados.</p>
           <p className="flex flex-wrap items-center justify-center gap-x-1">
             <span>Desintoxicando el planeta.</span>
