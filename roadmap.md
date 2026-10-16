@@ -11,4 +11,4 @@
 - [x] Quitar la silueta de árboles del footer.
 - [x] Añadir página B-Corp, fotos reales y enlace a Sistema B.
 - [x] Verificar páginas, navegación y presentación.
-- [ ] Incrustar video institucional B-Corp: bloqueado hasta recibir el enlace del video.
+- [x] Incrustar video institucional B-Corp (YouTube Shorts 9aGc0VYjVEA) y actualizar valores de la empresa en Nosotros.

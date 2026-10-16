@@ -26,12 +26,12 @@ export const Route = createFileRoute("/nosotros")({
 });
 
 const values = [
-  { t: "Tenacidad", d: "No nos detenemos hasta encontrar la solución biológica correcta.", icon: Rocket },
-  { t: "Innovación", d: "Aliados con centros de investigación líderes en el mundo.", icon: Microscope },
-  { t: "Eficiencia", d: "Resultados medibles en campo, ciclo tras ciclo.", icon: Sparkles },
-  { t: "Respeto", d: "Por el productor, por el consumidor y por el ecosistema.", icon: HeartHandshake },
-  { t: "Responsabilidad", d: "Compromiso con la regulación y la trazabilidad.", icon: ShieldCheck },
-  { t: "Amor", d: "Amor por la tierra que nos sostiene y por lo que hacemos.", icon: Leaf },
+  { t: "Integridad", d: "No hay dinero ni proyecto en el mundo que nos tiente a perderla: no mentimos, no robamos, damos el ejemplo.", icon: ShieldCheck },
+  { t: "Colaboración", d: "Siempre ayudamos y pedimos ayuda cuando se necesite. Somos familia y nos apoyamos. Todos somos Successo.", icon: HeartHandshake },
+  { t: "Buena Actitud", d: "Olvidamos rápido el pasado, somos amables, nos saludamos y enfrentamos los retos en positivo.", icon: Sparkles },
+  { t: "Pasión", d: "Hacer las cosas cotidianas extraordinariamente bien: nos encanta lo que hacemos.", icon: Rocket },
+  { t: "Innovación", d: "Curiosidad por ver el más allá: lo que tengo funciona, pero estoy seguro de que lo puedo mejorar.", icon: Microscope },
+  { t: "Respeto", d: "Por nuestro entorno, nuestros activos, nuestra gente y por nuestros recursos naturales.", icon: Leaf },
 ];
 
 function NosotrosPage() {
