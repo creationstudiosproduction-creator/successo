@@ -69,5 +69,28 @@ function EmpresaBPage() {
       <div className="mt-6 grid gap-6 md:grid-cols-2"><Reveal><figure><img src={team.url} alt="Equipo Successo reunido celebrando su compromiso como Empresa B" width={1440} height={1000} className="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy" decoding="async" /><figcaption className="mt-3 text-sm text-muted-foreground">Un equipo unido por la ciencia y el propósito.</figcaption></figure></Reveal><Reveal delay={80}><figure><img src={training.url} alt="Colaboradores de Successo durante una sesión de formación" width={1440} height={1000} className="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy" decoding="async" /><figcaption className="mt-3 text-sm text-muted-foreground">Aprendizaje continuo e innovación responsable.</figcaption></figure></Reveal></div>
       <a href="https://www.sistemab.org" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 font-semibold text-leaf-deep hover:underline"><Globe className="h-5 w-5" /> Conocer el movimiento B-Corp <ArrowUpRight className="h-4 w-4" /></a>
     </section>
+
+    <section className="bg-bark py-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+        <Reveal>
+          <OrganicTag tone="dark">Video institucional</OrganicTag>
+          <h2 className="mt-4 font-display text-3xl font-bold text-primary-foreground">Successo, Empresa B certificada</h2>
+          <p className="mt-4 max-w-lg leading-relaxed text-primary-foreground/80">Mira cómo vivimos nuestro compromiso con las personas, el planeta y la agricultura sostenible, directamente desde nuestro equipo.</p>
+          <a href="https://www.sistemab.org" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold text-leaf-soft hover:underline"><Globe className="h-5 w-5" /> Conocer el movimiento B-Corp <ArrowUpRight className="h-4 w-4" /></a>
+        </Reveal>
+        <Reveal delay={80} className="flex justify-center">
+          <div className="w-full max-w-[320px] overflow-hidden rounded-2xl border border-primary-foreground/15 shadow-2xl">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/9aGc0VYjVEA?rel=0"
+              title="Video institucional: Successo, Empresa B certificada"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="aspect-[9/16] w-full"
+            />
+          </div>
+        </Reveal>
+      </div>
+    </section>
   </div>;
 }
