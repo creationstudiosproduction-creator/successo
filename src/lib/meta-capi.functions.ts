@@ -7,6 +7,9 @@ const inputSchema = z.object({
   eventSourceUrl: z.string().url().max(500).optional(),
   email: z.string().max(160).optional(),
   phone: z.string().max(40).optional(),
+  fbp: z.string().max(200).optional(),
+  fbc: z.string().max(300).optional(),
+  userAgent: z.string().max(500).optional(),
   customData: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
 });
 
@@ -26,7 +29,10 @@ export const sendMetaEvent = createServerFn({ method: "POST" })
     const pixelId = process.env.META_PIXEL_ID ?? "4307726649511481";
     if (!token) return { ok: false as const, reason: "missing_token" };
 
-    const userData: Record<string, string[]> = {};
+    const userData: Record<string, string | string[]> = {};
+    if (data.fbp) userData.fbp = data.fbp;
+    if (data.fbc) userData.fbc = data.fbc;
+    if (data.userAgent) userData.client_user_agent = data.userAgent;
     if (data.email) userData.em = [await sha256(data.email)];
     if (data.phone) userData.ph = [await sha256(data.phone.replace(/[^0-9]/g, ""))];
 
