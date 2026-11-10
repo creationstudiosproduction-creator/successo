@@ -3,6 +3,7 @@ import { Facebook, Instagram, Leaf, Linkedin, MessageCircle, Navigation, X } fro
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import logoAsset from "@/assets/successo-logo.png.asset.json";
+import { trackWhatsAppClick } from "@/lib/meta-pixel";
 import { SOCIAL_LINKS, WAZE_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
 import { ScrollProgress } from "@/components/ScrollProgress";
 
@@ -144,10 +145,13 @@ export function Header() {
               style={{ ["--i" as string]: `${nav.length * 55}ms` }}
             >
               <a
-                href={waLink("Hola Successo, quiero recibir asesoría técnica.")}
+                href={waLink("Hola Successo, quiero recibir asesoría técnica.", "SSW-HDR")}
                 target="_blank"
                 rel="noopener"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  trackWhatsAppClick({ placement: "header", contentName: "WhatsApp header" });
+                  setOpen(false);
+                }}
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-leaf px-5 py-4 text-sm font-semibold text-white animate-glow-pulse"
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp {WHATSAPP_DISPLAY}

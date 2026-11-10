@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { trackWhatsAppClick } from "@/lib/meta-pixel";
 import logoAsset from "@/assets/successo-logo.png.asset.json";
 import {
   AGENCY_NAME,
@@ -75,7 +76,7 @@ export function Footer() {
             </li>
             <li className="flex items-start gap-2">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-leaf-300" />
-              <a href={waLink()} target="_blank" rel="noopener" className="hover:text-white">
+              <a href={waLink(undefined, "SSW-FTR")} target="_blank" rel="noopener" onClick={() => trackWhatsAppClick({ placement: "footer", contentName: "WhatsApp footer" })} className="hover:text-white">
                 {WHATSAPP_DISPLAY}
               </a>
             </li>

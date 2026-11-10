@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { OrganicTag } from "@/components/OrganicTag";
 import { productWaLink } from "@/lib/contact";
+import { trackWhatsAppClick } from "@/lib/meta-pixel";
 import { productImage } from "@/data/product-images";
 import type { Product } from "@/data/products";
 
@@ -45,6 +46,7 @@ export function ProductCard({ product }: { product: Product }) {
             href={productWaLink(product)}
             target="_blank"
             rel="noopener"
+            onClick={() => trackWhatsAppClick({ placement: "producto-card", product: product.nameNational })}
             className="inline-flex items-center justify-center gap-2 rounded-2xl bg-leaf px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-leaf/25 transition-all hover:bg-leaf-deep hover:shadow-md"
           >
             <MessageCircle className="h-4 w-4" />

@@ -1,7 +1,7 @@
 import { ArrowUp, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { waLink } from "@/lib/contact";
-import { newEventId, trackPixel } from "@/lib/meta-pixel";
+import { trackWhatsAppClick } from "@/lib/meta-pixel";
 
 export function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
@@ -25,10 +25,10 @@ export function FloatingActions() {
         </button>
       )}
       <a
-        href={waLink("Hola, me gustaría recibir información sobre las soluciones de Successo.")}
+        href={waLink("Hola, me gustaría recibir información sobre las soluciones de Successo.", "SSW-FLT")}
         target="_blank"
         rel="noopener"
-        onClick={() => trackPixel("Contact", { content_name: "WhatsApp flotante" }, newEventId())}
+        onClick={() => trackWhatsAppClick({ placement: "flotante", contentName: "WhatsApp flotante" })}
         aria-label="Escríbenos por WhatsApp"
         className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl ring-1 ring-black/10 transition-transform hover:scale-105 sm:h-14 sm:w-14"
       >

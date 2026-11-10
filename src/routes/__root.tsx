@@ -19,7 +19,7 @@ import { PackHeader, PackFooter } from "@/components/PackShell";
 import { FloatingActions } from "@/components/FloatingActions";
 import { SITE_URL } from "@/lib/seo";
 import { CONTACT_EMAIL, SOCIAL_LINKS, WHATSAPP_NUMBER } from "@/lib/contact";
-import { META_PIXEL_ID, metaPixelScript } from "@/lib/meta-pixel";
+import { META_PIXEL_ID, captureFbclid, metaPixelScript } from "@/lib/meta-pixel";
 
 function NotFoundComponent() {
   return (
@@ -195,6 +195,10 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isPack = pathname.replace(/\/$/, "") === "/pack-suelo-sano";
   const firstRender = useRef(true);
+
+  useEffect(() => {
+    captureFbclid();
+  }, []);
 
   useEffect(() => {
     if (firstRender.current) {

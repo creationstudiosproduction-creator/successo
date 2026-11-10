@@ -18,14 +18,28 @@ export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/company/successo-bio",
 } as const;
 
-export function waLink(message?: string) {
+/** Agrega el código de origen entre corchetes al final del mensaje (sin duplicarlo). */
+export function withOrigin(message: string, code: string) {
+  const tag = `[${code}]`;
+  return message.trimEnd().endsWith(tag) ? message : `${message.trimEnd()} ${tag}`;
+}
+
+export function waLink(message?: string, code?: string) {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;
-  if (!message) return base;
-  return `${base}?text=${encodeURIComponent(message)}`;
+  let text = message;
+  if (code) text = withOrigin(message ?? "Hola Successo, quiero información.", code);
+  if (!text) return base;
+  return `${base}?text=${encodeURIComponent(text)}`;
+}
+
+/** Código de origen para un producto: SSW-<SLUG EN MAYÚSCULAS>. */
+export function productOriginCode(slug: string) {
+  return `SSW-${slug.toUpperCase()}`;
 }
 
 /** Mensaje de WhatsApp personalizado por producto. */
 export function productWaLink(opts: {
+  slug: string;
   nameNational: string;
   nameInternational?: string;
   type?: string;
@@ -34,5 +48,6 @@ export function productWaLink(opts: {
   const tipo = opts.type ? ` — ${opts.type}` : "";
   return waLink(
     `Hola Successo, quiero solicitar información y cotización de ${opts.nameNational}${alias}${tipo}. ¿Me pueden asesorar sobre dosis y disponibilidad?`,
+    productOriginCode(opts.slug),
   );
 }
