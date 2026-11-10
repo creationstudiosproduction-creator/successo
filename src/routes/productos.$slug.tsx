@@ -71,12 +71,16 @@ export const Route = createFileRoute("/productos/$slug")({
   component: ProductPage,
 });
 
+const viewedProducts = new Set<string>();
+
 function ProductPage() {
   const { product, group, related, datasheet } = Route.useLoaderData();
   const waHref = productWaLink(product);
   const image = productImage(product.slug);
 
   useEffect(() => {
+    if (viewedProducts.has(product.slug)) return;
+    viewedProducts.add(product.slug);
     trackDualEvent("ViewContent", { content_name: product.nameNational, content_type: "product" });
   }, [product.slug]);
 
