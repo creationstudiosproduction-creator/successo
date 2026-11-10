@@ -1,3 +1,5 @@
+import { sendMetaEvent } from "@/lib/meta-capi.functions";
+
 export const META_PIXEL_ID = "4307726649511481";
 
 declare global {
@@ -16,4 +18,99 @@ export function trackPixel(event: string, params?: Record<string, unknown>, even
 
 export function newEventId() {
   return `evt_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function readCookie(name: string) {
+  if (typeof document === "undefined") return undefined;
+  return document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${name}=`))
+    ?.split("=")
+    .slice(1)
+    .join("=");
+}
+
+/** Id anónimo estable por visitante (localStorage). */
+export function getVisitorId(): string | undefined {
+  try {
+    const key = "ssw_vid";
+    let id = window.localStorage.getItem(key);
+    if (!id) {
+      id = `v_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
+      window.localStorage.setItem(key, id);
+    }
+    return id;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Guarda fbclid en la cookie _fbc (fb.1.<ms>.<fbclid>) si falta. Vigencia 90 días. */
+export function captureFbclid() {
+  try {
+    if (readCookie("_fbc")) return;
+    const fbclid = new URLSearchParams(window.location.search).get("fbclid");
+    if (!fbclid) return;
+    const value = `fb.1.${Date.now()}.${fbclid}`;
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `_fbc=${value}; Max-Age=${90 * 24 * 60 * 60}; Path=/; SameSite=Lax${secure}`;
+  } catch {
+    /* noop */
+  }
+}
+
+/** Envía un evento por navegador y por Conversions API con el mismo eventId (no bloqueante). */
+export function trackDualEvent(eventName: string, params: Record<string, string | number>) {
+  if (typeof window === "undefined") return;
+  const eventId = newEventId();
+  try {
+    trackPixel(eventName, params, eventId);
+  } catch {
+    /* noop */
+  }
+  try {
+    void sendMetaEvent({
+      data: {
+        eventName,
+        eventId,
+        eventSourceUrl: window.location.href,
+        fbp: readCookie("_fbp"),
+        fbc: readCookie("_fbc"),
+        userAgent: navigator.userAgent,
+        externalId: getVisitorId(),
+        customData: params,
+      },
+    }).catch(() => {});
+  } catch {
+    /* noop */
+  }
+  return eventId;
+}
+
+/** Registra un clic a WhatsApp: Contact (Pixel + CAPI deduplicado) y WhatsAppClick custom. */
+export function trackWhatsAppClick({
+  placement,
+  product,
+  crop,
+  contentName,
+}: {
+  placement: string;
+  product?: string;
+  crop?: string;
+  contentName?: string;
+}) {
+  if (typeof window === "undefined") return;
+  const params: Record<string, string> = {
+    content_name: contentName ?? product ?? "WhatsApp",
+    placement,
+    origin: "SSW",
+  };
+  if (product) params.product = product;
+  if (crop) params.crop = crop;
+  trackDualEvent("Contact", params);
+  try {
+    window.fbq?.("trackCustom", "WhatsAppClick", params);
+  } catch {
+    /* noop */
+  }
 }

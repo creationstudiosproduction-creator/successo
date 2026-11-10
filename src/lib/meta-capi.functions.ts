@@ -10,6 +10,7 @@ const inputSchema = z.object({
   fbp: z.string().max(200).optional(),
   fbc: z.string().max(300).optional(),
   userAgent: z.string().max(500).optional(),
+  externalId: z.string().max(120).optional(),
   customData: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
 });
 
@@ -27,16 +28,22 @@ export const sendMetaEvent = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const token = process.env.META_CAPI_ACCESS_TOKEN;
     const pixelId = process.env.META_PIXEL_ID ?? "4307726649511481";
-    if (!token) return { ok: false as const, reason: "missing_token" };
+    if (!token) {
+      console.error("[Meta CAPI] META_CAPI_ACCESS_TOKEN no está configurado; evento no enviado:", data.eventName);
+      return { ok: false as const, reason: "missing_token" };
+    }
 
     const userData: Record<string, string | string[]> = {};
     if (data.fbp) userData.fbp = data.fbp;
     if (data.fbc) userData.fbc = data.fbc;
     if (data.userAgent) userData.client_user_agent = data.userAgent;
     if (data.email) userData.em = [await sha256(data.email)];
+    if (data.externalId) userData.external_id = [await sha256(data.externalId)];
     if (data.phone) userData.ph = [await sha256(data.phone.replace(/[^0-9]/g, ""))];
 
-    const res = await fetch(`https://graph.facebook.com/v21.0/${pixelId}/events`, {
+    let res: Response;
+    try {
+      res = await fetch(`https://graph.facebook.com/v21.0/${pixelId}/events`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -53,8 +60,16 @@ export const sendMetaEvent = createServerFn({ method: "POST" })
           },
         ],
       }),
-    });
+      });
+    } catch (err) {
+      console.error("[Meta CAPI] Error de red al enviar", data.eventName, err instanceof Error ? err.message : err);
+      return { ok: false as const, reason: "network_error" };
+    }
 
-    if (!res.ok) return { ok: false as const, reason: `http_${res.status}` };
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
+      console.error(`[Meta CAPI] Meta respondió ${res.status} para ${data.eventName}:`, detail.slice(0, 500));
+      return { ok: false as const, reason: `http_${res.status}` };
+    }
     return { ok: true as const };
   });
