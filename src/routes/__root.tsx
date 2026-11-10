@@ -197,6 +197,10 @@ function RootComponent() {
   const firstRender = useRef(true);
 
   useEffect(() => {
+    captureFbclid();
+  }, []);
+
+  useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;

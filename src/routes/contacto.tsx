@@ -3,6 +3,7 @@ import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/ContactForm";
+import { trackWhatsAppClick } from "@/lib/meta-pixel";
 import { CONTACT_ADDRESS, CONTACT_EMAIL, WAZE_URL, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
 import { pageHead, jsonLd, SITE_URL } from "@/lib/seo";
 
@@ -63,9 +64,10 @@ function ContactoPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
           <div className="space-y-4 lg:col-span-2">
             <a
-              href={waLink("Hola Successo, me interesa recibir asesoría técnica.")}
+              href={waLink("Hola Successo, me interesa recibir asesoría técnica.", "SSW-CTO")}
               target="_blank"
               rel="noopener"
+              onClick={() => trackWhatsAppClick({ placement: "contacto", contentName: "WhatsApp contacto" })}
               className="block rounded-3xl bg-leaf p-6 text-white shadow-lg shadow-leaf/20 transition-transform hover:-translate-y-1"
             >
               <MessageCircle className="h-6 w-6" />

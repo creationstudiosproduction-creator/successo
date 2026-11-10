@@ -2,7 +2,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { Send } from "lucide-react";
 import { waLink } from "@/lib/contact";
-import { newEventId, trackPixel } from "@/lib/meta-pixel";
+import { newEventId, trackPixel, trackWhatsAppClick } from "@/lib/meta-pixel";
 import { sendMetaEvent } from "@/lib/meta-capi.functions";
 
 const schema = z.object({
@@ -52,7 +52,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     ]
       .filter(Boolean)
       .join("\n");
-    window.open(waLink(msg), "_blank", "noopener,noreferrer");
+    window.open(waLink(msg, "SSW-FRM"), "_blank", "noopener,noreferrer");
     const eventId = newEventId();
     trackPixel("Lead", { content_name: d.cultivo || "Contacto general" }, eventId);
     void sendMetaEvent({
@@ -65,6 +65,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         customData: { content_name: d.cultivo || "Contacto general" },
       },
     }).catch(() => {});
+    trackWhatsAppClick({ placement: "formulario", contentName: "Formulario de contacto", crop: d.cultivo || undefined });
     setStatus("sent");
   }
 

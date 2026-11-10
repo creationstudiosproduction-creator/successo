@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Beaker, MessageCircle, Sparkles, Star, Target } from "lucide-react";
 import { findGroup, findProduct, productsByGroup, type Product } from "@/data/products";
 import { productWaLink } from "@/lib/contact";
+import { trackDualEvent, trackWhatsAppClick } from "@/lib/meta-pixel";
+import { useEffect } from "react";
 import { productImage } from "@/data/product-images";
 import { ProductCard } from "@/components/ProductCard";
 import { OrganicTag } from "@/components/OrganicTag";
@@ -74,6 +76,10 @@ function ProductPage() {
   const waHref = productWaLink(product);
   const image = productImage(product.slug);
 
+  useEffect(() => {
+    trackDualEvent("ViewContent", { content_name: product.nameNational, content_type: "product" });
+  }, [product.slug]);
+
   return (
     <div>
       <section className="defer-paint surface-tint py-10">
@@ -134,6 +140,7 @@ function ProductPage() {
                     href={waHref}
                     target="_blank"
                     rel="noopener"
+                    onClick={() => trackWhatsAppClick({ placement: "producto-detalle", product: product.nameNational })}
                     className="group inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-leaf px-6 py-4 text-sm font-semibold text-white shadow-md shadow-leaf/30 transition-all hover:bg-leaf-deep hover:shadow-lg animate-glow-pulse sm:w-auto"
                   >
                     <MessageCircle className="h-4 w-4 transition-transform group-hover:scale-110" />
