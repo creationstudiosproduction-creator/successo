@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { getRequestHeader } from "@tanstack/react-start/server";
 
 const inputSchema = z.object({
   eventName: z.string().min(1).max(60),
@@ -34,6 +35,14 @@ export const sendMetaEvent = createServerFn({ method: "POST" })
     }
 
     const userData: Record<string, string | string[]> = {};
+    try {
+      const ip = (getRequestHeader("cf-connecting-ip") || getRequestHeader("x-forwarded-for") || "")
+        .split(",")[0]
+        ?.trim();
+      if (ip) userData.client_ip_address = ip;
+    } catch {
+      /* sin headers disponibles */
+    }
     if (data.fbp) userData.fbp = data.fbp;
     if (data.fbc) userData.fbc = data.fbc;
     if (data.userAgent) userData.client_user_agent = data.userAgent;

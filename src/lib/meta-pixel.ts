@@ -8,7 +8,7 @@ declare global {
   }
 }
 
-export const metaPixelScript = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL_ID}');fbq('track','PageView');`;
+export const metaPixelScript = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');var vid;try{vid=localStorage.getItem('ssw_vid');if(!vid){vid='v_'+Date.now()+'_'+Math.random().toString(36).slice(2,12);localStorage.setItem('ssw_vid',vid);}}catch(x){}fbq('init','${META_PIXEL_ID}',vid?{external_id:vid}:{});fbq('track','PageView');`;
 
 /** Envía un evento estándar al Pixel (navegador). */
 export function trackPixel(event: string, params?: Record<string, unknown>, eventId?: string) {
@@ -59,6 +59,26 @@ export function captureFbclid() {
   }
 }
 
+/** Espera (máx. ~1.5 s, cada 150 ms) a que el Pixel cree _fbp; si no, la genera con formato oficial. */
+async function ensureFbp(): Promise<string | undefined> {
+  for (let i = 0; i < 10; i++) {
+    const v = readCookie("_fbp");
+    if (v) return v;
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  const existing = readCookie("_fbp");
+  if (existing) return existing;
+  try {
+    const rand = String(Math.floor(1e9 + Math.random() * 9e9));
+    const value = `fb.1.${Date.now()}.${rand}`;
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `_fbp=${value}; Max-Age=${90 * 24 * 60 * 60}; Path=/; SameSite=Lax${secure}`;
+    return value;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Envía un evento por navegador y por Conversions API con el mismo eventId (no bloqueante). */
 export function trackDualEvent(eventName: string, params: Record<string, string | number>) {
   if (typeof window === "undefined") return;
@@ -68,22 +88,23 @@ export function trackDualEvent(eventName: string, params: Record<string, string 
   } catch {
     /* noop */
   }
-  try {
-    void sendMetaEvent({
+  const eventSourceUrl = window.location.href;
+  void ensureFbp()
+    .then((fbp) =>
+      sendMetaEvent({
       data: {
         eventName,
         eventId,
-        eventSourceUrl: window.location.href,
-        fbp: readCookie("_fbp"),
+        eventSourceUrl,
+        fbp,
         fbc: readCookie("_fbc"),
         userAgent: navigator.userAgent,
         externalId: getVisitorId(),
         customData: params,
       },
-    }).catch(() => {});
-  } catch {
-    /* noop */
-  }
+      }),
+    )
+    .catch(() => {});
   return eventId;
 }
 
