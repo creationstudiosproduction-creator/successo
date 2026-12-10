@@ -19,22 +19,13 @@ export function Reveal({
   immediate?: boolean;
 }) {
   const ref = useRef<HTMLElement | null>(null);
-  const raf = useRef(0);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (immediate) {
-      const r1 = requestAnimationFrame(() => {
-        const r2 = requestAnimationFrame(() => setVisible(true));
-        raf.current = r2;
-      });
-      raf.current = r1;
-      return () => {
-        if (raf.current) cancelAnimationFrame(raf.current);
-      };
-    }
+    // La entrada inmediata la anima el CSS ([data-ramp="on"]) desde el primer pintado.
+    if (immediate) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

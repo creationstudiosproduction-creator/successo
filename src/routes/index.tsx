@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Leaf, Sprout, ShieldCheck, FlaskConical, Bug, Droplets, Beaker, Rat } from "lucide-react";
 import heroImg from "@/assets/hero-fields.webp";
+import heroImgSmall from "@/assets/hero-fields-800.webp";
 import leafImg from "@/assets/leaf-macro.webp";
 import soilMicrobiomeImg from "@/assets/soil-microbiome.webp";
 import heroLeafImg from "@/assets/hero-leaf.webp";
@@ -18,6 +19,8 @@ import { CountUp } from "@/components/CountUp";
 import { categoryGroups, products } from "@/data/products";
 import { pageHead, jsonLd, SITE_URL } from "@/lib/seo";
 
+const HERO_SRCSET = `${heroImgSmall} 800w, ${heroImg} 1400w`;
+
 export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead({
@@ -30,7 +33,14 @@ export const Route = createFileRoute("/")({
     }),
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
-      { rel: "preload", as: "image", href: heroImg, fetchPriority: "high" },
+      {
+        rel: "preload",
+        as: "image",
+        href: heroImg,
+        imageSrcSet: HERO_SRCSET,
+        imageSizes: "100vw",
+        fetchPriority: "high",
+      },
     ],
     scripts: [
       jsonLd({
@@ -104,6 +114,8 @@ function Home() {
         <div className="absolute inset-0">
           <img
             src={heroImg}
+            srcSet={HERO_SRCSET}
+            sizes="100vw"
             alt=""
             className="boot-bg h-full w-full scale-105 object-cover"
             width={1400}
@@ -120,12 +132,7 @@ function Home() {
             <Reveal immediate>
               <OrganicTag tone="dark">Grupo Novigo Natura</OrganicTag>
             </Reveal>
-            <Reveal
-              immediate
-              as="h1"
-              delay={80}
-              className="mt-5 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl"
-            >
+            <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
               <Reveal immediate delay={90} as="span" variant="mask" className="block">
                 <span className="block pb-[0.12em]">Bioinsumos agrícolas</span>
               </Reveal>
@@ -134,7 +141,7 @@ function Home() {
                   Desintoxicando el planeta, un cultivo a la vez.
                 </span>
               </Reveal>
-            </Reveal>
+            </h1>
             <Reveal immediate as="p" delay={300} className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
               Tecnología biológica que controla plagas y enfermedades, regenera el suelo y
               produce más y mejores alimentos.
