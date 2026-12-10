@@ -14,4 +14,4 @@
 - [x] Incrustar video institucional B-Corp (YouTube Shorts 9aGc0VYjVEA) y actualizar valores de la empresa en Nosotros.
 
 - [x] Corregir canonical, sitemap y robots para priorizar https://successo.bio; conectar Google Search Console y agregar etiqueta de verificación.
-- [ ] Completar verificación de Google, agregar propiedad y enviar sitemap: bloqueado hasta que la publicación aprobada muestre la etiqueta y el sitemap corregido en https://successo.bio/.
+- [x] Publicar correcciones aprobadas, verificar https://successo.bio/ en Google, agregar propiedad y enviar sitemap: 75 URLs recibidas, sin errores ni advertencias.
