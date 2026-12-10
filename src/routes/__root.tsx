@@ -89,6 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Agroindustrias Successo · Desintoxicando el planeta" },
       { name: "description", content: "Bioinsumos microbiológicos, bioestimulantes y nutrición vegetal para producir más y mejores resultados de forma sustentable." },
       { name: "author", content: "Agroindustrias Successo" },
+      { name: "google-site-verification", content: "NimH0G1Gy5XwXj-zkj50er6G6q9HtLEHrbzg1naJYZ0" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { property: "og:site_name", content: "Agroindustrias Successo" },
       { property: "og:locale", content: "es_GT" },

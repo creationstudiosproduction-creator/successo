@@ -29,4 +29,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://successo.domarketingconsulting.com/sitemap.xml
+Sitemap: https://successo.bio/sitemap.xml

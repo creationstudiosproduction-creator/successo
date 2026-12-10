@@ -1,4 +1,4 @@
-export const SITE_URL = "https://successo.domarketingconsulting.com";
+export const SITE_URL = "https://successo.bio";
 export const SITE_NAME = "Agroindustrias Successo";
 
 export const abs = (path: string) =>
