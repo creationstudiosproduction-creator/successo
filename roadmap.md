@@ -12,3 +12,5 @@
 - [x] Añadir página B-Corp, fotos reales y enlace a Sistema B.
 - [x] Verificar páginas, navegación y presentación.
 - [x] Incrustar video institucional B-Corp (YouTube Shorts 9aGc0VYjVEA) y actualizar valores de la empresa en Nosotros.
+
+- [ ] Priorizar https://successo.bio en posicionamiento y completar verificación y sitemap en Google Search Console.
